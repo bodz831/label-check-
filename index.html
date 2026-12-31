@@ -1312,7 +1312,15 @@ async function readOnPhone(blob){
  byOcr=true;fullList=text;say("compare");
 }
 const USDA_KEY="DEMO_KEY"; // Public demo key. A personal key belongs in the helper, never here.
-const usdaURL=q=>HELPER?HELPER.replace(/\/$/,"")+"/usda?q="+encodeURIComponent(q):"https://api.nal.usda.gov/fdc/v1/foods/search?dataType=Branded&pageSize=10&api_key="+encodeURIComponent(USDA_KEY)+"&query="+encodeURIComponent(q);
+// Address of the helper in helper/worker.js. It holds the keys, so none are in this page. Empty means it is not set up.
+const HELPER="https://label-check-helper.labelcheck.workers.dev";
+const usdaURL=q=>"https://api.nal.usda.gov/fdc/v1/foods/search?dataType=Branded&pageSize=10&api_key="+encodeURIComponent(USDA_KEY)+"&query="+encodeURIComponent(q);
+// The helper has its own USDA key. Without one, or if it is down, the shared demo key is used.
+let helperUSDA=!!HELPER;
+async function usdaJSON(q){
+ if(helperUSDA)try{return await getJSON(HELPER.replace(/\/$/,"")+"/usda?q="+encodeURIComponent(q),false)}catch(e){helperUSDA=false}
+ return getJSON(usdaURL(q));
+}
 let stream=null,reader=null,scanning=false;
 function stopCam(){
  scanning=false;reader?.reset();reader=null;stream?.getTracks().forEach(t=>t.stop());stream=null;
@@ -1357,7 +1365,7 @@ async function fromOFF(code){
   productCode:String(p.code||code),ingredientText:ing};
 }
 async function fromUSDA(code){
- const j=await getJSON(usdaURL(code));
+ const j=await usdaJSON(code);
  const bare=c=>String(c||"").replace(/^0+/,"")||"0";
  const f=(j.foods||[]).find(f=>bare(f.gtinUpc)===bare(code));
  if(!f?.ingredients)return null;
@@ -1380,8 +1388,6 @@ function tagLine(label,a){
  return a?.length?". "+label+": "+a.map(t=>String(t).replace(/^\w+:/,"").replace(/-/g," ")).join(", "):"";
 }
 // Answers are remembered until the page closes, so checking a product twice doesn't use up the databases' limits.
-// Address of the helper in helper/worker.js. It holds the keys, so none are in this page. Empty means it is not set up.
-const HELPER="";
 const answers=new Map();
 async function getJSON(url,again=true){
  if(answers.has(url))return answers.get(url);
@@ -1417,7 +1423,7 @@ async function searchIngredients(name){
  }catch(e){}
  // USDA name search can add a candidate, but never upgrades it to a barcode-verified record.
  try{
-  const j=await getJSON(usdaURL(q));
+  const j=await usdaJSON(q);
   for(const f of j.foods||[]){
    const title=((f.brandOwner||f.brandName||"")+" "+(f.description||"")).trim();
    const score=searchScore(q,title);
