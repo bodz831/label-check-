@@ -313,7 +313,7 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
 #none b{display:block;margin-bottom:4px;font-size:1.25rem;color:var(--ink)}
 #histBox:not([hidden])+#none{display:none}
 
-#idle,#next,#ownL,#pick,#ask,#more{display:none}
+#idle,#next,#ownL,#pick,#ask,#more,#up,#menu,#ring{display:none}
 @media(min-width:600px) and (max-width:999px){.chips{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* Laptop: one box to check a food, and calm lists for everything else, in one centered column.
@@ -628,6 +628,52 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
 @keyframes reveal-card{from{opacity:0;transform:translateY(60px) scale(.88)}}
 @keyframes caught-scroll{from{color:var(--ink);background:transparent}}
 @keyframes nod{50%{transform:translateY(5px) rotate(45deg)}}
+/* Laptop: hover feedback, menus under the tabs, the pointer and the way back to the top. */
+@media(min-width:1000px),(min-width:600px) and (hover:hover) and (pointer:fine){
+  #up{position:fixed;z-index:30;bottom:24px;inset-inline-end:24px;display:grid;place-items:center;width:52px;height:52px;min-height:0;padding:0;border-radius:50%;background:var(--act)!important;color:var(--act-ink);box-shadow:0 8px 28px -4px var(--glow-c);opacity:0;visibility:hidden;translate:0 16px;transition:opacity .25s,translate .25s cubic-bezier(.2,.9,.3,1),scale .15s,visibility 0s .25s}
+  #up svg{width:24px;height:24px;transition:translate .2s}
+  #up span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  html.far #up{opacity:1;visibility:visible;translate:0 0;transition-delay:0s}
+}
+@media(min-width:600px) and (hover:hover) and (pointer:fine){
+  /* The pointer is the brand's lime arrow. Text boxes keep the normal text cursor. */
+  html,html *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='30'%3E%3Cpath d='M4 3l19 10.6-8.6 2.2L10 24z' fill='%23d7fa66' stroke='%230f4a39' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3,auto}
+  html textarea,html input:not([type=file]){cursor:text}
+  #ring{display:block;position:fixed;z-index:60;top:-19px;left:-19px;width:38px;height:38px;border-radius:50%;border:2px solid var(--tint);pointer-events:none;opacity:0;scale:.8;transition:opacity .2s,scale .22s cubic-bezier(.2,.9,.3,1),background-color .2s}
+  html.lit #ring{opacity:.55}
+  html.lit.over #ring{opacity:.9;scale:1.25;background:color-mix(in srgb,var(--tint) 16%,transparent)}
+  html.lit.writing #ring{opacity:0}
+  html.lit.press #ring{scale:.7}
+
+  /* Hover feedback: things that can be pressed lift, and dip when pressed */
+  .scan .btn,#go,#next,#again,#addBtn,#clearHist{transition:translate .18s cubic-bezier(.2,.9,.3,1),scale .12s,background-color .18s,box-shadow .18s,filter .18s,transform .18s}
+  :is(.scan .btn,#go,#next,#again,#addBtn,#up):hover:not(:disabled){translate:0 -3px}
+  :is(.scan .btn,#go,#next,#again,#addBtn,#clearHist,#up,#menu button):active:not(:disabled){scale:.96}
+  #up:hover svg{translate:0 -3px}
+  #tabs button::after{content:"";position:absolute;inset:14px 4px;z-index:-1;border-radius:12px;background:var(--fill);opacity:0;scale:.85;transition:opacity .18s,scale .18s}
+  #tabs button{position:relative;z-index:0}
+  #tabs button:hover::after,#tabs button[data-open]::after{opacity:1;scale:1}
+  .lang button{transition:color .18s}.lang button:hover:not(:disabled){color:var(--ink)}
+  #hist{overflow:clip}
+  #hist button{transition:background-color .18s,box-shadow .18s}
+  #hist button::before{transition:scale .18s}
+  #hist button:hover:not(:disabled){background:var(--fill);box-shadow:-22px 0 0 var(--fill),22px 0 0 var(--fill)}
+  #hist button:hover::before{scale:1.3}
+  #for svg{transition:translate .18s}#for:hover svg{translate:4px 0}html[dir=rtl] #for:hover svg{translate:-4px 0}
+  #answers li{transition:translate .25s cubic-bezier(.2,.9,.3,1)}#answers li:hover{translate:0 -8px}
+
+  /* Menus under the tabs */
+  #menu{display:block;position:fixed;z-index:40;top:calc(var(--top) - 6px);left:0;width:270px;padding:8px;border-radius:20px;background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line,rgba(127,140,133,.18)),0 24px 60px -12px rgba(0,0,0,.45);transform-origin:50% 0;animation:menu-in .2s cubic-bezier(.2,.9,.3,1)}
+  #menu p{margin:0;padding:10px 14px;font-size:.9375rem;line-height:1.55;color:var(--soft)}
+  #menu button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:8px 14px;border-radius:13px;background:none;color:var(--ink);font-size:1rem;font-weight:500;line-height:1.4;text-align:start}
+  #menu button:is(:hover,:focus-visible):not(:disabled){background:var(--fill)}
+  #menu svg{flex:none;width:22px;height:22px;color:var(--tint)}
+  #menu button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #menu i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--amber)}
+  #menu .h-risk i{background:var(--red)}#menu .h-ok i{background:var(--green)}
+}
+@media(prefers-color-scheme:dark){#menu .h-risk i{background:#ff626b}#menu .h-ok i{background:#4fd08a}}
+@keyframes menu-in{from{opacity:0;transform:translateY(-10px) scale(.96)}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after,::details-content{animation:none!important;transition:none!important}
@@ -681,6 +727,9 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
 <button id="t-scanner" role="tab" aria-controls="p-scanner" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V6a3 3 0 0 1 3-3h2M16 3h2a3 3 0 0 1 3 3v2M21 16v2a3 3 0 0 1-3 3h-2M8 21H6a3 3 0 0 1-3-3v-2M8 8v8M12 8v8M16 8v8"/></svg><span data-t="en">Scanner</span><span data-t="ar">الماسح</span></button>
 <button id="t-history" role="tab" aria-controls="p-history" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 12a8.500 8.500 0 1 0 2.700-6.200L3.500 8.300M3.500 3.800v4.500H8M12 7.500V12l3 2"/></svg><span data-t="en">History</span><span data-t="ar">السجل</span></button>
 </nav>
+<div id="menu" role="menu" hidden></div>
+<button id="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span data-t="en">Back to top</span><span data-t="ar">العودة إلى الأعلى</span></button>
+<div id="ring" aria-hidden="true"></div>
 <div id="cam" hidden role="dialog" aria-modal="true">
 <div class="view"><video id="video" playsinline muted></video><i></i></div>
 <p data-i="aim"></p><p id="camMsg" role="status"></p>
@@ -1640,19 +1689,21 @@ document.addEventListener("click",()=>setTimeout(showWords));
  // Effects that follow a mouse. Touch screens never run these.
  {
   const go=$("go"),live=()=>mouse.matches&&!calm.matches;
-  let x=0,y=0,px=0,py=0,frame=0,card=null;
+  let x=0,y=0,px=0,py=0,qx=0,qy=0,frame=0,card=null;
   const drop=()=>{if(card){card.classList.remove("tilt");card=null}};
   const rest=()=>{go.classList.remove("pull");go.style.removeProperty("--mx");go.style.removeProperty("--my")};
   const draw=()=>{
    // The light trails slightly behind the pointer.
    px+=(x-px)*.2;py+=(y-py)*.2;
+   // The ring stays close to it.
+   qx+=(x-qx)*.55;qy+=(y-qy)*.55;$("ring").style.translate=qx.toFixed(1)+"px "+qy.toFixed(1)+"px";
    root.style.setProperty("--cx",px.toFixed(1)+"px");root.style.setProperty("--cy",py.toFixed(1)+"px");
    frame=Math.abs(x-px)+Math.abs(y-py)>.5?requestAnimationFrame(draw):0;
   };
   addEventListener("pointermove",e=>{
    if(e.pointerType!=="mouse"||!live())return;
    x=e.clientX;y=e.clientY;
-   if(!root.classList.contains("lit")){px=x;py=y;root.classList.add("lit")}
+   if(!root.classList.contains("lit")){px=qx=x;py=qy=y;root.classList.add("lit")}
    if(!frame)frame=requestAnimationFrame(draw);
    const over=e.target.closest?.(".scan .btn");
    if(over!==card)drop();
@@ -1747,6 +1798,85 @@ document.addEventListener("click",()=>setTimeout(showWords));
  const ease=()=>({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"instant":"smooth",block:"start"});
  $("hint").addEventListener("click",()=>$("names").scrollIntoView(ease()));
  $("again").addEventListener("click",()=>{scrollTo({top:0,behavior:ease().behavior});$("paste").focus({preventScroll:true})});
+ // Laptop extras: menus under the tabs, smooth wheel scrolling, back to top.
+ {
+  const live=()=>mouse.matches&&innerWidth>=600,menu=$("menu"),say=(en,ar)=>root.lang==="ar"?ar:en;
+  let owner=null,timer=0;
+  const shut=focus=>{clearTimeout(timer);if(!owner)return;const t=owner;owner=null;menu.hidden=true;t.removeAttribute("data-open");t.setAttribute("aria-expanded","false");if(focus)t.focus()};
+  const item=(text,act,icon,kind)=>{
+   const b=document.createElement("button"),s=document.createElement("span");
+   b.setAttribute("role","menuitem");b.tabIndex=-1;if(icon)b.append(icon.cloneNode(true));if(kind!==undefined){b.className=kind;b.append(document.createElement("i"))}
+   s.textContent=text;s.dir="auto";b.append(s);b.addEventListener("click",()=>{shut();act()});menu.append(b);
+  };
+  const note=text=>{const p=document.createElement("p");p.textContent=text;menu.append(p)};
+  const go=n=>{if(now!==n)open(n)};
+  const fill={
+   profile(){const list=chosen();note(list.length?list.join(say(", ","، ")):say("No allergies chosen yet","لم تختر حساسية بعد"));item(say("Add an allergy","أضف حساسية"),()=>{go("profile");$("own").focus()})},
+   scanner(){
+    item(say("Type ingredients","اكتب المكونات"),()=>{go("scanner");$("paste").focus()});
+    for(const btn of document.querySelectorAll(".scan .btn"))if(!btn.hidden&&!btn.matches(":disabled,:has(:disabled)"))item(btn.textContent.trim(),()=>{go("scanner");btn.click()},btn.querySelector("svg"));
+   },
+   history(){
+    const past=[...$("hist").querySelectorAll("button")].slice(0,3);
+    if(!past.length)return note(say("No checks yet","لا توجد فحوص بعد"));
+    for(const b of past)item(b.textContent.split("\n")[1]||b.textContent,()=>b.click(),null,b.className);
+    item(say("See all checks","عرض كل الفحوص"),()=>go("history"));
+   }
+  };
+  const drop=(tab,focus)=>{
+   clearTimeout(timer);if(owner===tab&&!focus)return;shut();
+   menu.textContent="";fill[tab.id.slice(2)]();menu.hidden=false;owner=tab;tab.dataset.open="";tab.setAttribute("aria-expanded","true");
+   const b=tab.getBoundingClientRect(),w=menu.offsetWidth;menu.style.left=Math.max(12,Math.min(innerWidth-w-12,b.left+b.width/2-w/2))+"px";
+   if(focus)menu.querySelector("button")?.focus();
+  };
+  const later=()=>{clearTimeout(timer);timer=setTimeout(()=>shut(menu.contains(document.activeElement)),220)};
+  for(const n of names){
+   const t=$("t-"+n);if(live()){t.setAttribute("aria-haspopup","menu");t.setAttribute("aria-expanded","false")}
+   t.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"&&live()){clearTimeout(timer);timer=setTimeout(()=>drop(t),owner?0:110)}});
+   t.addEventListener("pointerleave",later);
+   t.addEventListener("click",()=>shut());
+   t.addEventListener("keydown",e=>{if(e.key==="ArrowDown"&&live()){e.preventDefault();drop(t,true)}});
+  }
+  menu.addEventListener("pointerenter",()=>clearTimeout(timer));menu.addEventListener("pointerleave",later);
+  menu.addEventListener("focusout",e=>{if(e.relatedTarget&&!menu.contains(e.relatedTarget))shut()});
+  menu.addEventListener("keydown",e=>{
+   const all=[...menu.querySelectorAll("button")],way={ArrowDown:1,ArrowUp:-1}[e.key];
+   if(way){e.preventDefault();all[(all.indexOf(document.activeElement)+way+all.length)%all.length].focus()}
+   else if(e.key==="Tab")shut(true);
+  });
+  addEventListener("keydown",e=>{if(e.key==="Escape"&&owner)shut(menu.contains(document.activeElement))});
+  addEventListener("pointerdown",e=>{if(owner&&!menu.contains(e.target)&&!owner.contains(e.target))shut()});
+
+  // One turn of a mouse wheel glides instead of jumping. Trackpads are smooth already, so they are left alone.
+  let goal=null,at=0,then=0;
+  const stop=()=>{goal=null};
+  const glide=t=>{
+   if(goal===null)return;
+   if(Math.abs(scrollY-at)>3)return stop();
+   at+=(goal-at)*(1-Math.exp(-Math.max(0,Math.min(50,t-then))/95));then=Math.max(then,t);
+   if(Math.abs(goal-at)<.6){at=goal;goal=null}
+   scrollTo({top:at,behavior:"instant"});if(goal!==null)requestAnimationFrame(glide);
+  };
+  addEventListener("wheel",e=>{
+   if(!live()||calm.matches||e.defaultPrevented||e.ctrlKey||e.shiftKey||!e.deltaY||!e.wheelDeltaY||e.wheelDeltaY%120)return;
+   for(let n=e.target;n&&n!==document.body&&n!==root;n=n.parentElement)if(n.scrollHeight>n.clientHeight+1&&/auto|scroll/.test(getComputedStyle(n).overflowY))return;
+   e.preventDefault();
+   const fresh=goal===null;if(fresh){at=scrollY;then=performance.now()}
+   goal=Math.max(0,Math.min(root.scrollHeight-innerHeight,(fresh?at:goal)+e.deltaY*(e.deltaMode===1?34:1)));
+   if(fresh)requestAnimationFrame(glide);
+  },{passive:false});
+  addEventListener("pointerdown",stop);addEventListener("keydown",stop);
+
+  const far=()=>root.classList.toggle("far",scrollY>420);
+  addEventListener("scroll",far,{passive:true});far();
+  $("up").addEventListener("click",()=>{scrollTo({top:0,behavior:ease().behavior});$("t-"+now).focus({preventScroll:true})});
+  // The ring around the pointer grows over anything that can be pressed.
+  addEventListener("pointerover",e=>{
+   const t=e.target.closest?.("button,a,label,summary,select,[role=option]");
+   root.classList.toggle("over",!!t&&!t.matches(":disabled"));root.classList.toggle("writing",!!e.target.closest?.("textarea,input:not([type=file])"));
+  },{passive:true});
+  addEventListener("pointerdown",()=>root.classList.add("press"));for(const n of ["pointerup","pointercancel","blur"])addEventListener(n,()=>root.classList.remove("press"));
+ }
  $("next").addEventListener("click",()=>{open("scanner");$("t-scanner").focus({preventScroll:true})});
  new MutationObserver(showFor).observe($("chips"),{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["aria-pressed"]});
  // A laptop has room for the typing box, and typing is easier there than using a camera.
