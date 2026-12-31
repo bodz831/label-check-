@@ -1525,9 +1525,9 @@ async function find(raw){
  if(saved?.text&&!p?.full){
   lock(false);
   src={name:known||saved.name||code,url:"",remembered:saved.t,sourcesChecked:checked,down,img:off?.img||null,extraLinks:searchLinks(code,known)};
+  photoAgain={code,name:known||saved.name||code};
   // Anything the databases do know, such as a "may contain" note, is checked together with the photo.
   fullList=[saved.text,p?.text].filter(Boolean).join("\n");byOcr=true;showSource();say("fromSaved");
-  photoAgain={code,name:known||saved.name||code};
   return check();
  }
  if(known&&!tagHit&&!(p?.full&&p?.text)){
