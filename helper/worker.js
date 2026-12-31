@@ -53,10 +53,10 @@ async function askAI(env, code, name, kind, pages) {
   const json = typeof out?.response === "object" && out.response ? out.response : JSON.parse(said.slice(said.indexOf("{", said.lastIndexOf("</think>")), said.lastIndexOf("}") + 1));
   const typical = (Array.isArray(json.typical) ? json.typical : []).filter(a => ALLERGENS.includes(a));
   const page = pages[Number(json.page) - 1], list = clean(json.ingredients, 3000);
-  // The list must really be on the page. An invented one is thrown away.
+  // The list must really be on the page, and be a list: an invented one, or a shop line such as "Chocolate Dark 72%", is thrown away.
   if (page && list) {
     const there = new Set(words(page.text)), mine = words(list);
-    if (mine.length > 2 && mine.filter(w => there.has(w)).length / mine.length >= 0.95) return { found: { ingredients: list, url: page.url }, typical };
+    if (mine.length > 2 && list.split(/[,;\u060c\u061b\u2022]/).length > 2 && mine.filter(w => there.has(w)).length / mine.length >= 0.95) return { found: { ingredients: list, url: page.url }, typical };
   }
   return { found: null, typical };
 }
