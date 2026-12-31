@@ -282,6 +282,29 @@ html[dir=rtl] #verdict b{letter-spacing:0;line-height:1.3}
 #closeCam{background:#20352b;color:#fff}
 @media(hover:hover){#closeCam:hover:not(:disabled){background:#304b3f}}
 
+/* The same camera screen takes a photo of the ingredients on a computer. */
+#cam:not(.snap) :is(#shutter,[data-i=aimPhoto]),#cam.snap :is(.add,.view i,[data-i=aim]){display:none}
+#shutter{background:var(--lime);color:#0b2b20}
+#cam.snap .view::after{inset:5%}
+#photoPick{position:fixed;inset:auto 0 0;width:min(100%,32rem);max-width:none;margin:0 auto;border:0;border-radius:30px 30px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom,0px));background:var(--card);color:var(--ink)}
+#photoPick[open]{display:grid;gap:10px;animation:sheet .35s cubic-bezier(.2,.9,.3,1)}
+#photoPick::backdrop{background:rgba(0,12,8,.55)}
+@keyframes sheet{from{transform:translateY(60px);opacity:0}}
+#photoPick h2{margin:0 0 4px;font-size:1.25rem}
+#photoPick button{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;margin:0;padding:0 18px;border-radius:18px;font-weight:600;text-align:start}
+#photoPick svg{flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#photoPick #pickCam{background:var(--lime);color:#0b2b20}
+#photoPick #pickFile{background:var(--mint);color:var(--forest)}
+#photoPick #pickClose{justify-content:center;min-height:50px}
+#photoPick p{margin:2px 4px}
+#seen{display:flex;align-items:center;gap:14px;margin:14px 0 0}
+#seen[hidden]{display:none}
+#seen img{flex:none;width:84px;height:84px;object-fit:cover;border-radius:16px;background:var(--fill)}
+#seen figcaption{font-size:.9375rem}
+@media(min-width:1000px),(min-width:600px) and (hover:hover) and (pointer:fine){#seen{justify-content:center}}
+@media(min-width:700px){#photoPick{inset:0;margin:auto;height:fit-content;border-radius:30px;padding-bottom:20px}}
+@media(prefers-reduced-motion:reduce){#photoPick[open]{animation:none}}
+
 /* Tabs */
 html[lang=en] [data-t=ar],html[lang=ar] [data-t=en]{display:none}
 .panel>:first-child{margin-top:0}
@@ -848,15 +871,17 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
 
 <details id="credits"><summary data-i="credits"></summary>
 <p class="small"><b data-i="creditData"></b>: <bdi dir="ltr"><a href="https://world.openfoodfacts.org" target="_blank" rel="noopener" dir="ltr">Open Food Facts</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener" dir="ltr">ODbL</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener" dir="ltr">CC BY-SA</a> images) · <a href="https://fdc.nal.usda.gov" target="_blank" rel="noopener" dir="ltr">USDA FoodData Central</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener" dir="ltr">CC0</a>)</bdi></p>
-<p class="small"><b data-i="creditCode"></b>: <bdi dir="ltr"><a href="https://github.com/zxing-js/library" target="_blank" rel="noopener" dir="ltr">ZXing for JS</a> (MIT) · <a href="https://github.com/naptha/tesseract.js" target="_blank" rel="noopener" dir="ltr">Tesseract.js</a> (Apache-2.0) · <a href="https://github.com/ThomasJockin/readexpro" target="_blank" rel="noopener" dir="ltr">Readex Pro</a> (OFL)</bdi></p></details>
+<p class="small"><b data-i="creditCode"></b>: <bdi dir="ltr"><a href="https://github.com/zxing-js/library" target="_blank" rel="noopener" dir="ltr">ZXing for JS</a> (MIT) · <a href="https://github.com/naptha/tesseract.js" target="_blank" rel="noopener" dir="ltr">Tesseract.js</a> (Apache-2.0) · <a href="https://github.com/ThomasJockin/readexpro" target="_blank" rel="noopener" dir="ltr">Readex Pro</a> (OFL) · <a href="https://developers.cloudflare.com/workers-ai/models/qwen3.8-27b/" target="_blank" rel="noopener" dir="ltr">Qwen3.8 27B, Cloudflare Workers AI</a></bdi></p></details>
 </div>
 <div class="panel" id="p-scanner" role="tabpanel" aria-labelledby="t-scanner" tabindex="-1" hidden>
 <button id="for"><span><small><span data-t="en">Checking for</span><span data-t="ar">نفحص لك</span></small><b id="forList"></b></span></button>
 <section><h2 data-i="scanType"></h2><p id="ask"><span data-t="en">Is this food safe for you?</span><span data-t="ar">هل هذا الطعام آمن لك؟</span></p>
 <div class="scan">
 <button class="btn" id="itemBtn"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13V9a5 5 0 0 1 5-5h4M33 4h4a5 5 0 0 1 5 5v4M42 33v4a5 5 0 0 1-5 5h-4M13 42H9a5 5 0 0 1-5-5v-4M13 14v18M19.500 14v18M26.500 14v18M33 14v18"/><path class="sweep" d="M8 23h30" stroke-width="2.600"/></svg><span data-i="itemL"></span></button>
-<label class="btn" id="photoBtn" hidden><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17a5 5 0 0 1 5-5h5l3-5h12l3 5h5a5 5 0 0 1 5 5v17a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z"/><circle class="blink" cx="23" cy="25" r="8"/></svg><span data-i="photoL"></span><input type="file" id="photo" accept="image/*"></label>
+<button class="btn" id="photoBtn" aria-haspopup="dialog" hidden><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17a5 5 0 0 1 5-5h5l3-5h12l3 5h5a5 5 0 0 1 5 5v17a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z"/><circle class="blink" cx="23" cy="25" r="8"/></svg><span data-i="photoL"></span></button>
 </div>
+<input type="file" id="photo" accept="image/*" hidden><input type="file" id="snap" accept="image/*" capture="environment" hidden>
+<figure id="seen" hidden><img id="seenImg" alt=""><figcaption data-i="seen"></figcaption></figure>
 <details id="pasteBox"><summary data-i="pasteL"></summary><textarea id="paste" dir="auto" maxlength="6000" spellcheck="false" autocomplete="off"></textarea></details>
 <p id="source" class="small" hidden></p><a id="aiModeBtn" class="ai-mode" target="_blank" rel="noopener" data-i="aiModeBtn" hidden></a><p class="small" id="aiNote" data-i="aiNote" hidden></p><p class="small" id="status" role="status"></p>
 <textarea id="text" readonly tabindex="-1" aria-readonly="true" dir="ltr" spellcheck="false" autocomplete="off"></textarea><p class="small" id="fixNote" role="status"></p><p class="small" data-i="tip"></p></section>
@@ -883,10 +908,15 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
 </nav>
 <div id="menu" role="menu" hidden></div>
 <button id="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span data-t="en">Back to top</span><span data-t="ar">العودة إلى الأعلى</span></button>
+<dialog id="photoPick" aria-labelledby="pickT"><h2 id="pickT" data-i="photoL"></h2>
+<button id="pickCam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a2.500 2.500 0 0 1 2.500-2.500H8L9.500 4h5L16 6.500h2.500A2.500 2.500 0 0 1 21 9v8.500a2.500 2.500 0 0 1-2.500 2.500h-13A2.500 2.500 0 0 1 3 17.500Z"/><circle cx="12" cy="13" r="4"/></svg><span data-i="takeL"></span></button>
+<button id="pickFile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.500" cy="9.500" r="1.500"/><path d="m3.500 17.500 5-4.500 3.500 3 4-4.500 4.500 4.500"/></svg><span data-i="galleryL"></span></button>
+<p class="small" data-i="sentNote"></p><button id="pickClose" data-i="close"></button></dialog>
 <div id="cam" hidden role="dialog" aria-modal="true">
 <div class="view"><video id="video" playsinline muted></video><i></i></div>
-<p data-i="aim"></p><p id="camMsg" role="status"></p>
+<p data-i="aim"></p><p data-i="aimPhoto"></p><p id="camMsg" role="status"></p>
 <div class="add"><input id="code" inputmode="numeric" maxlength="20"><button id="findBtn" data-i="find"></button></div>
+<button id="shutter" data-i="takeL"></button>
 <button id="closeCam" data-i="close"></button>
 </div>
 <script>
@@ -956,12 +986,12 @@ for(const a of A){
  for(const m of [MORE[a[0]],MORE2[a[0]]])if(m){put(3,m[0]);put(4,m[1]);put(5,m[2])}
  put(5,NOT_ABROAD[a[0]]);a[6]=ABROAD[a[0]]||"";
 }
-const T={en:{aiName:"AI helper",notRuledOut:"Could not be checked: {list}. This estimate can’t rule them out, so read the pack.",likely:"Probably risky",likelyHas:"Likely contains: ",likelyM:"No confirmed ingredient list was found, so this is an estimate from the product’s name and type. Don’t eat it unless the pack shows it is free of your allergens.",oftenM:"No confirmed ingredient list was found. Products like this often contain: {list}. Read the pack before eating.",inName:"in the product’s name",kind:"this kind of product usually contains it",kindOften:"this kind of product often contains it",aiSays:"AI estimate for this kind of product",askingAI:"No list in the databases. Asking AI to search the web: ",nameOnlyS:"Found the product, but not its ingredient list.",addOFF:"Add its ingredients for everyone",nameOnly:"Found the name, but no ingredient list: ",savedOn:"Using the ingredient list you photographed on {date} for",shootAgain:"Photograph it again",savedNow:"Saved. This device will use this list the next time you scan this barcode.",fromSaved:"Checked your saved photo. Recipes change, so compare it with the pack.",pasteL:"Can’t scan? Type the ingredients",pastePh:"Type the ingredients written on the pack, for example: wheat flour, sugar, milk powder",codeL:"Barcode number",badCode:"That number isn’t a complete barcode. Check the digits under the bars and type them again.",aiNote:"Opens Google and sends it the product name and the allergies you selected.",foreignText:"Some of this text looks like another language, which can’t be fully checked here. Look for the English or Arabic list, or ask the maker.",unsure:"unclear word in the photo, check the pack",ocrRest:"Photo reading can miss words, so this doesn’t rule out: ",addName:"not checked in this language. Add its name in Arabic or English too.",notSeen:"not seen in this list",cant:"Couldn’t check your allergies",shoot:"Photograph the ingredients",words:"Allergies we search for",tip:"For photos: fill the frame with the ingredient list. Keep it flat and use good light.",undo:"Undo",fixed:"Corrected: ",notFound:"Not in the product databases: ",web:"Search the web for it",geminiAsk:"Paste a Gemini API key to search the web for this barcode. The key stays in this browser tab only. Get a key from aistudio.google.com. Cancel to use normal search links only.",geminiSearching:"Asking Gemini to research this barcode…",geminiFound:"Gemini found a possible product record. Check its sources and compare the package.",geminiFailed:"Gemini could not verify an ingredient list for this barcode.",aiModeBtn:"AI mode — does this product contain my allergies?",aiModeQuestion:'AI mode: Does "{product}" contain "{allergies}"?',aiModeBusy:"AI mode is searching for this product and your selected allergies…",aiModeDone:"AI search finished. Read the notes and open the sources below.",aiModeNoInfo:"AI mode could not find enough product-specific information. Check the package.",aiFound:"Possible match in AI research",aiNotListed:"Not listed in the source AI reviewed (this does not prove absence)",aiUnknown:"Could not confirm from the sources",aiDisclaimer:"AI research only — not a verified package label. Do not treat a missing match as proof of safety.",onlineCheck:"An online or AI-assisted result mentions a possible allergy match, but it is not a verified barcode ingredient record. Check the package.",egyptSearch:"Egypt-focused product search",egyptPrefix:"This barcode starts with 622, a GS1 prefix associated with Egypt. It does not prove where the food was made.",googleEgypt:"Search Google Egypt",bingSearch:"Search Bing",noApiKey:"No Gemini key was entered. You can still open the search links.",noIng:"The databases know this product’s name, but nobody has added its ingredients. Photograph the list once, and this device will remember it for this barcode.",foreign:"The online list is in another language and can’t be fully checked. Photograph the pack.",aim:"Point the camera at the barcode, or type the number.",find:"Search",close:"Close",noCam:"The camera didn’t open. Allow camera access or type the number.",history:"History",clear:"Clear history",clearQ:"Delete all history and the ingredient photos saved for barcodes?",local:"",ocrM:"No selected allergy words were detected in the readable photo text. OCR can miss small or blurry print, so compare every line with the package.",typeCode:"Couldn’t read the barcode. Type the numbers under it:",other:"Other allergy",otherHint:"Not in the list? Type its name. Only the words you type are searched, so add every name you know, in English and Arabic, separated by commas.",add:"Add",ownPh:"e.g. garlic, ثوم",already:"Selected from the list: ",added:"Added: ",remove:"Remove",ownNote:". For allergies you added, only the words you typed were searched.",title:"Label Check",sub:"Find allergies in ingredient lists.",yours:"Your allergies",scanType:"Scan",photoL:"Photo of ingredients",itemL:"Scan barcode",ph:"Only matches for your selected allergies appear here.",go:"Check ingredients",
+const T={en:{takeL:"Take a photo",galleryL:"Choose from gallery",sentNote:"The photo is sent to our AI reader to read the words. We don’t keep it, and your allergies are never sent.",seen:"Light, contrast and sharpness improved automatically.",aimPhoto:"Fill the frame with the ingredient list and hold still.",improving:"Improving the photo…",aiReading:"AI is reading the label…",aiAgain:"Some words were unclear. AI is looking again…",readHere:"The AI reader didn’t answer, so this device read the photo. It makes more mistakes, so try again later or check every word.",noCamPhoto:"The camera didn’t open. Allow camera access, or close this and choose a photo.",readM:"The whole list was read, and none of your allergies were found in it. Compare it with the pack before eating.",aiName:"AI helper",notRuledOut:"Could not be checked: {list}. This estimate can’t rule them out, so read the pack.",likely:"Probably risky",likelyHas:"Likely contains: ",likelyM:"No confirmed ingredient list was found, so this is an estimate from the product’s name and type. Don’t eat it unless the pack shows it is free of your allergens.",oftenM:"No confirmed ingredient list was found. Products like this often contain: {list}. Read the pack before eating.",inName:"in the product’s name",kind:"this kind of product usually contains it",kindOften:"this kind of product often contains it",aiSays:"AI estimate for this kind of product",askingAI:"No list in the databases. Asking AI to search the web: ",nameOnlyS:"Found the product, but not its ingredient list.",addOFF:"Add its ingredients for everyone",nameOnly:"Found the name, but no ingredient list: ",savedOn:"Using the ingredient list you photographed on {date} for",shootAgain:"Photograph it again",savedNow:"Saved. This device will use this list the next time you scan this barcode.",fromSaved:"Checked your saved photo. Recipes change, so compare it with the pack.",pasteL:"Can’t scan? Type the ingredients",pastePh:"Type the ingredients written on the pack, for example: wheat flour, sugar, milk powder",codeL:"Barcode number",badCode:"That number isn’t a complete barcode. Check the digits under the bars and type them again.",aiNote:"Opens Google and sends it the product name and the allergies you selected.",foreignText:"Some of this text looks like another language, which can’t be fully checked here. Look for the English or Arabic list, or ask the maker.",unsure:"unclear word in the photo, check the pack",ocrRest:"Photo reading can miss words, so this doesn’t rule out: ",addName:"not checked in this language. Add its name in Arabic or English too.",notSeen:"not seen in this list",cant:"Couldn’t check your allergies",shoot:"Photograph the ingredients",words:"Allergies we search for",tip:"For photos: fill the frame with the ingredient list. Keep it flat and use good light.",undo:"Undo",fixed:"Corrected: ",notFound:"Not in the product databases: ",web:"Search the web for it",geminiAsk:"Paste a Gemini API key to search the web for this barcode. The key stays in this browser tab only. Get a key from aistudio.google.com. Cancel to use normal search links only.",geminiSearching:"Asking Gemini to research this barcode…",geminiFound:"Gemini found a possible product record. Check its sources and compare the package.",geminiFailed:"Gemini could not verify an ingredient list for this barcode.",aiModeBtn:"AI mode — does this product contain my allergies?",aiModeQuestion:'AI mode: Does "{product}" contain "{allergies}"?',aiModeBusy:"AI mode is searching for this product and your selected allergies…",aiModeDone:"AI search finished. Read the notes and open the sources below.",aiModeNoInfo:"AI mode could not find enough product-specific information. Check the package.",aiFound:"Possible match in AI research",aiNotListed:"Not listed in the source AI reviewed (this does not prove absence)",aiUnknown:"Could not confirm from the sources",aiDisclaimer:"AI research only — not a verified package label. Do not treat a missing match as proof of safety.",onlineCheck:"An online or AI-assisted result mentions a possible allergy match, but it is not a verified barcode ingredient record. Check the package.",egyptSearch:"Egypt-focused product search",egyptPrefix:"This barcode starts with 622, a GS1 prefix associated with Egypt. It does not prove where the food was made.",googleEgypt:"Search Google Egypt",bingSearch:"Search Bing",noApiKey:"No Gemini key was entered. You can still open the search links.",noIng:"The databases know this product’s name, but nobody has added its ingredients. Photograph the list once, and this device will remember it for this barcode.",foreign:"The online list is in another language and can’t be fully checked. Photograph the pack.",aim:"Point the camera at the barcode, or type the number.",find:"Search",close:"Close",noCam:"The camera didn’t open. Allow camera access or type the number.",history:"History",clear:"Clear history",clearQ:"Delete all history and the ingredient photos saved for barcodes?",local:"",ocrM:"No selected allergy words were detected in the readable photo text. OCR can miss small or blurry print, so compare every line with the package.",typeCode:"Couldn’t read the barcode. Type the numbers under it:",other:"Other allergy",otherHint:"Not in the list? Type its name. Only the words you type are searched, so add every name you know, in English and Arabic, separated by commas.",add:"Add",ownPh:"e.g. garlic, ثوم",already:"Selected from the list: ",added:"Added: ",remove:"Remove",ownNote:". For allergies you added, only the words you typed were searched.",title:"Label Check",sub:"Find allergies in ingredient lists.",yours:"Your allergies",scanType:"Scan",photoL:"Photo of ingredients",itemL:"Scan barcode",ph:"Only matches for your selected allergies appear here.",go:"Check ingredients",
 
 loading:"Photo reading is loading.",noPhoto:"Photo reading isn’t available here.",sent:"Photos are sent to Claude to be read.",reading:"Reading the label…",unreadable:"Couldn’t read a list. Retake it closer, flat and in good light.",compare:"Checked the label photo. The box lists only your allergy matches.",identifying:"Identifying the product…",unknown:"Couldn’t identify it. Photograph the ingredient list instead.",searching:"Searching for ingredients: ",noList:"No reliable list found. Photograph the ingredient list once, and this device will remember it for this barcode.",fromWeb:"This list came from the web, not your pack.",fromBarcode:"Barcode product records found.",fail:"That scan didn’t work. Try again.",
 pick:"Pick an allergy",pickM:"Select at least one allergy in Profile, then check again.",nothing:"Nothing to check",nothingM:"Add the ingredient list in English or Arabic.",risk:"Risky",riskM:"Don’t eat this. It lists something you’re allergic to.",check:"Check first",checkM:"Possible or hidden source. Confirm with the maker before eating.",unread:" Some words were unreadable.",pack:"Not confirmed safe",packM:"No trigger names in the list found online, but your pack may differ. Photograph its ingredient list before eating.",ok:"SAFE — matching records agree",okM:"No selected allergy terms were found in two exact-barcode ingredient records that agree. This still does not guarantee safety. Compare the physical package.",possible:"Possibly safe",possibleSafe:"Possibly safe — limited evidence",possibleSafeM:"One database lists none of your allergies for this barcode, but one record isn’t enough to be sure. Read the pack.",noneMatches:"No matches for your selected allergies were found in this list.",allergyMatches:"Matches for your selected allergies",ingredientsFrom:"Ingredient list from",containsLabel:"Contains",mayContainLabel:"May contain",offName:"Open Food Facts",usdaName:"USDA FoodData Central",blurry:"Some words couldn’t be read clearly. Take a closer photo in good light, or type the ingredients.",manualCheck:"Check first",manualCheckM:"This text is not backed by a verified barcode record. Check the package.",
 contains:"contains it",may:"may come from it, confirm the source",cross:"cross-contact warning",readAs:"read as",found:"Found online: ",match:"Check it matches your item.",source:"source",noReply:"Didn’t answer",noReplyTip:"Try again later.",credits:"Sources and licences",creditData:"Food data",creditCode:"Code libraries",dbs:"Databases searched",foundIn:"Exact barcode records found in",conflict:"The barcode databases disagree about this product or its ingredient list. Check the physical package before eating."},
-ar:{aiName:"مساعد الذكاء الاصطناعي",notRuledOut:"تعذر فحص: {list}. هذا التقدير لا يعني خلو المنتج منها، فاقرأ العبوة.",likely:"غالبًا خطر",likelyHas:"غالبًا يحتوي على: ",likelyM:"لم نجد قائمة مكونات مؤكدة، فهذا تقدير من اسم المنتج ونوعه. لا تأكله إلا إذا أكدت العبوة خلوه مما يسبب لك الحساسية.",oftenM:"لم نجد قائمة مكونات مؤكدة. منتجات مثل هذا كثيرًا ما تحتوي على: {list}. اقرأ العبوة قبل الأكل.",inName:"مذكور في اسم المنتج",kind:"هذا النوع من المنتجات يحتوي عليه عادة",kindOften:"هذا النوع من المنتجات كثيرًا ما يحتوي عليه",aiSays:"تقدير الذكاء الاصطناعي لهذا النوع من المنتجات",askingAI:"لا توجد قائمة في قواعد البيانات. نسأل الذكاء الاصطناعي ليبحث في الإنترنت: ",nameOnlyS:"وجدنا المنتج، لكن بدون قائمة مكوناته.",addOFF:"أضف مكوناته ليستفيد الجميع",nameOnly:"وجدنا الاسم لكن بدون قائمة مكونات: ",savedOn:"نستخدم قائمة المكونات التي صوّرتها يوم {date} للمنتج",shootAgain:"صوّرها مرة أخرى",savedNow:"تم الحفظ. سيستخدم هذا الجهاز هذه القائمة عند مسح هذا الباركود مرة أخرى.",fromSaved:"فحصنا صورتك المحفوظة. قد تتغير المكونات، فقارنها بالعبوة.",pasteL:"تعذّر المسح؟ اكتب المكونات",pastePh:"اكتب المكونات المكتوبة على العبوة، مثلاً: دقيق قمح، سكر، حليب مجفف",codeL:"رقم الباركود",badCode:"هذا الرقم ليس باركود كاملاً. راجع الأرقام أسفل الخطوط واكتبها مرة أخرى.",aiNote:"يفتح Google ويرسل إليه اسم المنتج والحساسيات التي اخترتها.",foreignText:"يبدو أن جزءًا من النص بلغة أخرى لا يمكن فحصها بالكامل هنا. ابحث عن القائمة بالعربية أو الإنجليزية، أو اسأل الشركة المصنعة.",unsure:"كلمة غير واضحة في الصورة، راجع العبوة",ocrRest:"قد تفوت قراءة الصور بعض الكلمات، لذلك لا يمكن استبعاد: ",addName:"لم نفحصه بهذه اللغة. أضف اسمه بالعربية أو الإنجليزية أيضًا.",notSeen:"لم يظهر في هذه القائمة",cant:"تعذر فحص حساسيتك",shoot:"صوّر المكونات",words:"الكلمات التي نبحث عنها",tip:"للتصوير: اجعل قائمة المكونات تملأ الإطار. أبقِها مستوية واستخدم إضاءة جيدة.",undo:"تراجع",fixed:"صححنا: ",notFound:"غير موجود في قواعد بيانات المنتجات: ",web:"ابحث عنه في الإنترنت",geminiAsk:"أدخل مفتاح Gemini للبحث عن هذا الباركود عبر الإنترنت. سيبقى المفتاح في علامة التبويب الحالية فقط. يمكنك الحصول على مفتاح من aistudio.google.com. اضغط إلغاء لاستخدام روابط البحث العادية فقط.",geminiSearching:"جارٍ مطالبة Gemini بالبحث عن هذا الباركود…",geminiFound:"وجد Gemini سجلاً محتملاً للمنتج. راجع المصادر وقارن بالعبوة.",geminiFailed:"لم يتمكن Gemini من تأكيد قائمة مكونات لهذا الباركود.",aiModeBtn:"وضع الذكاء الاصطناعي — هل يحتوي هذا المنتج على مسببات حساسيتك؟",aiModeQuestion:'وضع الذكاء الاصطناعي: هل يحتوي "{product}" على "{allergies}"؟',aiModeBusy:"يبحث الذكاء الاصطناعي عن المنتج ومسببات الحساسية المحددة…",aiModeDone:"انتهى بحث الذكاء الاصطناعي. راجع الملاحظات والمصادر أدناه.",aiModeNoInfo:"لم يجد الذكاء الاصطناعي معلومات كافية عن هذا المنتج تحديداً. افحص العبوة.",aiFound:"احتمال وجود مسبب حساسية في بحث الذكاء الاصطناعي",aiNotListed:"لم يظهر في المصدر الذي راجعه الذكاء الاصطناعي (وهذا لا يثبت غيابه)",aiUnknown:"تعذر التأكد من المصادر",aiDisclaimer:"بحث بالذكاء الاصطناعي فقط — وليس ملصق العبوة المؤكد. عدم ظهور تطابق لا يثبت السلامة.",onlineCheck:"تذكر نتيجة بحث أو ذكاء اصطناعي احتمال وجود مسبب حساسية، لكنها ليست قائمة مكونات مؤكدة بالباركود. افحص العبوة.",egyptSearch:"بحث مخصص للمنتجات في مصر",egyptPrefix:"يبدأ هذا الباركود بالرقم 622، وهو بادئة GS1 مرتبطة بمصر، لكنها لا تثبت بلد تصنيع الطعام.",googleEgypt:"بحث Google مصر",bingSearch:"بحث Bing",noApiKey:"لم يتم إدخال مفتاح Gemini. يمكنك استخدام روابط البحث العادية.",noIng:"قواعد البيانات تعرف اسم المنتج، لكن لم يضف أحد مكوناته. صوّر القائمة مرة واحدة وسيتذكرها هذا الجهاز لهذا الباركود.",foreign:"القائمة على الإنترنت بلغة أخرى ولا يمكن فحصها بالكامل. صوّر العبوة.",aim:"وجّه الكاميرا نحو الباركود، أو اكتب الرقم.",find:"ابحث",close:"إغلاق",noCam:"لم تفتح الكاميرا. اسمح باستخدامها أو اكتب الرقم.",history:"السجل",clear:"امسح السجل",clearQ:"هل تريد حذف السجل كله وقوائم المكونات المحفوظة للباركود؟",local:"",ocrM:"لم نجد أسماء مقلقة في النص المقروء من صورتك، لكن القارئ قد يُسقط كلمات. قارن النص بالعبوة.",typeCode:"تعذرت قراءة الباركود. اكتب الأرقام المكتوبة تحته:",other:"حساسية أخرى",otherHint:"غير موجودة في القائمة؟ اكتب اسمها. نبحث فقط عن الكلمات التي تكتبها، فأضف كل اسم تعرفه بالعربية والإنجليزية، وافصل بينها بفاصلة.",add:"أضف",ownPh:"مثلاً: ثوم، garlic",already:"اخترنا من القائمة: ",added:"أضفنا: ",remove:"احذف",ownNote:". أما الحساسية التي أضفتها فبحثنا فقط عن الكلمات التي كتبتها.",title:"فاحص المكونات",sub:"اكتشف مسببات الحساسية المختبئة في قائمة المكونات.",yours:"حساسيتك",scanType:"امسح",photoL:"صورة المكونات",itemL:"امسح الباركود",ph:"تظهر هنا الكلمات المطابقة لحساسياتك بعد الفحص.",go:"افحص المكونات",
+ar:{takeL:"التقط صورة",galleryL:"اختر من المعرض",sentNote:"تُرسل الصورة إلى قارئ بالذكاء الاصطناعي ليقرأ الكلمات. لا نحتفظ بها، ولا نرسل حساسياتك أبداً.",seen:"حسّنّا الإضاءة والتباين والوضوح تلقائياً.",aimPhoto:"اجعل قائمة المكونات تملأ الإطار وثبّت الكاميرا.",improving:"جارٍ تحسين الصورة…",aiReading:"الذكاء الاصطناعي يقرأ الملصق…",aiAgain:"بعض الكلمات غير واضحة. الذكاء الاصطناعي ينظر مرة أخرى…",readHere:"لم يستجب قارئ الذكاء الاصطناعي، فقرأ جهازك الصورة. أخطاؤه أكثر، فحاول لاحقاً أو راجع كل كلمة.",noCamPhoto:"لم تفتح الكاميرا. اسمح باستخدامها، أو أغلق هذه الشاشة واختر صورة.",readM:"قرأنا القائمة كلها ولم نجد فيها شيئاً من حساسياتك. قارنها بالعبوة قبل الأكل.",aiName:"مساعد الذكاء الاصطناعي",notRuledOut:"تعذر فحص: {list}. هذا التقدير لا يعني خلو المنتج منها، فاقرأ العبوة.",likely:"غالبًا خطر",likelyHas:"غالبًا يحتوي على: ",likelyM:"لم نجد قائمة مكونات مؤكدة، فهذا تقدير من اسم المنتج ونوعه. لا تأكله إلا إذا أكدت العبوة خلوه مما يسبب لك الحساسية.",oftenM:"لم نجد قائمة مكونات مؤكدة. منتجات مثل هذا كثيرًا ما تحتوي على: {list}. اقرأ العبوة قبل الأكل.",inName:"مذكور في اسم المنتج",kind:"هذا النوع من المنتجات يحتوي عليه عادة",kindOften:"هذا النوع من المنتجات كثيرًا ما يحتوي عليه",aiSays:"تقدير الذكاء الاصطناعي لهذا النوع من المنتجات",askingAI:"لا توجد قائمة في قواعد البيانات. نسأل الذكاء الاصطناعي ليبحث في الإنترنت: ",nameOnlyS:"وجدنا المنتج، لكن بدون قائمة مكوناته.",addOFF:"أضف مكوناته ليستفيد الجميع",nameOnly:"وجدنا الاسم لكن بدون قائمة مكونات: ",savedOn:"نستخدم قائمة المكونات التي صوّرتها يوم {date} للمنتج",shootAgain:"صوّرها مرة أخرى",savedNow:"تم الحفظ. سيستخدم هذا الجهاز هذه القائمة عند مسح هذا الباركود مرة أخرى.",fromSaved:"فحصنا صورتك المحفوظة. قد تتغير المكونات، فقارنها بالعبوة.",pasteL:"تعذّر المسح؟ اكتب المكونات",pastePh:"اكتب المكونات المكتوبة على العبوة، مثلاً: دقيق قمح، سكر، حليب مجفف",codeL:"رقم الباركود",badCode:"هذا الرقم ليس باركود كاملاً. راجع الأرقام أسفل الخطوط واكتبها مرة أخرى.",aiNote:"يفتح Google ويرسل إليه اسم المنتج والحساسيات التي اخترتها.",foreignText:"يبدو أن جزءًا من النص بلغة أخرى لا يمكن فحصها بالكامل هنا. ابحث عن القائمة بالعربية أو الإنجليزية، أو اسأل الشركة المصنعة.",unsure:"كلمة غير واضحة في الصورة، راجع العبوة",ocrRest:"قد تفوت قراءة الصور بعض الكلمات، لذلك لا يمكن استبعاد: ",addName:"لم نفحصه بهذه اللغة. أضف اسمه بالعربية أو الإنجليزية أيضًا.",notSeen:"لم يظهر في هذه القائمة",cant:"تعذر فحص حساسيتك",shoot:"صوّر المكونات",words:"الكلمات التي نبحث عنها",tip:"للتصوير: اجعل قائمة المكونات تملأ الإطار. أبقِها مستوية واستخدم إضاءة جيدة.",undo:"تراجع",fixed:"صححنا: ",notFound:"غير موجود في قواعد بيانات المنتجات: ",web:"ابحث عنه في الإنترنت",geminiAsk:"أدخل مفتاح Gemini للبحث عن هذا الباركود عبر الإنترنت. سيبقى المفتاح في علامة التبويب الحالية فقط. يمكنك الحصول على مفتاح من aistudio.google.com. اضغط إلغاء لاستخدام روابط البحث العادية فقط.",geminiSearching:"جارٍ مطالبة Gemini بالبحث عن هذا الباركود…",geminiFound:"وجد Gemini سجلاً محتملاً للمنتج. راجع المصادر وقارن بالعبوة.",geminiFailed:"لم يتمكن Gemini من تأكيد قائمة مكونات لهذا الباركود.",aiModeBtn:"وضع الذكاء الاصطناعي — هل يحتوي هذا المنتج على مسببات حساسيتك؟",aiModeQuestion:'وضع الذكاء الاصطناعي: هل يحتوي "{product}" على "{allergies}"؟',aiModeBusy:"يبحث الذكاء الاصطناعي عن المنتج ومسببات الحساسية المحددة…",aiModeDone:"انتهى بحث الذكاء الاصطناعي. راجع الملاحظات والمصادر أدناه.",aiModeNoInfo:"لم يجد الذكاء الاصطناعي معلومات كافية عن هذا المنتج تحديداً. افحص العبوة.",aiFound:"احتمال وجود مسبب حساسية في بحث الذكاء الاصطناعي",aiNotListed:"لم يظهر في المصدر الذي راجعه الذكاء الاصطناعي (وهذا لا يثبت غيابه)",aiUnknown:"تعذر التأكد من المصادر",aiDisclaimer:"بحث بالذكاء الاصطناعي فقط — وليس ملصق العبوة المؤكد. عدم ظهور تطابق لا يثبت السلامة.",onlineCheck:"تذكر نتيجة بحث أو ذكاء اصطناعي احتمال وجود مسبب حساسية، لكنها ليست قائمة مكونات مؤكدة بالباركود. افحص العبوة.",egyptSearch:"بحث مخصص للمنتجات في مصر",egyptPrefix:"يبدأ هذا الباركود بالرقم 622، وهو بادئة GS1 مرتبطة بمصر، لكنها لا تثبت بلد تصنيع الطعام.",googleEgypt:"بحث Google مصر",bingSearch:"بحث Bing",noApiKey:"لم يتم إدخال مفتاح Gemini. يمكنك استخدام روابط البحث العادية.",noIng:"قواعد البيانات تعرف اسم المنتج، لكن لم يضف أحد مكوناته. صوّر القائمة مرة واحدة وسيتذكرها هذا الجهاز لهذا الباركود.",foreign:"القائمة على الإنترنت بلغة أخرى ولا يمكن فحصها بالكامل. صوّر العبوة.",aim:"وجّه الكاميرا نحو الباركود، أو اكتب الرقم.",find:"ابحث",close:"إغلاق",noCam:"لم تفتح الكاميرا. اسمح باستخدامها أو اكتب الرقم.",history:"السجل",clear:"امسح السجل",clearQ:"هل تريد حذف السجل كله وقوائم المكونات المحفوظة للباركود؟",local:"",ocrM:"لم نجد أسماء مقلقة في النص المقروء من صورتك، لكن القارئ قد يُسقط كلمات. قارن النص بالعبوة.",typeCode:"تعذرت قراءة الباركود. اكتب الأرقام المكتوبة تحته:",other:"حساسية أخرى",otherHint:"غير موجودة في القائمة؟ اكتب اسمها. نبحث فقط عن الكلمات التي تكتبها، فأضف كل اسم تعرفه بالعربية والإنجليزية، وافصل بينها بفاصلة.",add:"أضف",ownPh:"مثلاً: ثوم، garlic",already:"اخترنا من القائمة: ",added:"أضفنا: ",remove:"احذف",ownNote:". أما الحساسية التي أضفتها فبحثنا فقط عن الكلمات التي كتبتها.",title:"فاحص المكونات",sub:"اكتشف مسببات الحساسية المختبئة في قائمة المكونات.",yours:"حساسيتك",scanType:"امسح",photoL:"صورة المكونات",itemL:"امسح الباركود",ph:"تظهر هنا الكلمات المطابقة لحساسياتك بعد الفحص.",go:"افحص المكونات",
 
 loading:"جارٍ تحميل قراءة الصور.",noPhoto:"قراءة الصور غير متاحة هنا.",sent:"تُرسل الصور إلى Claude لقراءتها.",reading:"جارٍ قراءة الملصق…",unreadable:"تعذرت قراءة القائمة. صوّرها من مسافة أقرب وبإضاءة جيدة.",compare:"فحصنا صورة الملصق. المربع يعرض فقط ما يطابق حساسيتك.",identifying:"جارٍ التعرف على المنتج…",unknown:"تعذر التعرف عليه. صوّر قائمة المكونات.",searching:"جارٍ البحث عن مكونات: ",noList:"لم نجد قائمة موثوقة. صوّر قائمة المكونات مرة واحدة وسيتذكرها هذا الجهاز لهذا الباركود.",fromWeb:"هذه القائمة من الإنترنت وليست من عبوتك.",fromBarcode:"تم العثور على سجلات المنتج من الباركود.",fail:"لم ينجح المسح. حاول مرة أخرى.",
 pick:"اختر نوع الحساسية",pickM:"حدد حساسية واحدة على الأقل ثم افحص مرة أخرى.",nothing:"لا يوجد ما نفحصه",nothingM:"أضف قائمة المكونات بالعربية أو الإنجليزية.",risk:"خطر",riskM:"لا تأكل هذا. يحتوي على ما يسبب لك الحساسية.",check:"تأكد أولاً",checkM:"مصدر محتمل أو خفي. تأكد من الشركة المصنعة قبل الأكل.",unread:" بعض الكلمات غير مقروءة.",pack:"غير مؤكد أنه آمن",packM:"لا توجد أسماء مقلقة في القائمة من الإنترنت، لكن عبوتك قد تختلف. صوّر مكوناتها قبل الأكل.",ok:"آمن حسب سجلين متطابقين",okM:"لم تظهر مسببات الحساسية المحددة في سجلين متطابقين للمكونات مرتبطين بالباركود. هذا لا يضمن السلامة. قارن النتيجة بملصق العبوة.",possible:"قد يكون آمناً",possibleSafe:"قد يكون آمناً — معلومات محدودة",possibleSafeM:"لا تظهر حساسياتك في قاعدة بيانات واحدة لهذا الباركود، لكن سجلاً واحداً لا يكفي للتأكد. اقرأ العبوة.",noneMatches:"لم نجد كلمات مرتبطة بحساسياتك المحددة في هذه القائمة.",allergyMatches:"الكلمات المطابقة لحساسياتك المحددة",ingredientsFrom:"قائمة المكونات من",containsLabel:"يحتوي على",mayContainLabel:"قد يحتوي على",offName:"أوبن فود فاكتس",usdaName:"قاعدة بيانات الغذاء الأمريكية",blurry:"تعذرت قراءة بعض الكلمات بوضوح. صوّر القائمة من مسافة أقرب وبإضاءة جيدة، أو اكتب المكونات.",manualCheck:"تأكد أولاً",manualCheckM:"هذا النص غير مرتبط بسجل باركود موثوق. افحص العبوة.",
@@ -1096,7 +1126,7 @@ function scan(text){
  }
  return hits;
 }
-let byOcr=false,mine=new Set(),lookup=false,src=null,st=["loading",""],lang=/^ar/i.test(navigator.language)?"ar":"en",fullList="",currentBarcode="";
+let byOcr=false,readAll=false,mine=new Set(),lookup=false,src=null,st=["loading",""],lang=/^ar/i.test(navigator.language)?"ar":"en",fullList="",currentBarcode="";
 try{mine=new Set(JSON.parse(read("allergies")||"[]"));lang=read("lang")||lang}catch(e){}
 function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function read(k){
@@ -1212,12 +1242,12 @@ function check(quiet){
  else if(blind.length)show("check",t.cant,blind.join(lang=="ar"?"، ":", ")+": "+t.addName);
  else if(src?.noList)show("check",t.cant,t.noIng);
  else if(lookup&&src?.foreign)show("check",t.check,t.foreign);
- else if(looksForeign(text))show("check",t.check,t.foreignText);
+ else if(!(byOcr&&readAll)&&looksForeign(text))show("check",t.check,t.foreignText);
  else if(lookup&&src?.sourceConflict)show("check",t.check,t.conflict);
  else if(lookup&&src?.complete&&src?.trusted&&src?.barcodeVerified&&src?.sourceCount>=2)show("ok",t.ok,t.okM);
  else if(lookup&&src?.complete&&src?.trusted&&src?.barcodeVerified&&src?.sourceCount===1)show("possible",t.possibleSafe,t.possibleSafeM);
  else if(lookup)show("check",t.pack,t.packM);
- else if(byOcr)show("check",t.check,t.ocrM);
+ else if(byOcr)show("check",t.check,readAll?t.readM:t.ocrM);
  else show("check",t.manualCheck,t.manualCheckM);
  const yes=[...new Set(hits.filter(h=>h.level=="risk").map(h=>A.some(a=>a[0]===h.name)?name(h.name):h.name))];
  const sep=lang=="ar"?"، ":", ";
@@ -1249,7 +1279,7 @@ function showSource(){
  const t=T[lang],l=document.createElement("a");l.href=src.url;l.textContent=src.missing?t.web:t.source;l.target="_blank";l.rel="noopener";l.style.color="inherit";
  const localSource=n=>n==="Open Food Facts"?t.offName:n==="USDA FoodData Central"?t.usdaName:n==="AI helper"?t.aiName:n;
  p.textContent=src.remembered?t.savedOn.replace("{date}",new Date(src.remembered).toLocaleDateString(lang=="ar"?"ar-EG":"en-GB",{dateStyle:"medium"}))+" "+src.name+". ":src.nameOnly?t.nameOnly+src.name+". ":src.missing?(src.down?.length&&!src.sourcesChecked?.length?"":t.notFound)+src.name+". ":t.found+src.name+". "+t.match+" ";if(!src.remembered)p.append(l);
- if(src.remembered&&photoAgain){const b=document.createElement("button");b.textContent=t.shootAgain;b.style.cssText="display:block;margin-top:8px";const item=photoAgain;b.onclick=()=>{photoFor=item;$("photo").click()};p.append(b)}
+ if(src.remembered&&photoAgain){const b=document.createElement("button");b.textContent=t.shootAgain;b.style.cssText="display:block;margin-top:8px";const item=photoAgain;b.onclick=()=>{openPhoto(item)};p.append(b)}
  if(src.sourcesChecked?.length){const row=document.createElement("span");row.textContent="\n"+t.dbs+": "+src.sourcesChecked.map(localSource).join(lang==="ar"?"، ":", ");p.append(row)}
  if(src.down?.length){const row=document.createElement("strong");row.style.display="block";row.textContent=t.noReply+": "+src.down.map(localSource).join(lang==="ar"?"، ":", ")+". "+t.noReplyTip;p.append(row)}
  if(src.egyptGS1){const row=document.createElement("div");row.textContent=t.egyptPrefix;p.append(row)}
@@ -1287,7 +1317,7 @@ function record(v){
  const text=fullList.trim(),x=text.length>6000?text.slice(0,6000)+" [?]":text;if(!text&&!src?.missing)return;
  // Keep where the text came from, so opening it later gives the same answer.
  const s=(lookup||!text)&&src?Object.fromEntries(["name","url","foreign","complete","trusted","barcodeVerified","sourceCount","sourceConflict","unverifiedOnline","noList","item","sources","sourcesChecked","missing","nameOnly","down"].map(k=>[k,src[k]])):null;
- hist=[{t:Date.now(),v,k:shown,x,s,c:text?"":currentBarcode,a:[...mine],f:byOcr?"o":lookup?"l":""},...hist.filter(h=>h.x!==x||!x&&h.c!==currentBarcode)].slice(0,20);
+ hist=[{t:Date.now(),v,k:shown,x,s,c:text?"":currentBarcode,a:[...mine],f:byOcr?(readAll?"a":"o"):lookup?"l":""},...hist.filter(h=>h.x!==x||!x&&h.c!==currentBarcode)].slice(0,20);
  saveHist();showHist();
 }
 function showHist(){
@@ -1297,7 +1327,7 @@ function showHist(){
   const b=document.createElement("button"),was=h.v==="ok"&&h.f!=="l";b.className="h-"+(was?"check":h.v==="unsure"?(h.k==="possibleSafe"?"possible":"check"):h.v);
   const when=new Date(h.t).toLocaleString(lang=="ar"?"ar-EG":"en-GB",{dateStyle:"medium",timeStyle:"short"});
   b.textContent=(was?t.check:t[h.k]||t[h.v])+" – "+when+"\n"+String(h.x||h.s?.name||h.c||"").replace(/\s+/g," ").slice(0,70)+"\n"+h.a.map(id=>A.some(a=>a[0]==id)?name(id):id).join(lang==="ar"?"، ":", ");
-  b.onclick=()=>{if($("go").disabled)return;fullList=h.x;byOcr=h.f=="o";lookup=h.f=="l";src=h.s?{...h.s}:null;currentBarcode=h.c||"";if(src?.missing)src.extraLinks=searchLinks(h.c,src.nameOnly?src.name:"");$("paste").value="";showSource();check()};
+  b.onclick=()=>{if($("go").disabled)return;fullList=h.x;byOcr=h.f=="o"||h.f=="a";readAll=h.f=="a";$("seen").hidden=true;lookup=h.f=="l";src=h.s?{...h.s}:null;currentBarcode=h.c||"";if(src?.missing)src.extraLinks=searchLinks(h.c,src.nameOnly?src.name:"");$("paste").value="";showSource();check()};
   $("hist").append(b);
  }
 }
@@ -1306,7 +1336,7 @@ $("paste").onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key=="Enter"&&!$("go").dis
 for(const b of document.querySelectorAll("[data-l]"))b.onclick=()=>{setLang(b.dataset.l);save("lang",lang)};
 setLang(lang);
 $("go").onclick=check;
-$("paste").oninput=()=>{stale();box("");fullList=$("paste").value;lookup=false;byOcr=false;src=null;currentBarcode="";showSource();say("local")};
+$("paste").oninput=()=>{stale();$("seen").hidden=true;box("");fullList=$("paste").value;lookup=false;byOcr=false;src=null;currentBarcode="";showSource();say("local")};
 const CDN="https://cdn.jsdelivr.net/npm/";
 const load=u=>new Promise((ok,no)=>{const t=document.createElement("script");t.src=CDN+u;t.onload=ok;t.onerror=()=>{t.remove();no()};document.head.append(t)});
 async function sharpen(blob){
@@ -1353,11 +1383,66 @@ async function readFree(blob){
  if(extra.length)text+="\n[?] "+[...new Set(extra)].join(", ");
  return text;
 }
+// Built-in photo filters: even out shadows, stretch the contrast, lift dark photos and sharpen the print.
+// They only change light and sharpness. Nothing is redrawn, so no word can be added or lost.
+const PHOTO_MAX=1800;
+function drawPhoto(img){
+ const w=img.videoWidth||img.width,h=img.videoHeight||img.height,k=Math.min(2,PHOTO_MAX/Math.max(w,h)),c=document.createElement("canvas");
+ c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));
+ const g=c.getContext("2d",{willReadFrequently:true});g.imageSmoothingQuality="high";g.drawImage(img,0,0,c.width,c.height);return c;
+}
+function enhance(from){
+ const W=from.width,H=from.height,c=document.createElement("canvas");c.width=W;c.height=H;
+ const g=c.getContext("2d",{willReadFrequently:true});g.drawImage(from,0,0);
+ const d=g.getImageData(0,0,W,H),p=d.data,n=W*H,y=new Float32Array(n);
+ for(let i=0;i<n;i++)y[i]=.299*p[i*4]+.587*p[i*4+1]+.114*p[i*4+2];
+ // The light falling on each part, from an average over a wide square around it.
+ const mean=(src,R)=>{
+  const S=new Float64Array((W+1)*(H+1)),out=new Float32Array(n);
+  for(let j=0;j<H;j++){let row=0;for(let i=0;i<W;i++){row+=src[j*W+i];S[(j+1)*(W+1)+i+1]=S[j*(W+1)+i+1]+row}}
+  for(let j=0;j<H;j++){const t=Math.max(0,j-R)*(W+1),u=Math.min(H,j+R+1)*(W+1),hh=(u-t)/(W+1);
+   for(let i=0;i<W;i++){const a=Math.max(0,i-R),b=Math.min(W,i+R+1);out[j*W+i]=(S[u+b]-S[t+b]-S[u+a]+S[t+a])/((b-a)*hh)}}
+  return out;
+ };
+ const light=mean(y,Math.max(24,Math.max(W,H)/12|0));let all=0;for(let i=0;i<n;i++)all+=light[i];all/=n;
+ const flat=new Float32Array(n),hist=new Uint32Array(256);
+ for(let i=0;i<n;i++){const v=y[i]*Math.pow((all+12)/(light[i]+12),.6);flat[i]=v;hist[Math.min(255,v|0)]++}
+ const at=q=>{let s=0;for(let v=0;v<256;v++){s+=hist[v];if(s>=n*q)return v}return 255};
+ const lo=at(.01),hi=Math.max(lo+40,at(.99)),soft=mean(flat,Math.max(1,Math.max(W,H)/900|0));
+ // A dark photo is lifted; a bright one is left as it is.
+ const mid=Math.min(.9,Math.max(.1,(at(.5)-lo)/(hi-lo))),gamma=mid<.45?Math.max(.6,Math.log(.45)/Math.log(mid)):1;
+ for(let i=0;i<n;i++){
+  const v=flat[i]+.7*(flat[i]-soft[i]),to=255*Math.pow(Math.min(1,Math.max(0,(v-lo)/(hi-lo))),gamma),k=to/(y[i]+1);
+  for(let j=0;j<3;j++){const o=p[i*4+j];p[i*4+j]=Math.min(255,.5*o*Math.min(k,6)+.5*(to+(o-y[i])))}
+ }
+ g.putImageData(d,0,0);return c;
+}
+const toBlob=c=>new Promise(r=>c.toBlob(r,"image/jpeg",.88));
+const toURL=b=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(b)});
+// Reads a label with the helper's AI. Only the picture is sent, never the allergies.
+async function helperRead(blob){
+ const stop=new AbortController(),t=setTimeout(()=>stop.abort(),45000);
+ try{
+  const res=await fetch(HELPER.replace(/\/$/,"")+"/read",{method:"POST",headers:{"Content-Type":"text/plain"},body:await toURL(blob),signal:stop.signal});
+  if(!res.ok)throw new Error("read "+res.status);
+  const j=await res.json();if(typeof j.text!="string")throw new Error("read");return {text:j.text,full:j.full===true,other:j.other===true};
+ }finally{clearTimeout(t)}
+}
+// The improved photo is read first. If words are missing, the photo as it was taken is read too, and both texts are checked.
+async function readWithAI(better,plain){
+ say("aiReading");
+ const one=await helperRead(better);let two=null;
+ if(!one.full&&!one.other&&one.text){say("aiAgain");two=await helperRead(plain).catch(()=>null)}
+ const full=one.full||!!two?.full,text=[one.text,two?.text].filter(Boolean).join("\n");
+ if(!/\p{L}{3}/u.test(text))return say("unreadable");
+ // With one whole list, gaps in a copy of it don't matter. Without one, the answer must say that words are missing.
+ byOcr=true;readAll=full;fullList=full?text.replace(/\[\?\]/g," "):one.other?text:text+"\n[?]";say("compare");
+}
 async function readOnPhone(blob){
  say("reading");
  const text=await readFree(blob);
  if(/UNREADABLE/.test(text)||!/\p{L}{3}/u.test(text))return say("unreadable");
- byOcr=true;fullList=text;say("compare");
+ byOcr=true;readAll=false;fullList=text;say(HELPER?"readHere":"compare");
 }
 const USDA_KEY="DEMO_KEY"; // Public demo key. A personal key belongs in the helper, never here.
 // Address of the helper in helper/worker.js. It holds the keys, so none are in this page. Empty means it is not set up.
@@ -1372,10 +1457,10 @@ async function usdaJSON(q){
 let stream=null,reader=null,scanning=false;
 function stopCam(){
  scanning=false;reader?.reset();reader=null;stream?.getTracks().forEach(t=>t.stop());stream=null;
- $("video").srcObject=null;$("cam").hidden=true;
+ $("video").srcObject=null;$("cam").hidden=true;if($("cam").classList.contains("snap"))photoFor=null;
 }
 async function openCam(){
- $("cam").hidden=false;scanning=true;$("code").value="";$("camMsg").textContent="";
+ $("cam").classList.remove("snap");$("cam").hidden=false;scanning=true;$("code").value="";$("camMsg").textContent="";
  const v=$("video"),opts={video:{facingMode:"environment",width:{ideal:1280}}};
  const hit=c=>{if(!scanning)return;navigator.vibrate?.(80);stopCam();look(c)};
  try{
@@ -1532,7 +1617,7 @@ let photoFor=null,photoAgain=null;
 function savedLists(){try{const v=JSON.parse(read("photoLists")||"{}");return v&&typeof v=="object"&&!Array.isArray(v)?v:{}}catch(e){return {}}}
 const plainCode=c=>digits(c).replace(/^0+/,"");
 function saveList(item,text){
- const all=savedLists();all[plainCode(item.code)]={name:item.name,text:text.slice(0,6000),t:Date.now()};
+ const all=savedLists();all[plainCode(item.code)]={name:item.name,text:text.slice(0,6000),full:readAll&&text.length<=6000,t:Date.now()};
  save("photoLists",JSON.stringify(Object.fromEntries(Object.entries(all).sort((a,b)=>b[1].t-a[1].t).slice(0,100))));
 }
 let ask=null; // set at startup when Claude web search is available
@@ -1603,7 +1688,7 @@ function showMissing(quiet){
  $("result").hidden=false;$("why").textContent=$("label").textContent="";box("");
  if(est.length)showEstimate(est);else show("check",t.cant,src.nameOnly?t.noIng:t.noList);
  const b=document.createElement("button");b.textContent=t.shoot;b.style.cssText="display:block;margin-top:12px;background:#fff;color:#14201c";
- const item={code:currentBarcode,name:src.name};b.onclick=()=>{photoFor=item;$("photo").click()};
+ const item={code:currentBarcode,name:src.name};b.onclick=()=>{openPhoto(item)};
  $("verdict").append(b);if(quiet!==true){record($("verdict").className);$("verdict").scrollIntoView({block:"center"})}
 }
 // Ask the helper to look on the web. It gets the barcode, name and type, never the allergies.
@@ -1632,12 +1717,12 @@ function goodCode(c){
  }
  return "";
 }
-const lock=on=>{for(const i of ["photo","itemBtn","go","text","paste"])$(i).disabled=on};
+const lock=on=>{for(const i of ["photo","photoBtn","itemBtn","go","text","paste"])$(i).disabled=on};
 async function find(raw){
  const code=goodCode(digits(raw));
  if(!code)return say("badCode");
  currentBarcode=code;
- stale();fullList="";box("");$("paste").value="";src=null;showSource();lookup=false;byOcr=false;lock(true);say("searching",code);
+ stale();$("seen").hidden=true;fullList="";box("");$("paste").value="";src=null;showSource();lookup=false;byOcr=false;lock(true);say("searching",code);
  const codes=[...new Set([code,code.length===12?"0"+code:code,code.length===13&&code.startsWith("0")?code.slice(1):code])];
  const names={off:"Open Food Facts",usda:"USDA FoodData Central",ai:"AI helper"};
  // A 404 means the database answered "no such product". Any other error means it did not answer.
@@ -1674,7 +1759,7 @@ async function find(raw){
   src={name:known||saved.name||code,url:"",remembered:saved.t,sourcesChecked:checked,down,img:off?.img||null,extraLinks:searchLinks(code,known)};
   photoAgain={code,name:known||saved.name||code};
   // Anything the databases do know, such as a "may contain" note, is checked together with the photo.
-  fullList=[saved.text,p?.text].filter(Boolean).join("\n");byOcr=true;showSource();say("fromSaved");
+  fullList=[saved.text,p?.text].filter(Boolean).join("\n");byOcr=true;readAll=!!saved.full;showSource();say("fromSaved");
   return check();
  }
  const item={name:"",kind:"",...(p?.item||off?.item)};
@@ -1714,6 +1799,23 @@ async function find(raw){
  lookup=true;fullList=p.text;say(tagHit||p.trusted&&p.barcodeVerified?"fromBarcode":"fromWeb");check();
 }
 $("itemBtn").onclick=openCam;
+// A photo of the ingredients: take one now, or choose one already on the device.
+const touch=matchMedia("(pointer:coarse)");
+function openPhoto(item){photoFor=item;$("photoPick").showModal()}
+$("photoBtn").onclick=()=>openPhoto(null); // for any product, so it is not tied to the last barcode
+$("pickFile").onclick=()=>{$("photoPick").close();$("photo").click()};
+// Phones open their own camera app, which has focus and flash. Computers use the camera screen here.
+$("pickCam").onclick=()=>{$("photoPick").close();touch.matches||!navigator.mediaDevices?.getUserMedia?$("snap").click():openShot()};
+$("pickClose").onclick=()=>$("photoPick").close();
+$("photoPick").onclick=e=>{if(e.target===$("photoPick")){const b=$("photoPick").getBoundingClientRect();if(e.clientY<b.top||e.clientY>b.bottom||e.clientX<b.left||e.clientX>b.right)$("photoPick").close()}};
+async function openShot(){
+ $("cam").classList.add("snap");$("cam").hidden=false;scanning=true;$("camMsg").textContent="";$("shutter").disabled=true;
+ try{
+  const got=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment",width:{ideal:2560},height:{ideal:1440}}});
+  if(!scanning||!$("cam").classList.contains("snap"))return got.getTracks().forEach(t=>t.stop());
+  stream=got;$("video").srcObject=got;await $("video").play();$("shutter").disabled=false;$("shutter").focus();
+ }catch(e){if(scanning)$("camMsg").textContent=T[lang].noCamPhoto}
+}
 $("closeCam").onclick=stopCam;
 async function look(raw){try{await find(raw)}catch(e){lock(false);say("fail")}}
 const typed=()=>{
@@ -1737,47 +1839,52 @@ document.addEventListener("click",()=>setTimeout(showWords));
  const ai=sample&&limits.images,web=ai&&limits.webSearch;
  if(sample&&limits.webSearch)ask=sample;
  $("photoBtn").hidden=false;say(ai?"sent":"local");
- const shrink=async f=>{
-  const img=await createImageBitmap(f),k=Math.min(1,2000/Math.max(img.width,img.height)),c=document.createElement("canvas");
-  c.width=img.width*k;c.height=img.height*k;c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-  return new Promise(r=>c.toBlob(r,"image/jpeg",.9));
- };
  const busy=on=>{lock(on);for(const b of $("chips").children)b.disabled=on};
- function onPick(id,work){
-  $(id).onchange=async e=>{
-   const f=e.target.files[0],item=photoFor;photoFor=null;e.target.value="";if(!f)return;
-   stale();fullList="";box("");$("paste").value="";src=null;currentBarcode="";showSource();lookup=false;byOcr=false;busy(true);
-   try{await work(await shrink(f))}catch(err){say("fail")}
-   busy(false);if(!fullList)return;
-   if(item){saveList(item,fullList);say("savedNow")}
-   check();
-  };
+ async function usePhoto(from,item){
+  stale();fullList="";box("");$("paste").value="";src=null;currentBarcode="";showSource();lookup=false;byOcr=false;$("seen").hidden=true;busy(true);
+  try{
+   say("improving");
+   const plain=drawPhoto(from.size?await createImageBitmap(from):from);
+   await new Promise(r=>setTimeout(r,30)); // lets the message appear before the work starts
+   const better=await toBlob(enhance(plain));
+   URL.revokeObjectURL($("seenImg").src);$("seenImg").src=URL.createObjectURL(better);$("seen").hidden=false;
+   await readPhoto(better,await toBlob(plain));
+  }catch(err){say("fail")}
+  busy(false);if(!fullList)return;
+  if(item){saveList(item,fullList);say("savedNow")}
+  check();
  }
- // Choosing a photo with the main button is for any product, so it is not tied to the last barcode.
- $("photoBtn").addEventListener("click",e=>{if(e.isTrusted)photoFor=null});
- onPick("photo",async blob=>{
-  say("reading");
+ for(const id of ["photo","snap"])$(id).onchange=e=>{
+  const f=e.target.files[0],item=photoFor;photoFor=null;e.target.value="";if(f)usePhoto(f,item);
+ };
+ $("shutter").onclick=()=>{
+  const v=$("video"),item=photoFor;if(!v.videoWidth)return;
+  const c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;c.getContext("2d").drawImage(v,0,0);
+  stopCam();usePhoto(c,item);
+ };
+ async function readPhoto(better,plain){
   // Use image understanding when available, then run the app's allergy matcher.
   if(ai){
    try{
     const selected=[...mine].map(name);
     const out=await sample(
      "Read this food package photo. Find the complete ingredient list AND every 'contains', 'may contain', allergy, warning, or cross-contact statement. Copy the text exactly in Arabic or English. Do not guess missing words; mark unreadable parts [?]. Then add a final line beginning SELECTED ALLERGY CHECK: and list which of these selected allergies are explicitly present in the printed ingredients or warnings: "+selected.join(", ")+". If none are explicitly present, write NONE FOUND. Do not say the product is safe. If the ingredient list is not visible/readable, output UNREADABLE.",
-     {images:[blob],cache:false}
+     {images:[better],cache:false}
     );
     const visionText=String(out?.text||"").trim();
     if(visionText&&!/UNREADABLE/i.test(visionText)&&/\p{L}{2}/u.test(visionText)){
-     fullList=visionText+(out.truncated?" [?]":"");say("compare");return;
+     byOcr=true;readAll=false;fullList=visionText+(out.truncated?" [?]":"");say("compare");return;
     }
    }catch(e){}
   }
-  // Offline OCR fallback supports Arabic and English.
+  if(HELPER)try{return await readWithAI(better,plain)}catch(e){}
+  // If the AI reader is down or has used up its free daily share, this device reads the photo.
   try{
-   await readOnPhone(blob);
+   await readOnPhone(plain);
    if(fullList)return;
   }catch(e){}
   say("unreadable");
- });
+ }
 })();
 </script>
 <script>
