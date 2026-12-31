@@ -313,7 +313,7 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
 #none b{display:block;margin-bottom:4px;font-size:1.25rem;color:var(--ink)}
 #histBox:not([hidden])+#none{display:none}
 
-#idle,#next{display:none}
+#idle,#next,#ownL,#pick{display:none}
 @media(min-width:600px) and (max-width:999px){.chips{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* Laptop: one green bar on top, the page under it.
@@ -360,13 +360,29 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
   #p-profile>section{flex:1;display:flex;flex-wrap:wrap;align-items:center;align-content:start;gap:12px}
   #p-profile h2{flex:0 0 100%;margin-bottom:12px}
   .chips{display:contents}
-  .chips button,#otherBtn{flex:none;width:auto;max-width:100%;min-height:56px;margin:0;padding:6px 24px;border-radius:16px;font-size:1.25rem;font-weight:500;line-height:1.3}
-  .chips button::after{display:none}
+  /* Only the chosen words show. The rest are in the list under the search box. */
+  .chips button[aria-pressed=false],#otherBtn,#ownList{display:none}
+  .chips button{flex:none;gap:14px;width:auto;max-width:100%;min-height:56px;padding:6px 20px 6px 24px;border-radius:16px;font-size:1.25rem;font-weight:500;line-height:1.3}
+  html[dir=rtl] .chips button{padding:6px 24px 6px 20px}
   .chips button[aria-pressed=true],.chips button[aria-pressed=true]:hover:not(:disabled){background-color:var(--on);color:var(--on-ink)}
-  #otherBtn{gap:12px;padding-inline:18px;background:none;color:var(--tint)}
-  #otherBtn:hover:not(:disabled){background:none;text-decoration:underline;text-underline-offset:6px}
-  #otherBtn::after{order:-1}
-  #otherBox{order:1;flex:0 1 480px;margin-inline-end:max(0px,100% - 480px)}
+  .chips button[aria-pressed=true]::after{width:14px;height:14px;border-radius:0;-webkit-mask:none;mask:none;transform:rotate(45deg);opacity:.75;background:linear-gradient(currentColor 0 0) center/100% 2px no-repeat,linear-gradient(currentColor 0 0) center/2px 100% no-repeat}
+  .chips button:hover::after{opacity:1}
+  #p-profile #otherBox{display:block!important;position:relative;order:1;flex:0 1 480px;margin-inline-end:max(0px,100% - 480px);padding:12px 0 0;animation:none}
+  #ownL{display:block;margin-bottom:8px;font-weight:500}
+  #otherBox .add{margin:0}
+  #own{min-height:60px;padding-inline:20px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--hair);font-size:1.125rem}
+  html[dir=rtl] #own:placeholder-shown{direction:rtl}
+  #own:focus{box-shadow:inset 0 0 0 2.5px var(--tint)}
+  .add:has(#own:placeholder-shown) button{display:none}
+  #otherBox>[data-i=otherHint]{display:none;margin:0;order:2}
+  #otherBox.unknown>[data-i=otherHint]{display:block;position:absolute;top:calc(100% + 10px);inset-inline:4px}
+  #ownMsg{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+  #pick:not([hidden]){display:block}
+  #pick{position:absolute;z-index:5;top:calc(100% + 8px);inset-inline:0;max-height:min(312px,44vh);overflow:auto;padding:8px;border-radius:16px;background:var(--card);box-shadow:0 0 0 1.5px var(--hair),0 24px 48px -16px rgba(4,34,24,.45)}
+  #pick div{padding:10px 14px;border-radius:10px;font-size:1.0625rem;cursor:pointer}
+  #pick div:hover{background:var(--fill)}
+  #pick div[aria-selected=true]{background:var(--fill-2)}
+  #p-profile>section:has(#otherBox.unknown) #next{margin-top:96px}
   #p-profile>section::after{content:"";order:2;flex:0 0 100%}
   #next:not([hidden]){display:block}
   #next{order:3;min-height:56px;margin-top:16px;padding:0 32px;border-radius:16px;background:var(--act);color:var(--act-ink);font-size:1.125rem;font-weight:600}
@@ -526,7 +542,7 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
 <section><h2 data-i="yours"></h2><div class="chips" id="chips"></div>
 <details id="wordsBox"><summary data-i="words"></summary><p id="words" class="small"></p></details>
 <button id="otherBtn" data-i="other" aria-expanded="false"></button>
-<div id="otherBox" hidden><p class="small" data-i="otherHint"></p><div class="add"><input id="own" maxlength="60" dir="auto"><button id="addBtn" data-i="add"></button></div><p class="small" id="ownMsg" role="status"></p><div id="ownList"></div></div><button id="next" hidden><span data-t="en">Start scanning</span><span data-t="ar">ابدأ الفحص</span></button></section>
+<div id="otherBox" hidden><p class="small" data-i="otherHint"></p><label id="ownL" for="own"><span data-t="en">Add an allergy</span><span data-t="ar">أضف حساسية</span></label><div class="add"><input id="own" maxlength="60" dir="auto"><button id="addBtn" data-i="add"></button></div><div id="pick" role="listbox" hidden></div><p class="small" id="ownMsg" role="status"></p><div id="ownList"></div></div><button id="next" hidden><span data-t="en">Start scanning</span><span data-t="ar">ابدأ الفحص</span></button></section>
 
 <details id="credits"><summary data-i="credits"></summary>
 <p class="small"><b data-i="creditData"></b>: <bdi dir="ltr"><a href="https://world.openfoodfacts.org" target="_blank" rel="noopener" dir="ltr">Open Food Facts</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener" dir="ltr">ODbL</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener" dir="ltr">CC BY-SA</a> images) · <a href="https://fdc.nal.usda.gov" target="_blank" rel="noopener" dir="ltr">USDA FoodData Central</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener" dir="ltr">CC0</a>)</bdi></p>
@@ -1563,6 +1579,56 @@ document.addEventListener("click",()=>setTimeout(showWords));
   $("for").classList.toggle("none",!list.length);$("next").hidden=!list.length;
   $("forList").textContent=list.length?list.join(ar?"، ":", "):ar?"اختر حساسيتك أولاً":"Pick your allergies first";
  };
+ // On a laptop, Profile shows only the chosen allergies. A search box holds the rest of the list.
+ {
+  const lap=matchMedia("(min-width:1000px),(min-width:600px) and (hover:hover) and (pointer:fine)"),own=$("own"),pick=$("pick"),box=$("otherBox");
+  let at=-1;
+  own.autocomplete="off";
+  const close=()=>{pick.hidden=true;at=-1;own.setAttribute("aria-expanded","false");own.removeAttribute("aria-activedescendant")};
+  const mark=i=>{
+   const all=[...pick.children];at=all.length?(i+all.length)%all.length:-1;
+   all.forEach((x,k)=>x.setAttribute("aria-selected",k===at));
+   if(at<0)return own.removeAttribute("aria-activedescendant");
+   own.setAttribute("aria-activedescendant",all[at].id);all[at].scrollIntoView({block:"nearest"});
+  };
+  const fill=()=>{
+   if(!lap.matches)return;
+   const typed=norm(own.value).trim(),hits=[];
+   for(const chip of $("chips").children){
+    if(chip.getAttribute("aria-pressed")==="true")continue;
+    const a=A.find(a=>a[0]===chip.dataset.id),names=[a[0],a[2]].map(norm);
+    // Another name works too: "whey" finds Milk.
+    const rank=!typed||names.some(n=>n.startsWith(typed)||n.startsWith("ال"+typed))?0:names.some(n=>n.includes(typed))?1:typed.length>2&&list(a[3]).some(n=>norm(n).startsWith(typed))?2:3;
+    if(rank<3)hits.push([rank,chip]);
+   }
+   pick.textContent="";at=-1;own.removeAttribute("aria-activedescendant");
+   hits.sort((a,b)=>a[0]-b[0]).forEach(([,chip],i)=>{
+    const row=document.createElement("div");row.id="pick"+i;row.setAttribute("role","option");row.setAttribute("aria-selected","false");
+    row.textContent=chip.textContent;row.dir="auto";row.style.textAlign="start";row.dataset.id=chip.dataset.id;pick.append(row);
+   });
+   pick.hidden=!hits.length;own.setAttribute("aria-expanded",!pick.hidden);
+   box.classList.toggle("unknown",!hits.length&&typed.length>1);
+  };
+  const take=row=>{own.value="";[...$("chips").children].find(c=>c.dataset.id===row.dataset.id)?.click();fill();own.focus()};
+  if(lap.matches){own.setAttribute("role","combobox");own.setAttribute("aria-controls","pick");own.setAttribute("aria-autocomplete","list");close()}
+  for(const when of ["focus","input","click"])own.addEventListener(when,fill);
+  own.addEventListener("keydown",e=>{
+   if(!lap.matches)return;
+   if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(pick.hidden)fill();mark(at<0&&e.key==="ArrowUp"?-1:at+(e.key==="ArrowDown"?1:-1))}
+   else if(e.key==="Escape"){close()}
+   else if(e.key==="Enter"){if(at>=0){e.preventDefault();e.stopImmediatePropagation();take(pick.children[at])}else setTimeout(fill)}
+  },true);
+  // Keep the cursor in the box while a row is pressed.
+  pick.addEventListener("mousedown",e=>e.preventDefault());
+  pick.addEventListener("click",e=>{const row=e.target.closest("[role=option]");if(row)take(row)});
+  own.addEventListener("blur",()=>{close();if(!own.value)box.classList.remove("unknown")});
+  $("addBtn").addEventListener("click",()=>box.classList.remove("unknown"));
+  // Removing a word the person added takes it off the device's list as well.
+  $("chips").addEventListener("click",e=>{
+   const chip=e.target.closest("button"),i=chip&&lap.matches?A.findIndex(a=>a[0]===chip.dataset.id)-N:-1;
+   if(i>=0&&chip.getAttribute("aria-pressed")==="true"){e.stopPropagation();e.preventDefault();$("ownList").children[i]?.click()}
+  },true);
+ }
  $("next").addEventListener("click",()=>{open("scanner");$("t-scanner").focus({preventScroll:true})});
  new MutationObserver(showFor).observe($("chips"),{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["aria-pressed"]});
  // A laptop has room for the typing box, and typing is easier there than using a camera.
