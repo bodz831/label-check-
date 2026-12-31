@@ -174,8 +174,14 @@ details[open]::details-content{height:auto;opacity:1}
 #otherBtn::after{content:"";flex:none;width:16px;height:16px;background:linear-gradient(currentColor 0 0) center/100% 2.5px no-repeat,linear-gradient(currentColor 0 0) center/2.5px 100% no-repeat;transition:transform var(--t-spring) var(--spring)}
 #otherBtn[aria-expanded=true]::after{transform:rotate(135deg)}
 #undo:not([hidden]),#install:not([hidden]){display:block}
-#undo,#install,#acctBtn{width:fit-content;min-height:46px;margin:12px auto 0;background:none;color:var(--tint);font-weight:600}
-#install,#acctBtn{margin-top:18px}#acctBtn{display:block}#acctBtn+#install{margin-top:4px}
+#undo,#install{width:fit-content;min-height:46px;margin:12px auto 0;background:none;color:var(--tint);font-weight:600}
+#install{margin-top:18px}
+#acctBtn{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;margin-top:16px;padding:10px 18px 10px;border-radius:22px;background:var(--card);color:var(--ink);box-shadow:var(--lift);text-align:start}
+#acctBtn i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--act);color:var(--act-ink);font-style:normal}#acctBtn i svg{width:24px;height:24px}
+#acctBtn span{flex:1;min-width:0;display:grid;gap:1px}#acctBtn span b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:1.0625rem;font-weight:650}#acctBtn small{color:var(--soft);font-size:.875rem;font-weight:400}
+#acctBtn::after{content:"";flex:none;width:9px;height:9px;border:solid var(--tint);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}html[dir=rtl] #acctBtn::after{transform:rotate(-135deg)}
+#acctBtn.in i{background:var(--lime);color:#0b2b20}#acctBtn.in svg,#acctBtn:not(.in) #acctFace{display:none}#acctFace{font-size:1.1875rem;text-transform:uppercase}
+@media(max-width:599px),(max-width:999px) and (hover:none){#p-profile:not([hidden]){display:flex;flex-direction:column}#p-profile>#acctBtn{order:-1;margin:0 0 14px}}
 #acct{width:min(430px,calc(100% - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:22px;border:0;border-radius:26px;background:var(--card);color:var(--ink);overflow:auto}
 #acct::backdrop{background:rgba(4,16,11,.6)}
 #acct :is(form,#acctMe){display:grid;gap:10px}#acct [hidden]{display:none!important}
@@ -951,7 +957,7 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
 <button id="otherBtn" data-i="other" aria-expanded="false"></button>
 <div id="otherBox" hidden><p class="small" data-i="otherHint"></p><label id="ownL" for="own"><span data-t="en">Add an allergy</span><span data-t="ar">أضف حساسية</span></label><div class="add"><input id="own" maxlength="60" dir="auto"><button id="addBtn" data-i="add"></button></div><div id="pick" role="listbox" hidden></div><p class="small" id="ownMsg" role="status"></p><div id="ownList"></div></div><button id="undo" hidden><span data-t="en">Undo last change</span><span data-t="ar">تراجع عن آخر تغيير</span></button><button id="next" hidden><span data-t="en">Start scanning</span><span data-t="ar">ابدأ الفحص</span></button></section>
 
-<button id="acctBtn"></button>
+<button id="acctBtn"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.8-4 3.800-6 7.500-6s6.700 2 7.500 6"/></svg><b id="acctFace"></b></i><span><b id="acctName"></b><small id="acctSub"></small></span></button>
 <button id="install" hidden><span data-t="en">Install Label Check on this device</span><span data-t="ar">ثبّت Label Check على جهازك</span></button>
 <details id="news"><summary><span data-t="en">What’s new</span><span data-t="ar">ما الجديد</span></summary><p class="small"><span data-t="en">Added on 31 December 2026, after we wrote our competition file:</span><span data-t="ar">أضفناه يوم 31 ديسمبر 2026 بعد كتابة ملف المسابقة:</span></p><ul class="small"><li><span data-t="en">Take the photo right from the button, with filters that make it clearer.</span><span data-t="ar">التقاط الصورة من الزر مباشرة، مع فلاتر تجعلها أوضح.</span></li><li><span data-t="en">AI reads photos in Arabic and English. You can still have your own device read them.</span><span data-t="ar">الذكاء الاصطناعي يقرأ الصور بالعربية والإنجليزية، ويمكنك أن تجعل جهازك يقرؤها بدلاً منه.</span></li><li><span data-t="en">AI looks online for the ingredients when a barcode has no list.</span><span data-t="ar">الذكاء الاصطناعي يبحث في الإنترنت عن المكونات إذا لم نجد قائمة للباركود.</span></li><li><span data-t="en">One big answer, Safe or Risky, with the level under it.</span><span data-t="ar">إجابة واحدة كبيرة: آمن أو خطر، وتحتها الدرجة.</span></li><li><span data-t="en">A new design, with tabs for Profile, Scanner and History.</span><span data-t="ar">تصميم جديد فيه ثلاثة أقسام: ملفي، والماسح، والسجل.</span></li><li><span data-t="en">Install Label Check like an app; it opens without internet to check typed ingredients.</span><span data-t="ar">تثبيت الموقع كتطبيق يفتح بدون إنترنت لفحص المكونات المكتوبة.</span></li><li><span data-t="en">Undo your last allergy change.</span><span data-t="ar">التراجع عن آخر تغيير في حساسياتك.</span></li><li><span data-t="en">Optional account: sign in to keep your allergies and history online. Without it, they stay on this device.</span><span data-t="ar">حساب اختياري: سجّل الدخول لحفظ حساسياتك وسجلك على الإنترنت. بدونه تبقى على هذا الجهاز.</span></li></ul></details>
 <details id="credits"><summary data-i="credits"></summary>
@@ -2433,7 +2439,10 @@ document.addEventListener("click",()=>setTimeout(showWords));
   $("acctIn").hidden=view!=="in";$("acctNew").hidden=view!=="new";$("acctMe").hidden=view!=="me";
   $("acctT").textContent=view==="me"?say("Your account","حسابك"):view==="new"?say("Choose a new password","اختر كلمة مرور جديدة"):say("Sign in or create an account","سجّل الدخول أو أنشئ حساباً");
   $("acctWho").textContent=user?.email||"";
-  $("acctBtn").textContent=user?say("Your account: saved online","حسابك: محفوظ على الإنترنت"):say("Sign in to save online","سجّل الدخول للحفظ على الإنترنت");
+  $("acctBtn").classList.toggle("in",!!user);
+  $("acctFace").textContent=(user?.email||"")[0]||"";
+  $("acctName").textContent=user?user.email:say("Sign in","تسجيل الدخول");
+  $("acctSub").textContent=user?say("Signed in. Tap for your account","سجّلت الدخول. اضغط لفتح حسابك"):say("Keep your allergies and history on all your devices","احفظ حساسياتك وسجلك على كل أجهزتك");
   $("acctMsg").textContent=say(...notice);
  }
  function open_(v){view=v;tell();paint();if(!$("acct").open)$("acct").showModal()}
