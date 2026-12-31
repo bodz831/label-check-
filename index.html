@@ -4,6 +4,8 @@
 <meta name="theme-color" content="#0f4a39">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-10 -10 84 84%22 fill=%22none%22%3E%3Crect x=%22-10%22 y=%22-10%22 width=%2284%22 height=%2284%22 rx=%2220%22 fill=%22%230f4a39%22/%3E%3Cpath fill=%22%23d7fa66%22 d=%22M16 4h23l17 17v27a12 12 0 0 1-12 12H16A12 12 0 0 1 4 48V16A12 12 0 0 1 16 4Z%22/%3E%3Cpath fill=%22%237fcfa9%22 d=%22M39 4l17 17H45a6 6 0 0 1-6-6Z%22/%3E%3Cpath stroke=%22%230f4a39%22 stroke-opacity=%22.45%22 stroke-width=%225%22 stroke-linecap=%22round%22 d=%22M15 18h13%22/%3E%3Cpath class=%22tick%22 pathLength=%221%22 stroke=%22%230f4a39%22 stroke-width=%228%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 d=%22m17 38 10 10 18-19%22/%3E%3C/svg%3E">
 <title>Label Check</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
 
 <style>
 /* Label Check interface. Looks and movement only: the checking code is in the first script below. */
@@ -152,6 +154,9 @@ details[open]::details-content{height:auto;opacity:1}
 #otherBtn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:8px;text-align:start;color:var(--tint)}
 #otherBtn::after{content:"";flex:none;width:16px;height:16px;background:linear-gradient(currentColor 0 0) center/100% 2.5px no-repeat,linear-gradient(currentColor 0 0) center/2.5px 100% no-repeat;transition:transform var(--t-spring) var(--spring)}
 #otherBtn[aria-expanded=true]::after{transform:rotate(135deg)}
+#undo:not([hidden]),#install:not([hidden]){display:block}
+#undo,#install{width:fit-content;min-height:46px;margin:12px auto 0;background:none;color:var(--tint);font-weight:600}
+#install{margin-top:18px}
 #otherBox{padding:14px 2px 2px;animation:drop var(--t-smooth) var(--smooth)}
 @keyframes drop{from{opacity:0;transform:translateY(-14px) scale(.98)}}
 .add{display:flex;gap:8px;margin-top:10px}
@@ -495,6 +500,7 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
   #p-profile>section{display:flex;flex-direction:column;align-items:stretch}
   #p-profile .chips{order:1}#p-profile #otherBox{order:2}
   #next:not([hidden]){display:block}
+  #undo{order:3}#p-profile>section:has(#otherBox.unknown) #undo{margin-top:104px}#p-profile>section:has(#otherBox.unknown) #undo:not([hidden])~#next{margin-top:20px}
   #next{order:3;min-height:60px;margin-top:20px;border-radius:18px;background:var(--act);color:var(--act-ink);font-size:1.125rem;font-weight:600}
   #next:hover:not(:disabled){background:var(--act);filter:brightness(1.08)}
   #p-profile>section:has(#otherBox.unknown) #next{margin-top:104px}
@@ -913,9 +919,10 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
 <section><h2 data-i="yours"></h2><div class="chips" id="chips"></div>
 <details id="wordsBox"><summary data-i="words"></summary><p id="words" class="small"></p></details>
 <button id="otherBtn" data-i="other" aria-expanded="false"></button>
-<div id="otherBox" hidden><p class="small" data-i="otherHint"></p><label id="ownL" for="own"><span data-t="en">Add an allergy</span><span data-t="ar">أضف حساسية</span></label><div class="add"><input id="own" maxlength="60" dir="auto"><button id="addBtn" data-i="add"></button></div><div id="pick" role="listbox" hidden></div><p class="small" id="ownMsg" role="status"></p><div id="ownList"></div></div><button id="next" hidden><span data-t="en">Start scanning</span><span data-t="ar">ابدأ الفحص</span></button></section>
+<div id="otherBox" hidden><p class="small" data-i="otherHint"></p><label id="ownL" for="own"><span data-t="en">Add an allergy</span><span data-t="ar">أضف حساسية</span></label><div class="add"><input id="own" maxlength="60" dir="auto"><button id="addBtn" data-i="add"></button></div><div id="pick" role="listbox" hidden></div><p class="small" id="ownMsg" role="status"></p><div id="ownList"></div></div><button id="undo" hidden><span data-t="en">Undo last change</span><span data-t="ar">تراجع عن آخر تغيير</span></button><button id="next" hidden><span data-t="en">Start scanning</span><span data-t="ar">ابدأ الفحص</span></button></section>
 
-<details id="news"><summary><span data-t="en">What’s new</span><span data-t="ar">ما الجديد</span></summary><p class="small"><span data-t="en">Added on 31 December 2026, after we wrote our competition file:</span><span data-t="ar">أضفناه يوم 31 ديسمبر 2026 بعد كتابة ملف المسابقة:</span></p><ul class="small"><li><span data-t="en">Take the photo right from the button, with filters that make it clearer.</span><span data-t="ar">التقاط الصورة من الزر مباشرة، مع فلاتر تجعلها أوضح.</span></li><li><span data-t="en">AI reads photos in Arabic and English. You can still have your own device read them.</span><span data-t="ar">الذكاء الاصطناعي يقرأ الصور بالعربية والإنجليزية، ويمكنك أن تجعل جهازك يقرؤها بدلاً منه.</span></li><li><span data-t="en">AI looks online for the ingredients when a barcode has no list.</span><span data-t="ar">الذكاء الاصطناعي يبحث في الإنترنت عن المكونات إذا لم نجد قائمة للباركود.</span></li><li><span data-t="en">One big answer, Safe or Risky, with the level under it.</span><span data-t="ar">إجابة واحدة كبيرة: آمن أو خطر، وتحتها الدرجة.</span></li><li><span data-t="en">A new design, with tabs for Profile, Scanner and History.</span><span data-t="ar">تصميم جديد فيه ثلاثة أقسام: ملفي، والماسح، والسجل.</span></li></ul></details>
+<button id="install" hidden><span data-t="en">Install Label Check on this device</span><span data-t="ar">ثبّت Label Check على جهازك</span></button>
+<details id="news"><summary><span data-t="en">What’s new</span><span data-t="ar">ما الجديد</span></summary><p class="small"><span data-t="en">Added on 31 December 2026, after we wrote our competition file:</span><span data-t="ar">أضفناه يوم 31 ديسمبر 2026 بعد كتابة ملف المسابقة:</span></p><ul class="small"><li><span data-t="en">Take the photo right from the button, with filters that make it clearer.</span><span data-t="ar">التقاط الصورة من الزر مباشرة، مع فلاتر تجعلها أوضح.</span></li><li><span data-t="en">AI reads photos in Arabic and English. You can still have your own device read them.</span><span data-t="ar">الذكاء الاصطناعي يقرأ الصور بالعربية والإنجليزية، ويمكنك أن تجعل جهازك يقرؤها بدلاً منه.</span></li><li><span data-t="en">AI looks online for the ingredients when a barcode has no list.</span><span data-t="ar">الذكاء الاصطناعي يبحث في الإنترنت عن المكونات إذا لم نجد قائمة للباركود.</span></li><li><span data-t="en">One big answer, Safe or Risky, with the level under it.</span><span data-t="ar">إجابة واحدة كبيرة: آمن أو خطر، وتحتها الدرجة.</span></li><li><span data-t="en">A new design, with tabs for Profile, Scanner and History.</span><span data-t="ar">تصميم جديد فيه ثلاثة أقسام: ملفي، والماسح، والسجل.</span></li><li><span data-t="en">Install Label Check like an app; it opens without internet to check typed ingredients.</span><span data-t="ar">تثبيت الموقع كتطبيق يفتح بدون إنترنت لفحص المكونات المكتوبة.</span></li><li><span data-t="en">Undo your last allergy change.</span><span data-t="ar">التراجع عن آخر تغيير في حساسياتك.</span></li></ul></details>
 <details id="credits"><summary data-i="credits"></summary>
 <p class="small"><b data-i="creditData"></b>: <bdi dir="ltr"><a href="https://world.openfoodfacts.org" target="_blank" rel="noopener" dir="ltr">Open Food Facts</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener" dir="ltr">ODbL</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener" dir="ltr">CC BY-SA</a> images) · <a href="https://fdc.nal.usda.gov" target="_blank" rel="noopener" dir="ltr">USDA FoodData Central</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener" dir="ltr">CC0</a>)</bdi></p>
 <p class="small"><b data-i="creditCode"></b>: <bdi dir="ltr"><a href="https://github.com/zxing-js/library" target="_blank" rel="noopener" dir="ltr">ZXing for JS</a> (MIT) · <a href="https://github.com/naptha/tesseract.js" target="_blank" rel="noopener" dir="ltr">Tesseract.js</a> (Apache-2.0) · <a href="https://github.com/vercel/geist-font" target="_blank" rel="noopener" dir="ltr">Geist</a> (OFL) · <a href="https://github.com/IBM/plex" target="_blank" rel="noopener" dir="ltr">IBM Plex Sans Arabic</a> (OFL) · <a href="https://developers.cloudflare.com/workers-ai/models/qwen3.8-27b/" target="_blank" rel="noopener" dir="ltr">Qwen3.8 27B, Cloudflare Workers AI</a></bdi></p></details>
@@ -1194,7 +1201,7 @@ const stale=()=>{$("result").hidden=true};
 const refreshAI=()=>setTimeout(updateAIButton);
 function addChip(a){
  const b=document.createElement("button");b.dataset.id=a[0];b.dataset.e=a[1];b.textContent=name(a[0]);b.setAttribute("aria-pressed",mine.has(a[0]));
- b.onclick=()=>{mine.has(a[0])?mine.delete(a[0]):mine.add(a[0]);refreshAI();b.setAttribute("aria-pressed",mine.has(a[0]));fullList.trim()||src?.missing?check(true):stale();save("allergies",JSON.stringify([...mine]))};
+ b.onclick=()=>{mine.has(a[0])?mine.delete(a[0]):mine.add(a[0]);refreshAI();b.setAttribute("aria-pressed",mine.has(a[0]));fullList.trim()||src?.missing?check(true):stale();save("allergies",JSON.stringify([...mine]));changed()};
  $("chips").append(b);
 }
 A.forEach(addChip);
@@ -1212,7 +1219,7 @@ function addOwn(w){
  if(group)v.push(...list(group).map(norm));
  const a=[w,"",w,v.join(","),""];A.push(a);addChip(a);
 }
-const keep=()=>{save("allergies",JSON.stringify([...mine]));save("own",JSON.stringify(A.slice(N).map(a=>a[0])))};
+const keep=()=>{save("allergies",JSON.stringify([...mine]));save("own",JSON.stringify(A.slice(N).map(a=>a[0])));changed()};
 function ownList(){
  $("ownList").textContent="";
  for(const a of A.slice(N)){
@@ -1238,6 +1245,23 @@ function add(){
 }
 try{JSON.parse(read("own")||"[]").forEach(addOwn)}catch(e){}
 for(const id of mine)if(!A.some(a=>a[0]==id))mine.delete(id);
+// One step back, for an allergy tapped by mistake.
+const picks=()=>({mine:[...mine],own:A.slice(N).map(a=>a[0])});
+const samePicks=(a,b)=>["mine","own"].every(k=>a[k].length===b[k].length&&a[k].every(x=>b[k].includes(x)));
+let picksNow=picks(),picksBefore=null;
+function changed(){
+ const p=picks();if(samePicks(p,picksNow))return;
+ picksBefore=picksNow;picksNow=p;$("undo").hidden=false;
+}
+$("undo").onclick=()=>{
+ if(!picksBefore)return;
+ const back=picksBefore;
+ for(const a of A.slice(N))if(!back.own.includes(a[0])){A.splice(A.indexOf(a),1);[...$("chips").children].find(c=>c.dataset.id==a[0])?.remove()}
+ back.own.forEach(addOwn);mine=new Set(back.mine);
+ for(const b of $("chips").children)b.setAttribute("aria-pressed",mine.has(b.dataset.id));
+ keep();ownList();refreshAI();$("ownMsg").textContent="";picksNow=picks();picksBefore=null;$("undo").hidden=true;
+ fullList.trim()||src?.missing?check(true):stale();
+};
 $("addBtn").onclick=add;
 $("own").onkeydown=e=>{if(e.key=="Enter")add()};
 $("otherBtn").onclick=()=>{const o=$("otherBox").hidden;$("otherBox").hidden=!o;$("otherBtn").setAttribute("aria-expanded",o);if(o)$("own").focus()};
@@ -1777,7 +1801,7 @@ function goodCode(c){
  }
  return "";
 }
-const lock=on=>{for(const i of ["photo","photoBtn","itemBtn","go","text","paste"])$(i).disabled=on};
+const lock=on=>{for(const i of ["photo","photoBtn","itemBtn","go","text","paste","undo"])$(i).disabled=on};
 async function find(raw){
  const code=goodCode(digits(raw));
  if(!code)return say("badCode");
@@ -2354,5 +2378,14 @@ document.addEventListener("click",()=>setTimeout(showWords));
   need();
  }
  showFor();open(chosen().length?"scanner":"profile");
+}
+</script><script>
+// Install as an app. The page is always loaded fresh when there is internet; the saved copy is only for offline.
+if("serviceWorker" in navigator&&location.protocol==="https:"&&self===top)addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));
+{
+ const b=document.getElementById("install");let offer=null;
+ addEventListener("beforeinstallprompt",e=>{e.preventDefault();offer=e;b.hidden=false});
+ addEventListener("appinstalled",()=>{b.hidden=true});
+ b.onclick=()=>{offer?.prompt();offer=null;b.hidden=true};
 }
 </script></body></html>
