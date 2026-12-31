@@ -2283,7 +2283,7 @@ document.addEventListener("click",()=>setTimeout(showWords));
   const go=n=>{if(now!==n)open(n)};
   const fill={
    news(){note(say("See what we added lately","شاهد ما أضفناه مؤخراً"))},
-   profile(){for(const b of document.querySelectorAll("#p-profile .line"))if(!b.hidden)item(b.querySelector("b").innerText||b.querySelector("b").textContent,()=>{go("profile");b.click()},b.querySelector("svg"))},
+   profile(){for(const b of document.querySelectorAll("#p-profile .line"))if(!b.hidden)item((b.querySelector(`span>b>[data-t=${root.lang==="ar"?"ar":"en"}]`)||b.querySelector("span>b")).textContent,()=>{go("profile");b.click()},b.querySelector("svg"))},
    allergies(){const list=chosen();note(list.length?list.join(say(", ","، ")):say("No allergies chosen yet","لم تختر حساسية بعد"));item(say("Add an allergy","أضف حساسية"),()=>{go("allergies");if(!$("own").offsetWidth)$("otherBtn").click();$("own").focus()})},
    scanner(){
     for(const btn of document.querySelectorAll(".scan .btn"))if(!btn.hidden&&!btn.matches(":disabled,:has(:disabled)"))item(btn.textContent.trim(),()=>{go("scanner");btn.click()},btn.querySelector("svg"));
