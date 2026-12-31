@@ -188,7 +188,7 @@ details[open]::details-content{height:auto;opacity:1}
 #acct[open]{animation:acct-in .15s cubic-bezier(.2,.9,.3,1)}@keyframes acct-in{from{opacity:0;transform:translateY(28px) scale(.97)}}
 :is(#acct,#admin)::backdrop{background:rgba(4,16,11,.62)}:is(#acct,#admin) [hidden]{display:none!important}
 #acctClose{position:absolute;top:14px;inset-inline-end:14px;display:grid;place-items:center;width:44px;height:44px;min-height:0;padding:0;border-radius:50%}#acctClose svg{width:20px;height:20px}
-#acctHead{display:grid;justify-items:center;gap:6px;margin-bottom:20px;text-align:center}#acctHead h2{margin:8px 0 0;max-width:100%;overflow-wrap:anywhere;font-size:1.5rem}#acctHead p{margin:0;max-width:34ch}
+#acctHead{display:grid;justify-items:center;gap:6px;margin-bottom:20px;text-align:center}#acctHead h2{margin:8px 0 0;max-width:100%;overflow-wrap:anywhere;font-size:1.5rem}#acctHead p{margin:0;max-width:34ch;white-space:pre-line;unicode-bidi:plaintext;overflow-wrap:anywhere}#acctNameF{margin-bottom:14px}
 #acctPic{display:grid;place-items:center;width:72px;height:72px;border-radius:24px;background:var(--forest);font-style:normal}#acctPic svg{width:44px;height:44px}#acctPic b{display:none;font-size:1.875rem;text-transform:uppercase;color:#0b2b20}
 #acct.me #acctPic{border-radius:50%;background:var(--lime)}#acct.me #acctPic svg{display:none}#acct.me #acctPic b{display:block}
 #acct :is(form,#acctMe){display:grid;gap:14px}#acct :is(form,#acctMe)>button{width:100%;min-height:52px}
@@ -202,6 +202,11 @@ details[open]::details-content{height:auto;opacity:1}
 #repMine h3{margin:22px 0 8px}#admin{width:min(860px,100%);max-width:100%;height:min(900px,100dvh);max-height:100dvh;margin:auto;padding:22px max(18px,env(safe-area-inset-left));border:0;border-radius:30px;background:var(--bg);color:var(--ink);overflow:auto}
 @media(max-width:599px){#admin{border-radius:0}}
 #adminTop{display:flex;align-items:center;gap:8px;margin-bottom:16px}#adminTop h2{flex:1;margin:0;font-size:1.25rem}#adminTop button{flex:none;min-height:44px;padding:6px 14px;font-size:.9375rem}@media(max-width:599px){#adminTabs button{padding:6px 4px;font-size:.875rem}}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;--mark:#13803f}@media(prefers-color-scheme:dark){.charts{--mark:#1fa863}}
+.chart{min-width:0;margin:0;padding:18px;border-radius:22px;background:var(--card)}.chart h3{margin:0;font-size:1.0625rem}.chart>p{margin:2px 0 14px;color:var(--soft);font-size:.875rem}
+.bars{display:grid;grid-template-columns:minmax(0,auto) minmax(70px,1fr) auto;gap:10px 12px;align-items:center;margin:0;padding:0;list-style:none;font-size:.875rem}.bars li{display:contents}.bars span{overflow-wrap:anywhere}.bars i{height:14px;min-width:2px;width:var(--v);background:var(--mark);border-start-end-radius:4px;border-end-end-radius:4px}.bars li.none i{background:var(--hair)}.bars b{font-variant-numeric:tabular-nums}.bars li:hover i{filter:brightness(1.15)}
+.cols{position:relative;display:flex;height:120px;margin-top:30px;border-block:1px solid var(--hair)}.cols>u{position:absolute;bottom:calc(100% + 3px);inset-inline-start:0;color:var(--soft);font-size:.75rem;text-decoration:none}.cols>span{flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 1px}.cols i{width:100%;max-width:24px;height:var(--v);background:var(--mark);border-radius:4px 4px 0 0}.cols>span.on{background:var(--fill)}
+.ends{display:flex;justify-content:space-between;margin-top:6px;color:var(--soft);font-size:.75rem}.chart details{margin-top:8px}.chart summary{min-height:44px;font-size:.875rem;color:var(--soft)}.chart table{width:100%;border-collapse:collapse;font-size:.875rem}.chart td{padding:5px 0;border-top:1px solid var(--hair)}.chart td:last-child{text-align:end;font-variant-numeric:tabular-nums}
 #admin .seg{position:sticky;top:-22px;z-index:2;overflow-x:auto}#adminBody{display:grid;gap:12px;margin-top:16px}#admin .tile{background:var(--card)}#admin :is(input,select,textarea){background:var(--card)}#admin .good{display:grid;gap:12px;padding:18px;border-radius:22px;background:var(--card)}#admin .good :is(input,textarea){background:var(--fill)}
 .rep{margin:0 0 10px;padding:4px 18px;border-radius:18px;background:var(--card)}#acct .rep{background:var(--fill)}.rep summary{min-height:62px}.rep summary>span{flex:1;min-width:0;display:grid}.rep :is(b,small,p),.person :is(b,small){overflow-wrap:anywhere}.rep summary b{color:var(--ink)}.rep small,.person small{color:var(--soft);font-size:.8125rem;font-weight:400}.rep>div{display:grid;gap:10px;padding-bottom:16px}.rep p{margin:0}.rep .said{padding:10px 14px;border-radius:13px;background:var(--fill)}#acct .rep .said{background:var(--card)}#admin .rep :is(select,textarea){background:var(--fill)}.rep img{max-width:100%;border-radius:14px}
 .st{flex:none;padding:4px 11px;border-radius:99px;background:var(--fill-2);color:var(--ink);font-size:.8125rem;font-style:normal;font-weight:600}.st-open{background:var(--red);color:#fff}.st-reviewing,.st-waiting{background:var(--amber);color:#2b1d00}.st-resolved{background:var(--green);color:#fff}
@@ -1030,12 +1035,14 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
 <dialog id="acct" aria-labelledby="acctT"><button id="acctClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 <div id="acctHead"><i id="acctPic" aria-hidden="true"><svg class="logo" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path fill="#d7fa66" d="M16 4h23l17 17v27a12 12 0 0 1-12 12H16A12 12 0 0 1 4 48V16A12 12 0 0 1 16 4Z"/><path fill="#7fcfa9" d="M39 4l17 17H45a6 6 0 0 1-6-6Z"/><path stroke="#0f4a39" stroke-opacity=".45" stroke-width="5" stroke-linecap="round" d="M15 18h13"/><path class="tick" pathLength="1" stroke="#0f4a39" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="m17 38 10 10 18-19"/></svg><b></b></i><h2 id="acctT"></h2><p id="acctLead" class="small"></p></div>
 <form id="acctIn" novalidate><div class="seg" role="group"><button type="button" id="acctTabIn"><span data-t="en">Sign in</span><span data-t="ar">تسجيل الدخول</span></button><button type="button" id="acctTabUp"><span data-t="en">New account</span><span data-t="ar">حساب جديد</span></button></div>
+<label id="acctFull"><span data-t="en">Full name</span><span data-t="ar">الاسم الكامل</span><input id="acctFullIn" type="text" autocomplete="name" autocapitalize="words" maxlength="80" dir="auto"></label>
 <label><span data-t="en">Email</span><span data-t="ar">البريد الإلكتروني</span><input id="acctMail" type="text" inputmode="email" autocapitalize="none" spellcheck="false" autocomplete="username" maxlength="254" dir="ltr"></label>
 <label><span data-t="en">Password</span><span data-t="ar">كلمة المرور</span><span class="eye"><input id="acctPass" type="password" autocomplete="current-password" dir="ltr"><button type="button" id="acctEye" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="cut" d="M4 4l16 16"/></svg></button></span></label>
 <button class="main" id="acctGo"></button><button type="button" class="plain" id="acctForgot"><span data-t="en">Forgot password?</span><span data-t="ar">نسيت كلمة المرور؟</span></button></form>
 <form id="acctNew" novalidate hidden><label><span data-t="en">New password, 8 characters or more</span><span data-t="ar">كلمة مرور جديدة، 8 أحرف أو أكثر</span><input id="acctPass2" type="password" autocomplete="new-password" dir="ltr"></label><button class="main"><span data-t="en">Save password</span><span data-t="ar">حفظ كلمة المرور</span></button></form>
+<form id="acctNameF" novalidate hidden><label><span data-t="en">Your full name</span><span data-t="ar">اسمك الكامل</span><input id="acctNameIn" type="text" autocomplete="name" autocapitalize="words" maxlength="80" dir="auto"></label><button class="main"><span data-t="en">Save name</span><span data-t="ar">حفظ الاسم</span></button></form>
 <div id="acctMe" hidden><div class="tiles"><div class="tile"><b id="acctN1"></b><span data-t="en">Allergies</span><span data-t="ar">حساسيات</span></div><div class="tile"><b id="acctN2"></b><span data-t="en">Checks in History</span><span data-t="ar">فحوص في السجل</span></div></div>
-<button id="acctAdmin" class="main" hidden><span data-t="en">Admin dashboard</span><span data-t="ar">لوحة التحكم</span></button><button id="acctRep"><span data-t="en">Report a problem</span><span data-t="ar">أبلغ عن مشكلة</span></button><button id="acctOut" class="bad"><span data-t="en">Sign out</span><span data-t="ar">تسجيل الخروج</span></button></div>
+<button id="acctAdmin" class="main" hidden><span data-t="en">Admin dashboard</span><span data-t="ar">لوحة التحكم</span></button><button id="acctRep"><span data-t="en">Report a problem</span><span data-t="ar">أبلغ عن مشكلة</span></button><button id="acctRename"><span data-t="en">Change my name</span><span data-t="ar">تغيير اسمي</span></button><button id="acctOut" class="bad"><span data-t="en">Sign out</span><span data-t="ar">تسجيل الخروج</span></button></div>
 <div id="acctReport" hidden><form id="acctRepF" novalidate><label><span data-t="en">What is wrong?</span><span data-t="ar">ما المشكلة؟</span><select id="repKind"></select></label><label><span data-t="en">Product (optional)</span><span data-t="ar">المنتج (اختياري)</span><input id="repName" maxlength="180" dir="auto"></label><label><span data-t="en">Barcode (optional)</span><span data-t="ar">الباركود (اختياري)</span><input id="repCode" inputmode="numeric" maxlength="20" dir="ltr"></label><label><span data-t="en">Tell us what happened</span><span data-t="ar">أخبرنا بما حدث</span><textarea id="repText" maxlength="2000" dir="auto"></textarea></label><button class="main"><span data-t="en">Send report</span><span data-t="ar">أرسل البلاغ</span></button></form><div id="repMine"></div></div>
 <form id="acctRev" novalidate hidden><div class="stars" role="radiogroup" id="revStars"></div><label><span data-t="en">Tell us more (optional)</span><span data-t="ar">أخبرنا المزيد (اختياري)</span><textarea id="revText" maxlength="1200" dir="auto"></textarea></label><button class="main"><span data-t="en">Send review</span><span data-t="ar">أرسل التقييم</span></button></form>
 <p id="acctMsg" class="small" role="status"></p></dialog>
@@ -2485,31 +2492,33 @@ document.addEventListener("click",()=>setTimeout(showWords));
  const $=id=>document.getElementById(id),STORE="label-check-account",HOME="https://bodz831.github.io/label-check-/";
  const URL_="https://epdxwjosrkohnfmhbhyk.supabase.co",KEY="sb_publishable_y0tIDBmkbiE5P1WvELecvg_qKUI2zg4";
  const say=(en,ar)=>lang==="ar"?ar:en;
- let db=null,opening=null,user=null,role="",called="",timer=0,quiet=false,view="in",fresh_=false,notice=["",""];
+ let db=null,opening=null,user=null,role="",called="",timer=0,quiet=false,view="in",fresh_=false,naming=false,notice=["",""];
  const tell=(en="",ar="")=>{notice=[en,ar];$("acctMsg").textContent=say(en,ar)};
  function paint(){
   $("acctIn").hidden=view!=="in";$("acctNew").hidden=view!=="new";$("acctMe").hidden=view!=="me";$("acctReport").hidden=view!=="report";$("acctRev").hidden=view!=="review";
-  $("acct").classList.toggle("me",view==="me");$("acctPic").lastElementChild.textContent=(user?.email||"")[0]||"";
-  $("acctT").textContent=view==="me"?user?.email||"":view==="new"?say("Choose a new password","اختر كلمة مرور جديدة"):view==="report"?say("Report a problem","أبلغ عن مشكلة"):view==="review"?say("Review Label Check","قيّم فاحص المكونات"):fresh_?say("Create your account","أنشئ حسابك"):say("Welcome back","مرحبا بعودتك");
-  $("acctLead").textContent=view==="me"?say("Your allergies and history are saved online.","حساسياتك وسجلك محفوظان على الإنترنت."):view==="report"?say("Your report goes to the Label Check team.","يصل بلاغك إلى فريق فاحص المكونات."):view==="review"?say("The Label Check team reads your review.","يقرأ فريق فاحص المكونات تقييمك."):view==="new"?"":say("Your allergies, history and email are kept in an online database run by the Label Check team. Without an account, your list stays on this device.","تُحفظ حساسياتك وسجلك وبريدك في قاعدة بيانات على الإنترنت يديرها فريق فاحص المكونات. بدون حساب تبقى قائمتك على هذا الجهاز.");
+  $("acct").classList.toggle("me",view==="me");$("acctPic").lastElementChild.textContent=[...(called||user?.email||"")][0]||"";
+  $("acctFull").hidden=!fresh_;$("acctNameF").hidden=view!=="me"||!!called&&!naming;$("acctRename").hidden=!called||naming;$("acctFullIn").placeholder=$("acctNameIn").placeholder=say("First and last name","الاسم الأول واسم العائلة");
+  $("acctT").textContent=view==="me"?called||say("Your account","حسابك"):view==="new"?say("Choose a new password","اختر كلمة مرور جديدة"):view==="report"?say("Report a problem","أبلغ عن مشكلة"):view==="review"?say("Review Label Check","قيّم فاحص المكونات"):fresh_?say("Create your account","أنشئ حسابك"):say("Welcome back","مرحبا بعودتك");
+  $("acctLead").textContent=view==="me"?(user?.email||"")+"\n"+say("Your allergies and history are saved online.","حساسياتك وسجلك محفوظان على الإنترنت."):view==="report"?say("Your report goes to the Label Check team.","يصل بلاغك إلى فريق فاحص المكونات."):view==="review"?say("The Label Check team reads your review.","يقرأ فريق فاحص المكونات تقييمك."):view==="new"?"":say("Your name, email, allergies and history are kept in an online database run by the Label Check team. Without an account, your list stays on this device.","يُحفظ اسمك وبريدك وحساسياتك وسجلك في قاعدة بيانات على الإنترنت يديرها فريق فاحص المكونات. بدون حساب تبقى قائمتك على هذا الجهاز.");
   $("acctTabIn").setAttribute("aria-pressed",!fresh_);$("acctTabUp").setAttribute("aria-pressed",fresh_);
   $("acctGo").textContent=fresh_?say("Create account","إنشاء الحساب"):say("Sign in","تسجيل الدخول");$("acctForgot").hidden=fresh_;
   $("acctPass").autocomplete=fresh_?"new-password":"current-password";$("acctPass").placeholder=fresh_?say("8 characters or more","8 أحرف أو أكثر"):"";
   $("acctEye").setAttribute("aria-label",say("Show password","إظهار كلمة المرور"));$("acctClose").setAttribute("aria-label",T[lang].close);
   $("acctN1").textContent=mine.size;$("acctN2").textContent=hist.length;$("acctAdmin").hidden=role!=="admin";
   $("acctBtn").classList.toggle("in",!!user);
-  $("acctFace").textContent=(user?.email||"")[0]||"";
-  $("acctName").textContent=user?user.email:say("Sign in","تسجيل الدخول");
-  $("acctSub").textContent=user?say("Signed in. Tap for your account","سجّلت الدخول. اضغط لفتح حسابك"):say("Keep your allergies and history on all your devices","احفظ حساسياتك وسجلك على كل أجهزتك");
+  $("acctFace").textContent=[...(called||user?.email||"")][0]||"";
+  $("acctName").textContent=user?called||user.email:say("Sign in","تسجيل الدخول");
+  $("acctSub").textContent=user&&!called&&role?say("Tap to add your full name","اضغط لإضافة اسمك الكامل"):user?say("Signed in. Tap for your account","سجّلت الدخول. اضغط لفتح حسابك"):say("Keep your allergies and history on all your devices","احفظ حساسياتك وسجلك على كل أجهزتك");
   $("acctMsg").textContent=say(...notice);
  }
- function open_(v){view=v;tell();paint();if(!$("acct").open)$("acct").showModal()}
+ function open_(v){view=v;naming=false;tell();paint();if(!$("acct").open)$("acct").showModal()}
  const reason=e=>{
   const m=String(e?.message||e);
   if(/invalid login/i.test(m))return["Email or password is incorrect.","البريد أو كلمة المرور غير صحيحة."];
   if(/not confirmed/i.test(m))return["Open the confirmation email we sent you first, then sign in.","افتح رسالة التأكيد التي أرسلناها إلى بريدك أولاً، ثم سجّل الدخول."];
   if(/already/i.test(m))return["This email already has an account. Sign in instead.","لهذا البريد حساب بالفعل. سجّل الدخول."];
   if(/rate limit|security purposes|too many/i.test(m))return["Too many tries. Wait a few minutes, then try again.","محاولات كثيرة. انتظر بضع دقائق ثم حاول مجدداً."];
+  if(m==="name")return["Write your full name first.","اكتب اسمك الكامل أولاً."];
   if(/password/i.test(m))return["Choose a stronger password, with at least 8 characters.","اختر كلمة مرور أقوى، من 8 أحرف على الأقل."];
   if(/email/i.test(m))return["Enter a valid email address.","اكتب بريداً إلكترونياً صحيحاً."];
   return["Couldn’t reach your account. Check your internet and try again.","تعذر الوصول إلى حسابك. تحقق من الإنترنت وحاول مجدداً."];
@@ -2536,13 +2545,22 @@ document.addEventListener("click",()=>setTimeout(showWords));
   if(same(sent,[...mine]))save("acctDirty","0");
  }
  const unsaved=()=>tell("Your last change is saved on this device, but not online yet. It will be sent next time.","آخر تغيير محفوظ على هذا الجهاز، لكنه لم يُحفظ على الإنترنت بعد. سنرسله في المرة القادمة.");
+ // The full name each person types. Without one, the database keeps the first part of the email as a nickname, which is never shown here.
+ const full=id=>{const v=$(id).value.trim().replace(/\s+/g," ");if((v.match(/\p{L}/gu)||[]).length<2)throw Error("name");return v};
+ const nick=(n,u)=>n.trim().toLowerCase()===(u.email||"").split("@")[0].toLowerCase()?"":n.trim();
+ const share=async n=>{
+  if(!need(await db.from("profiles").update({display_name:n}).eq("id",user.id).select("id"))?.length)throw Error("not saved");
+  need(await db.from("reviews").update({display_name:n}).eq("user_id",user.id));
+ };
  async function enter(u,fresh){
   user=u;paint();
   let row=null;
   for(let i=0;i<5&&!row;i++){if(i)await new Promise(r=>setTimeout(r,400));row=need(await db.from("profiles").select("allergy_names,role,display_name").eq("id",u.id).maybeSingle())}
   if(user!==u)return;
   if(!row)throw Error("no profile");
-  role=row.role||"";called=row.display_name||"";
+  role=row.role||"";called=nick(String(row.display_name||""),u);
+  if(!called){called=nick(String(u.user_metadata?.display_name||""),u);if(called)share(called).catch(e=>console.warn("Account:",e))}
+  paint();
   // An allergy is never dropped silently: this device's list and the account's list are joined, unless this device's list belonged to someone else's account.
   const cloud=listed(row.allergy_names),before=read("acctUser"),other=!!before&&before!==u.id,local=[...mine];
   const next=!cloud.length?local:other&&fresh?cloud:fresh||read("acctDirty")==="1"?[...new Set([...cloud,...local])]:cloud;
@@ -2595,7 +2613,7 @@ document.addEventListener("click",()=>setTimeout(showWords));
    if(who!==typed&&user&&role!=="admin"){if(need(await db.rpc("activate_builtin_admin"))){role="admin";paint()}else{open_("new");tell("Choose a new admin password first, with at least 12 characters.","اختر كلمة مرور جديدة للمشرف أولاً، من 12 حرفاً على الأقل.")}}
    return;
   }
-  const d=need(await db.auth.signUp({email:email(),password:pass("acctPass"),options:{emailRedirectTo:HOME}}));
+  const n=full("acctFullIn"),d=need(await db.auth.signUp({email:email(),password:pass("acctPass"),options:{data:{display_name:n},emailRedirectTo:HOME}}));
   if(d.user?.identities?.length===0)throw Error("already");
   if(d.session)return arrive(d.user);
   fresh_=false;$("acctPass").value="";paint();
@@ -2607,12 +2625,17 @@ document.addEventListener("click",()=>setTimeout(showWords));
   need(await db.auth.resetPasswordForEmail(email(),{redirectTo:HOME}));
   tell("If this email has an account, a link to change the password is on its way.","إذا كان لهذا البريد حساب، فسيصلك رابط لتغيير كلمة المرور.");
  });
+ $("acctRename").onclick=()=>{naming=true;$("acctNameIn").value=called;tell();paint();$("acctNameIn").focus()};
+ $("acctNameF").onsubmit=e=>{e.preventDefault();work(async()=>{
+  const n=full("acctNameIn");need(await db.auth.updateUser({data:{display_name:n}}));await share(n);
+  called=n;naming=false;$("acctNameIn").value="";tell("Your name is saved.","حُفظ اسمك.");paint();
+ })};
  $("acctNew").onsubmit=e=>{e.preventDefault();work(async()=>{
   const d=need(await db.auth.updateUser({password:pass("acctPass2")}));if(/@label-check\.invalid$/.test(d.user.email))need(await db.rpc("activate_builtin_admin"));$("acctPass2").value="";await arrive(d.user);
  })};
  $("acctOut").onclick=()=>work(async()=>{
   clearTimeout(timer);if(read("acctDirty")==="1")await push().catch(()=>{});
-  user=null;role=called="";light(0);$("revText").value="";$("repMine").replaceChildren();$("repText").value="";$("adminBody").replaceChildren();await db.auth.signOut({scope:"local"});view="in";
+  user=null;role=called="";naming=false;$("acctFullIn").value=$("acctNameIn").value="";light(0);$("revText").value="";$("repMine").replaceChildren();$("repText").value="";$("adminBody").replaceChildren();await db.auth.signOut({scope:"local"});view="in";
   tell("You’re signed out. Your list and history are still on this device.","سجّلت الخروج. قائمتك وسجلك ما زالا على هذا الجهاز.");paint();
  });
  // Small builders: every word from the database goes in as plain text, never as page code.
@@ -2693,14 +2716,48 @@ document.addEventListener("click",()=>setTimeout(showWords));
  // Admin dashboard. The database refuses all of this to anyone who isn't an admin; hiding the button is only for tidiness.
  let part="home",turnNo=0;
  const PARTS={home:["Overview","نظرة عامة"],reports:["Reports","البلاغات"],people:["Accounts","الحسابات"],goods:["Products","المنتجات"],stars:["Reviews","التقييمات"]};
+ // Graphs, drawn from the same rows the lists below use. One colour, because each graph counts one thing.
+ const num=n=>Number(n||0).toLocaleString(lang==="ar"?"ar-EG":"en-GB");
+ const card=(title,sub)=>{const c=el("div","","chart"),p=el("p",sub);p.setAttribute("role","status");c.append(el("h3",title),p);return c};
+ const bars=(title,sub,rows)=>{
+  const c=card(title,sub),u=el("ul","","bars"),top=Math.max(1,...rows.map(r=>r[1]));
+  for(const [name,n] of rows){const li=el("li","",n?"":"none"),i=el("i");i.style.setProperty("--v",n/top*100+"%");li.append(el("span",name),i,el("b",num(n)));u.append(li)}
+  c.append(u);return c;
+ };
+ const DAYS=14;
+ const days=(title,times)=>{
+  const now_=new Date(),rows=Array.from({length:DAYS},(_,i)=>[new Date(now_.getFullYear(),now_.getMonth(),now_.getDate()-DAYS+1+i),0]);
+  for(const t of times){const d=new Date(t),r=rows.find(r=>r[0].toDateString()===d.toDateString());if(r)r[1]++}
+  const day=d=>d.toLocaleDateString(lang==="ar"?"ar-EG":"en-GB",{day:"numeric",month:"short"}),sum=rows.reduce((n,r)=>n+r[1],0),total=say("Last 14 days: ","آخر "+num(DAYS)+" يوماً: ")+num(sum);
+  const c=card(title,total),box=el("div","","cols"),top=Math.max(1,...rows.map(r=>r[1])),note=c.querySelector("p");
+  box.setAttribute("aria-hidden","true");box.append(el("u",num(top)));
+  const pick=x=>{for(const y of box.children)y.classList.toggle("on",y===x)};
+  for(const [d,n] of rows){const x=el("span"),i=el("i");i.style.setProperty("--v",n/top*100+"%");x.append(i);x.onpointerenter=x.onclick=()=>{pick(x);note.textContent=day(d)+": "+num(n)};box.append(x)}
+  box.onpointerleave=e=>{if(e.pointerType==="mouse"){pick();note.textContent=total}};
+  const ends=el("div","","ends");ends.append(el("span",day(rows[0][0])),el("span",say("Today","اليوم")));
+  const more=el("details"),table=el("table");for(const [d,n] of rows){const tr=el("tr");tr.append(el("td",day(d)),el("td",num(n)));table.append(tr)}
+  more.append(el("summary",say("See the numbers","اعرض الأرقام")),table);c.append(box,ends,more);return c;
+ };
+ async function graphs(){
+  const get=async(title,ask,draw)=>{try{return draw(need(await ask)||[])}catch(e){console.warn("Admin:",e);return [card(title,say("This graph couldn’t be loaded.","تعذر تحميل هذا الرسم."))]}};
+  const people=say("New accounts per day","الحسابات الجديدة كل يوم"),state=say("Reports by status","البلاغات حسب الحالة"),kinds=say("Reports by problem","البلاغات حسب المشكلة"),rated=say("Star reviews","التقييمات بالنجوم");
+  const all=await Promise.all([
+   get(people,db.rpc("admin_dashboard_accounts"),r=>[days(people,r.map(x=>x.created_at))]),
+   get(rated,db.from("reviews").select("rating").limit(1000),r=>[bars(rated,r.length?say("Average: ","المتوسط: ")+(r.reduce((n,x)=>n+x.rating,0)/r.length).toLocaleString(lang==="ar"?"ar-EG":"en-GB",{maximumFractionDigits:1})+say(" / "," من ")+num(5):say("No reviews yet.","لا توجد تقييمات بعد."),[5,4,3,2,1].map(n=>[num(n)+" ★",r.filter(x=>x.rating===n).length]))]),
+   get(state,db.from("reports").select("status,category").order("created_at",{ascending:false}).limit(1000),r=>{
+    const by=(map,key)=>Object.keys(map).map(k=>[two(map,k),r.filter(x=>x[key]===k).length]),sub=r.length?say("All reports: ","كل البلاغات: ")+num(r.length):say("No reports yet.","لا توجد بلاغات بعد.");
+    return [bars(state,sub,by(STATES,"status")),...(r.length?[bars(kinds,sub,by(KINDS_,"category").filter(x=>x[1]).sort((a,b)=>b[1]-a[1]))]:[])];
+   })]);
+  const g=el("div","","charts");g.append(...all.flat());return g;
+ }
  const loadPart={
   async home(){
-   const [a,b]=await Promise.all([db.rpc("admin_dashboard_stats"),db.from("reports").select("id",{count:"exact",head:true}).in("status",["open","reviewing","waiting"])]);
+   const [a,b,g]=await Promise.all([db.rpc("admin_dashboard_stats"),db.from("reports").select("id",{count:"exact",head:true}).in("status",["open","reviewing","waiting"]),graphs()]);
    const d=need(a),s=(Array.isArray(d)?d[0]:d)||{},open=b.error?s.open_reports:b.count,grid=el("div","","tiles");
    for(const [n,en,ar,go] of [[open,"Open reports","بلاغات مفتوحة","reports"],[s.registered_users,"Accounts","حسابات","people"],[s.shared_products,"Products","منتجات","goods"],[s.guest_sessions,"Guest visits, teammate’s site","زيارات بدون حساب، موقع الزميل"],[s.scans_today,"Checks today, signed in","فحوص اليوم بحساب"],[s.total_scans,"All checks, signed in","كل الفحوص بحساب"],[s.total_reports,"All reports","كل البلاغات"],[s.resolved_reports,"Resolved reports","بلاغات تم حلها"]]){
     const t=el(go?"button":"div","","tile");t.append(el("b",Number(n||0).toLocaleString(lang==="ar"?"ar-EG":"en-GB")),el("span",say(en,ar)));if(go){t.type="button";t.onclick=()=>showPart(go)}grid.append(t);
    }
-   return [grid];
+   return [grid,g];
   },
   async reports(){
    const [a,b]=await Promise.all([db.from("reports").select("*,report_messages(*)").order("created_at",{ascending:false}).limit(100),db.rpc("admin_reporters")]);
