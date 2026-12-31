@@ -1,21 +1,21 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#3f1759">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-10 -10 84 84%22 fill=%22none%22%3E%3Crect x=%22-10%22 y=%22-10%22 width=%2284%22 height=%2284%22 rx=%2220%22 fill=%22%233f1759%22/%3E%3Cpath fill=%22%23fff5e1%22 d=%22M16 4h23l17 17v27a12 12 0 0 1-12 12H16A12 12 0 0 1 4 48V16A12 12 0 0 1 16 4Z%22/%3E%3Cpath fill=%22%23c79bf2%22 d=%22M39 4l17 17H45a6 6 0 0 1-6-6Z%22/%3E%3Cpath stroke=%22%23c79bf2%22 stroke-width=%225%22 stroke-linecap=%22round%22 d=%22M15 18h13%22/%3E%3Cpath class=%22tick%22 pathLength=%221%22 stroke=%22%236b2bb3%22 stroke-width=%228%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 d=%22m17 38 10 10 18-19%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0f4a39">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-10 -10 84 84%22 fill=%22none%22%3E%3Crect x=%22-10%22 y=%22-10%22 width=%2284%22 height=%2284%22 rx=%2220%22 fill=%22%230f4a39%22/%3E%3Cpath fill=%22%23d7fa66%22 d=%22M16 4h23l17 17v27a12 12 0 0 1-12 12H16A12 12 0 0 1 4 48V16A12 12 0 0 1 16 4Z%22/%3E%3Cpath fill=%22%237fcfa9%22 d=%22M39 4l17 17H45a6 6 0 0 1-6-6Z%22/%3E%3Cpath stroke=%22%230f4a39%22 stroke-opacity=%22.45%22 stroke-width=%225%22 stroke-linecap=%22round%22 d=%22M15 18h13%22/%3E%3Cpath class=%22tick%22 pathLength=%221%22 stroke=%22%230f4a39%22 stroke-width=%228%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 d=%22m17 38 10 10 18-19%22/%3E%3C/svg%3E">
 <title>Label Check</title>
 
 <style>
 /* Label Check interface. Looks and movement only: the checking code is in the first script below. */
 :root{
   color-scheme:light;
-  /* Brand: aubergine, grape, lilac and label cream. Red, yellow and green are kept for results only. */
-  --aubergine:#3f1759; --grape:#6b2bb3; --lilac:#e2cdf9; --cream:#fff5e1;
-  --bg:#f6f1fa; --card:#fff; --fill:#f3ebfa; --fill-2:#e7daf4;
-  --ink:#24102f; --soft:#66566f; --hair:rgba(63,23,89,.15);
-  --tint:var(--grape); --act:var(--grape); --act-ink:#fff;
-  --bar:rgba(63,23,89,.86);
-  --red:#c9162b; --amber:#ffc53a; --pale:#fff0c4; --green:#13763b;
+  /* Brand greens, taken from the Label Check video. The Safe answer uses its own brighter green, with its name and symbol. */
+  --forest:#0f4a39; --lime:#d7fa66; --mint:#aeebcf; --paper:#f5fdf8;
+  --bg:#f0f5f2; --card:#fff; --fill:#e9f3ee; --fill-2:#d5e8de;
+  --ink:#10151a; --soft:#51635b; --hair:rgba(15,73,55,.16);
+  --tint:#0f5c43; --act:var(--forest); --act-ink:#fff;
+  --bar:rgba(15,73,55,.88);
+  --red:#c9162b; --amber:#ffc53a; --pale:#fff0c4; --green:#13803f;
   --red-soft:#ffd9d6; --red-ink:#a80f22;
   --lift:0 1px 2px rgba(20,20,40,.05),0 10px 30px -12px rgba(20,20,40,.12);
   --spring:cubic-bezier(.3,1.5,.5,1); --smooth:cubic-bezier(.25,.9,.3,1);
@@ -23,10 +23,10 @@
 }
 @media(prefers-color-scheme:dark){:root{
   color-scheme:dark;
-  --bg:#150a1d; --card:#25152f; --fill:#372244; --fill-2:#4a305b;
-  --ink:#f8f1fc; --soft:#bdabc8; --hair:rgba(226,205,249,.18);
-  --tint:#d3aefc; --act:#7f3fcb;
-  --bar:rgba(63,23,89,.82);
+  --bg:#08120e; --card:#13221b; --fill:#20352b; --fill-2:#304b3f;
+  --ink:#f0f8f3; --soft:#a5bab0; --hair:rgba(174,235,207,.18);
+  --tint:#aeebcf; --act:var(--lime); --act-ink:#0b2b20;
+  --bar:rgba(15,73,55,.86);
   --red-ink:#ffb3ba;
   --lift:none;
 }}
@@ -52,24 +52,24 @@ p.small{color:var(--soft);font-size:.9375rem;overflow-wrap:anywhere}
   position:sticky;top:0;z-index:10;
   display:flex;align-items:center;justify-content:space-between;gap:12px;
   padding:calc(8px + env(safe-area-inset-top,0px)) max(20px,calc((100% - 1080px)/2)) 8px;
-  background:var(--bar);color:var(--cream);
+  background:var(--bar);color:var(--paper);
   -webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);
   box-shadow:0 1px 0 transparent;transition:box-shadow .3s;
 }
 .bar b{display:flex;align-items:center;gap:9px;white-space:nowrap;font-weight:650;opacity:0;transform:translateY(12px);transition:opacity .25s,transform var(--t-smooth) var(--smooth)}
-.scrolled .bar{box-shadow:0 6px 20px -8px rgba(30,5,45,.5)}
+.scrolled .bar{box-shadow:0 6px 20px -8px rgba(2,25,17,.5)}
 .scrolled .bar b{opacity:1;transform:none}
-.lang{position:relative;display:grid;grid-template-columns:1fr 1fr;direction:ltr;padding:3px;border-radius:999px;background:rgba(226,205,249,.2)}
-.lang::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:var(--cream);box-shadow:0 2px 8px rgba(0,0,0,.25);transition:transform var(--t-spring) var(--spring)}
+.lang{position:relative;display:grid;grid-template-columns:1fr 1fr;direction:ltr;padding:3px;border-radius:999px;background:rgba(174,235,207,.15)}
+.lang::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:var(--paper);box-shadow:0 2px 8px rgba(0,0,0,.25);transition:transform var(--t-spring) var(--spring)}
 .lang:has([data-l=ar][aria-pressed=true])::before{transform:translateX(100%)}
-.lang button{position:relative;min-height:38px;padding:0 16px;background:none;border-radius:999px;font-size:.9375rem;font-weight:600;color:var(--lilac)}
-.lang button[aria-pressed=true]{color:var(--aubergine)}
-.lang button:focus-visible{outline-color:var(--cream)}
+.lang button{position:relative;min-height:38px;padding:0 16px;background:none;border-radius:999px;font-size:.9375rem;font-weight:600;color:var(--mint)}
+.lang button[aria-pressed=true]{color:var(--forest)}
+.lang button:focus-visible{outline-color:var(--paper)}
 
 /* Opening: a real ingredient line, read word by word */
 main{width:min(100% - 32px,1080px);margin:auto;padding:0 0 calc(40px + env(safe-area-inset-bottom,0px))}
 /* The band runs under the see-through bar at the top and behind the first cards below */
-header{margin-top:-90px;padding:calc(90px + clamp(14px,4vw,44px)) max(20px,calc((100% - 1072px)/2)) calc(76px + clamp(8px,3vw,36px));background:var(--aubergine);color:var(--cream)}
+header{margin-top:-90px;padding:calc(90px + clamp(14px,4vw,44px)) max(20px,calc((100% - 1072px)/2)) calc(76px + clamp(8px,3vw,36px));background:var(--forest);color:var(--paper)}
 main{margin-top:-76px!important}
 .brand{display:flex;align-items:center;gap:clamp(12px,2.4vw,22px)}
 .logo{flex:none;width:clamp(56px,14vw,92px);height:auto;overflow:visible;animation:pop .8s var(--spring) backwards}
@@ -77,7 +77,7 @@ main{margin-top:-76px!important}
 .bar .logo{width:26px;animation:none}.bar .logo .tick{animation:none}
 h1{margin:0;font-size:clamp(2.5rem,8.5vw,4.25rem);line-height:1.05;font-weight:750;letter-spacing:-.035em;text-wrap:balance}
 html[dir=rtl] h1{letter-spacing:0;line-height:1.25}
-.demo{width:fit-content;max-width:100%;margin-top:18px;padding:7px 16px;border-radius:14px;background:var(--cream);font-size:clamp(1.0625rem,4.4vw,1.75rem);line-height:1.6;font-weight:550;color:#6a4d78}
+.demo{width:fit-content;max-width:100%;margin-top:18px;padding:7px 16px;border-radius:14px;background:var(--paper);font-size:clamp(1.0625rem,4.4vw,1.75rem);line-height:1.6;font-weight:550;color:#4b6358}
 html[lang=en] .demo[lang=ar],html[lang=ar] .demo[lang=en]{display:none}
 .demo span{border-radius:.35em;animation:readword 1s calc(.5s + var(--i)*.38s) ease-in-out}
 .demo em{
@@ -86,8 +86,8 @@ html[lang=en] .demo[lang=ar],html[lang=ar] .demo[lang=en]{display:none}
   animation:caught var(--t-spring) 1.45s var(--spring) backwards;
 }
 .demo i{display:inline-block;overflow:hidden;white-space:nowrap;font-style:normal;font-size:.72em;font-weight:600;max-width:9em;padding-inline-start:.55em;animation:unfold .6s 1.9s var(--smooth) backwards}
-@keyframes readword{40%{color:#3f1759;background:#e2cdf9;box-shadow:0 0 0 .18em #e2cdf9}}
-@keyframes caught{from{color:#6a4d78;background:transparent;transform:scale(.9)}}
+@keyframes readword{40%{color:#0f4a39;background:#aeebcf;box-shadow:0 0 0 .18em #aeebcf}}
+@keyframes caught{from{color:#4b6358;background:transparent;transform:scale(.9)}}
 @keyframes unfold{from{max-width:0;padding-inline-start:0;opacity:0}}
 
 /* Cards */
@@ -115,15 +115,15 @@ button:disabled,.btn:has(:disabled){opacity:.45;cursor:default}
 .chips button{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;padding:8px 14px;text-align:start;line-height:1.2;overflow-wrap:anywhere}
 .chips button::after{
   content:"";flex:none;width:22px;height:22px;border-radius:50%;
-  background:#fff;box-shadow:inset 0 0 0 1.5px transparent;
+  background:#0f4a39;
   -webkit-mask:var(--tick) center/contain no-repeat;mask:var(--tick) center/contain no-repeat;
   --tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath fill-rule='evenodd' d='M11 0a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm5.6 7.9-6.4 7.4a1.2 1.2 0 0 1-1.8 0l-3-3.2a1.2 1.2 0 1 1 1.8-1.6l2 2.2 5.6-6.4a1.2 1.2 0 0 1 1.8 1.6Z'/%3E%3C/svg%3E");
   transform:scale(0) rotate(-40deg);opacity:0;
   transition:transform var(--t-spring) var(--spring),opacity .15s;
 }
-.chips button[aria-pressed=true]{background:var(--act);color:var(--act-ink)}
+.chips button[aria-pressed=true]{background:var(--lime);color:#0b2b20}
 .chips button[aria-pressed=true]::after{transform:none;opacity:1}
-@media(hover:hover){.chips button[aria-pressed=true]:hover:not(:disabled){background:var(--act);box-shadow:inset 0 0 0 99px rgba(0,0,0,.1)}}
+@media(hover:hover){.chips button[aria-pressed=true]:hover:not(:disabled){background:#c6ed42}}
 @media(max-width:350px){.chips{grid-template-columns:1fr}}
 
 /* Rows that open */
@@ -158,8 +158,8 @@ input:not([type=file]):focus,textarea:not([readonly]):focus{outline:0;box-shadow
 @keyframes pop{from{opacity:0;transform:scale(.6)}}
 
 /* The two ways to scan */
-.scan .btn{background:var(--lilac);color:var(--aubergine)}
-@media(hover:hover){.scan .btn:hover{background:#d5b9f3}}
+.scan .btn{background:var(--mint);color:var(--forest)}
+@media(hover:hover){.scan .btn:hover{background:#97dfbd}}
 .scan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .btn{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:20px;min-height:132px;padding:16px;border-radius:20px;text-align:start;line-height:1.25;overflow:hidden}
 .btn svg{width:46px;height:46px;color:currentColor;overflow:visible}
@@ -198,7 +198,7 @@ main:has(#go:disabled) #status::before{
   position:sticky;z-index:3;bottom:calc(14px + env(safe-area-inset-bottom,0px));
   display:block;width:100%;min-height:58px;margin-top:16px;border-radius:999px;
   background:var(--act);color:var(--act-ink);font-size:1.125rem;font-weight:650;
-  box-shadow:0 12px 28px -10px rgba(80,25,140,.6);
+  box-shadow:0 12px 28px -10px rgba(8,60,42,.6);
 }
 #go:disabled{opacity:1;background:var(--fill-2);color:var(--soft);box-shadow:none}
 @media(hover:hover){#go:hover:not(:disabled){background:var(--act);filter:brightness(1.08)}}
@@ -254,7 +254,7 @@ html[dir=rtl] #verdict b{letter-spacing:0;line-height:1.3}
 #cam{
   position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:center;gap:14px;overflow:auto;
   padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));
-  background:#1c0829;color:#fff;
+  background:#0a1510;color:#fff;
   transition:opacity .35s,transform var(--t-smooth) var(--smooth),display .35s allow-discrete;
 }
 #cam[hidden]{opacity:0;transform:translateY(60px);pointer-events:none}
@@ -262,23 +262,24 @@ html[dir=rtl] #verdict b{letter-spacing:0;line-height:1.3}
 #cam>*{width:min(100%,32rem);margin-inline:auto}
 #cam p{text-align:center;color:#d8d8de}
 #camMsg:not(:empty){color:#ffd66b}
-.view{position:relative;flex:none;aspect-ratio:4/3;overflow:hidden;border-radius:30px;background:#0f0417}
+.view{position:relative;flex:none;aspect-ratio:4/3;overflow:hidden;border-radius:30px;background:#030806}
 .view video{width:100%;height:100%;object-fit:cover}
 .view::after{
-  content:"";position:absolute;inset:14% 10%;border:4px solid var(--cream);border-radius:22px;
+  content:"";position:absolute;inset:14% 10%;border:4px solid var(--paper);border-radius:22px;
   --c:linear-gradient(#000 0 0);
   -webkit-mask:var(--c) 0 0/44px 44px,var(--c) 100% 0/44px 44px,var(--c) 0 100%/44px 44px,var(--c) 100% 100%/44px 44px;
   mask:var(--c) 0 0/44px 44px,var(--c) 100% 0/44px 44px,var(--c) 0 100%/44px 44px,var(--c) 100% 100%/44px 44px;
   -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
   animation:breathe 2.4s ease-in-out infinite;
 }
-.view i{position:absolute;z-index:1;inset-inline:16%;top:50%;height:3px;border-radius:3px;background:var(--lilac);box-shadow:0 0 18px 3px rgba(211,174,252,.7);animation:beam 2.4s ease-in-out infinite}
+.view i{position:absolute;z-index:1;inset-inline:16%;top:50%;height:3px;border-radius:3px;background:#14d67e;box-shadow:0 0 18px 3px rgba(46,224,150,.7);animation:beam 2.4s ease-in-out infinite}
 @keyframes breathe{50%{transform:scale(1.03)}}
 @keyframes beam{0%,100%{transform:translateY(-70px)}50%{transform:translateY(70px)}}
-#cam input{background:#3a2149;color:#fff}
-#cam ::placeholder{color:#c9b8d4}
-#closeCam{background:#3a2149;color:#fff}
-@media(hover:hover){#closeCam:hover:not(:disabled){background:#4c2e5e}}
+#cam input{background:#20352b;color:#fff}
+#cam .add button{background:var(--lime);color:#0b2b20}
+#cam ::placeholder{color:#a5bab0}
+#closeCam{background:#20352b;color:#fff}
+@media(hover:hover){#closeCam:hover:not(:disabled){background:#304b3f}}
 
 @media(min-width:880px){
   main{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);column-gap:20px;align-items:start}
@@ -294,8 +295,8 @@ html[dir=rtl] #verdict b{letter-spacing:0;line-height:1.3}
 }
 @media(prefers-contrast:more){:root{--soft:var(--ink);--hair:currentColor}}
 </style></head><body>
-<div class="bar"><b aria-hidden="true"><svg class="logo" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path fill="#fff5e1" d="M16 4h23l17 17v27a12 12 0 0 1-12 12H16A12 12 0 0 1 4 48V16A12 12 0 0 1 16 4Z"/><path fill="#c79bf2" d="M39 4l17 17H45a6 6 0 0 1-6-6Z"/><path stroke="#c79bf2" stroke-width="5" stroke-linecap="round" d="M15 18h13"/><path class="tick" pathLength="1" stroke="#6b2bb3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="m17 38 10 10 18-19"/></svg><span data-i="title"></span></b><div class="lang"><button data-l="en" lang="en">English</button><button data-l="ar" lang="ar">عربي</button></div></div>
-<header><div class="brand"><svg class="logo" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path fill="#fff5e1" d="M16 4h23l17 17v27a12 12 0 0 1-12 12H16A12 12 0 0 1 4 48V16A12 12 0 0 1 16 4Z"/><path fill="#c79bf2" d="M39 4l17 17H45a6 6 0 0 1-6-6Z"/><path stroke="#c79bf2" stroke-width="5" stroke-linecap="round" d="M15 18h13"/><path class="tick" pathLength="1" stroke="#6b2bb3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="m17 38 10 10 18-19"/></svg><h1 data-i="title"></h1></div>
+<div class="bar"><b aria-hidden="true"><svg class="logo" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path fill="#d7fa66" d="M16 4h23l17 17v27a12 12 0 0 1-12 12H16A12 12 0 0 1 4 48V16A12 12 0 0 1 16 4Z"/><path fill="#7fcfa9" d="M39 4l17 17H45a6 6 0 0 1-6-6Z"/><path stroke="#0f4a39" stroke-opacity=".45" stroke-width="5" stroke-linecap="round" d="M15 18h13"/><path class="tick" pathLength="1" stroke="#0f4a39" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="m17 38 10 10 18-19"/></svg><span data-i="title"></span></b><div class="lang"><button data-l="en" lang="en">English</button><button data-l="ar" lang="ar">عربي</button></div></div>
+<header><div class="brand"><svg class="logo" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path fill="#d7fa66" d="M16 4h23l17 17v27a12 12 0 0 1-12 12H16A12 12 0 0 1 4 48V16A12 12 0 0 1 16 4Z"/><path fill="#7fcfa9" d="M39 4l17 17H45a6 6 0 0 1-6-6Z"/><path stroke="#0f4a39" stroke-opacity=".45" stroke-width="5" stroke-linecap="round" d="M15 18h13"/><path class="tick" pathLength="1" stroke="#0f4a39" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="m17 38 10 10 18-19"/></svg><h1 data-i="title"></h1></div>
 <p class="demo" lang="en" dir="ltr" aria-hidden="true"><span style="--i:0">Sugar</span>, <span style="--i:1">cocoa butter</span>, <em>casein<i>milk</i></em>, <span style="--i:3">salt</span></p>
 <p class="demo" lang="ar" dir="rtl" aria-hidden="true"><span style="--i:0">سكر</span>، <span style="--i:1">زبدة الكاكاو</span>، <em>كازين<i>حليب</i></em>، <span style="--i:3">ملح</span></p>
 </header>
