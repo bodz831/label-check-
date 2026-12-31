@@ -509,7 +509,7 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
   :root{--glow:0;transition:--glow .5s;--light:rgba(174,235,207,calc(.5*var(--glow)));--shine:rgba(255,255,255,.7)}
   :root.lit{--glow:1}
   .bar{background-image:radial-gradient(circle 340px at var(--cx,50vw) var(--cy,50vh),var(--light),transparent);background-attachment:fixed}
-  .panel,#p-history h2{--spot:radial-gradient(circle 340px at var(--cx,50vw) var(--cy,50vh),var(--light),transparent)}
+  .panel,#more,#p-history h2{--spot:radial-gradient(circle 340px at var(--cx,50vw) var(--cy,50vh),var(--light),transparent)}
   .scan .tilt.tilt{
     z-index:1;position:relative;background-image:radial-gradient(circle 120px at var(--tx,50%) var(--ty,50%),var(--shine),transparent);
     transform:perspective(520px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(12px) scale(var(--press,1));
@@ -523,21 +523,20 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
 @media(hover:hover) and (pointer:fine) and (prefers-color-scheme:dark){
   :root{--light:rgba(120,235,180,calc(.17*var(--glow)));--shine:rgba(174,235,207,.25)}
 }
-@media(min-width:600px) and (hover:hover) and (pointer:fine){.panel{background:var(--spot) fixed}}
+@media(min-width:600px) and (hover:hover) and (pointer:fine){.panel,#more{background:var(--spot) fixed}}
 /* Laptop: light rays, shadows, glowing main buttons, and parts that ease in when a tab opens */
 @media(min-width:1000px),(min-width:600px) and (hover:hover) and (pointer:fine){
   :root{
     --ray:rgba(20,150,95,.17);--ray-2:rgba(150,205,60,.2);--glow-c:rgba(20,140,90,.55);
     --shade:0 2px 4px rgba(16,40,30,.05),0 26px 56px -22px rgba(16,40,30,.4);
   }
-  /* The light comes from behind the top bar and sways slowly */
+  /* The light comes from the top left corner and sways slowly */
   body::before,body::after{
-    content:"";position:fixed;z-index:-1;left:50%;top:-34vh;width:max(150vw,1500px);height:150vh;margin-left:calc(max(150vw,1500px)/-2);
-    transform-origin:50% 0;pointer-events:none;will-change:transform;
-    -webkit-mask:radial-gradient(ellipse 52% 78% at 50% 0,#000 12%,transparent 100%);mask:radial-gradient(ellipse 52% 78% at 50% 0,#000 12%,transparent 100%);
+    content:"";position:fixed;z-index:-1;left:-5vmax;top:-7vmax;width:150vmax;height:150vmax;transform-origin:0 0;pointer-events:none;will-change:transform;
+    -webkit-mask:radial-gradient(circle 118vmax at 0 0,#000 8%,transparent 88%);mask:radial-gradient(circle 118vmax at 0 0,#000 8%,transparent 88%);
   }
-  body::before{background:conic-gradient(from 90deg at 50% 0,transparent 32deg,var(--ray) 40deg,transparent 47deg 58deg,var(--ray) 67deg,transparent 73deg 84deg,var(--ray) 91deg,transparent 101deg 112deg,var(--ray) 118deg,transparent 125deg 134deg,var(--ray) 142deg,transparent 150deg);animation:sway 17s ease-in-out infinite alternate}
-  body::after{background:conic-gradient(from 90deg at 50% 0,transparent 44deg,var(--ray-2) 51deg,transparent 57deg 74deg,var(--ray-2) 79deg,transparent 86deg 98deg,var(--ray-2) 106deg,transparent 111deg 126deg,var(--ray-2) 131deg,transparent 138deg);animation:sway 23s ease-in-out infinite alternate-reverse}
+  body::before{background:conic-gradient(from 90deg at 0 0,transparent 5deg,var(--ray) 10deg,transparent 15deg 23deg,var(--ray) 30deg,transparent 35deg 43deg,var(--ray) 48deg,transparent 56deg 63deg,var(--ray) 68deg,transparent 73deg 80deg,var(--ray) 85deg,transparent 89deg);animation:sway 17s ease-in-out infinite alternate}
+  body::after{background:conic-gradient(from 90deg at 0 0,transparent 13deg,var(--ray-2) 18deg,transparent 23deg 34deg,var(--ray-2) 39deg,transparent 45deg 52deg,var(--ray-2) 59deg,transparent 64deg 71deg,var(--ray-2) 76deg,transparent 81deg);animation:sway 23s ease-in-out infinite alternate-reverse}
   html{background:var(--bg)}body{background:none}
   /* The bar and the History title turn solid once the page scrolls under them */
   .bar{background-color:transparent;transition:none}
@@ -571,7 +570,7 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
 @media(min-width:1000px) and (prefers-color-scheme:dark),(min-width:600px) and (hover:hover) and (pointer:fine) and (prefers-color-scheme:dark){
   :root{--ray:rgba(150,240,195,.15);--ray-2:rgba(215,250,102,.12);--glow-c:rgba(200,245,90,.42);--shade:0 2px 4px rgba(0,0,0,.25),0 30px 60px -20px rgba(0,0,0,.85)}
 }
-@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 @keyframes ease-in{from{opacity:0;transform:translateY(22px)}}
 @keyframes arrive{from{opacity:0}}
 @keyframes breathe-glow{50%{box-shadow:0 0 0 1px rgba(215,250,102,.3),0 8px 42px 4px var(--glow-c)}}
@@ -582,9 +581,9 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
   #more{padding:0 var(--pad);text-align:center}
   #more h3{margin:0;font-size:clamp(1.875rem,3.6vw,2.625rem);font-weight:700;line-height:1.3;letter-spacing:-.025em;text-wrap:balance}
   html[dir=rtl] #more h3{letter-spacing:0;line-height:1.45}
-  #hint{display:flex;flex-direction:column;align-items:center;gap:4px;height:72px;margin:0 auto;padding:6px 20px;background:none!important;color:var(--soft);font-size:.9375rem;font-weight:500}
-  #hint:hover{color:var(--ink)}
-  #hint::after{content:"";width:10px;height:10px;border:solid var(--tint);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);animation:nod 1.8s ease-in-out infinite}
+  :is(#hint,#toHist){display:flex;flex-direction:column;align-items:center;gap:4px;height:72px;margin:0 auto;padding:6px 20px;background:none!important;color:var(--soft);font-size:.9375rem;font-weight:500}
+  :is(#hint,#toHist):hover{color:var(--ink)}
+  :is(#hint,#toHist)::after{content:"";width:10px;height:10px;border:solid var(--tint);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);animation:nod 1.8s ease-in-out infinite}
 
   #names{display:grid;align-content:center;justify-items:center;min-height:86vh}
   #more .demo.big{display:block!important;width:auto;max-width:900px;margin:0;padding:0;background:none;color:var(--ink);font-size:clamp(2.5rem,6.4vw,4.75rem);font-weight:700;line-height:1.4;letter-spacing:-.035em;text-wrap:balance}
@@ -608,6 +607,8 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
   #answers .ok{background:var(--green);color:#fff}
 
   #last{display:grid;align-content:center;justify-items:center;gap:18px;min-height:86vh}
+  #last{position:relative;padding-bottom:84px}
+  #last #toHist{position:absolute;bottom:0;left:50%;translate:-50% 0;animation:none}
   #last h3{max-width:17em}
   #last p{max-width:34em;font-size:1.125rem;line-height:1.65;color:var(--soft);text-wrap:pretty}
   #again{min-height:58px;margin-top:10px;padding:0 34px;border-radius:18px;background:var(--act)!important;color:var(--act-ink);font-size:1.125rem;font-weight:600;box-shadow:0 0 0 1px rgba(215,250,102,.18),0 6px 26px -2px var(--glow-c);animation:breathe-glow 3.2s ease-in-out infinite}
@@ -654,7 +655,8 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
   #hist button:hover:not(:disabled){background:var(--fill);box-shadow:-22px 0 0 var(--fill),22px 0 0 var(--fill)}
   #hist button:hover::before{scale:1.3}
   #for svg{transition:translate .18s}#for:hover svg{translate:4px 0}html[dir=rtl] #for:hover svg{translate:-4px 0}
-  #answers li{transition:translate .25s cubic-bezier(.2,.9,.3,1)}#answers li:hover{translate:0 -8px}
+  #answers li{transition:transform .45s cubic-bezier(.2,.9,.3,1)}
+  #answers li.tilt{background-image:radial-gradient(circle 260px at var(--tx,50%) var(--ty,50%),rgba(255,255,255,.1),transparent);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.03);transition:transform .14s ease-out}
 
   /* Menus under the tabs */
   #menu{display:block;position:fixed;z-index:40;top:calc(var(--top) - 6px);left:0;width:270px;padding:8px;border-radius:20px;background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line,rgba(127,140,133,.18)),0 24px 60px -12px rgba(0,0,0,.45);transform-origin:50% 0;animation:menu-in .2s cubic-bezier(.2,.9,.3,1)}
@@ -746,7 +748,7 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
 <section id="names"><p class="demo big" lang="en" dir="ltr" aria-hidden="true"><span style="--i:0">Sugar</span>, <span style="--i:1">cocoa butter</span>, <em>casein<i>milk</i></em>, <span style="--i:3">salt</span></p>
 <p class="demo big" lang="ar" dir="rtl" aria-hidden="true"><span style="--i:0">سكر</span>، <span style="--i:1">زبدة الكاكاو</span>، <em>كازين<i>حليب</i></em>، <span style="--i:3">ملح</span></p><p><span data-t="en">Some foods hide behind other names. Casein is milk, and tahini is sesame. Cocoa butter isn’t dairy, so it isn’t counted as milk.</span><span data-t="ar">بعض الأطعمة تختبئ خلف أسماء أخرى. الكازين حليب، والطحينة سمسم. أما زبدة الكاكاو فليست من الألبان، فلا نعدّها حليباً.</span></p></section>
 <section id="answers"><h3><span data-t="en">Just two answers</span><span data-t="ar">نتيجتان فقط</span></h3><ul><li class="risk"><b><span data-t="en">Risky</span><span data-t="ar">خطر</span></b><span><span data-t="en">The food has something you’re allergic to, or we couldn’t confirm it’s safe. The reason is always written with the answer.</span><span data-t="ar">في الطعام شيء يسبب لك الحساسية، أو لم نتأكد أنه آمن. السبب مكتوب دائماً مع النتيجة.</span></span></li><li class="ok"><b><span data-t="en">Safe</span><span data-t="ar">آمن</span></b><span><span data-t="en">Your allergies aren’t in the ingredient list you gave us, or in two matching barcode records. Still read the pack, because a word can be missed.</span><span data-t="ar">لا تظهر حساسياتك في قائمة المكونات التي أعطيتها لنا، أو في سجلين متطابقين للباركود. اقرأ العبوة أيضاً، فقد تفوتنا كلمة.</span></span></li></ul></section>
-<section id="last"><h3><span data-t="en">Your allergies are saved on this device only</span><span data-t="ar">تُحفظ حساسياتك على هذا الجهاز فقط</span></h3><p><span data-t="en">Always read the pack before you eat. Label Check helps you look, but it can’t promise a food is safe.</span><span data-t="ar">اقرأ العبوة دائماً قبل الأكل. فاحص المكونات يساعدك على البحث، لكنه لا يضمن أن الطعام آمن.</span></p><button id="again"><span data-t="en">Check a food</span><span data-t="ar">افحص طعاماً</span></button></section>
+<section id="last"><h3><span data-t="en">Your allergies are saved on this device only</span><span data-t="ar">تُحفظ حساسياتك على هذا الجهاز فقط</span></h3><p><span data-t="en">Know what’s in your food before you eat it. Label Check looks for your allergies in the ingredients and tells you what it found. Then take a quick look at the pack too.</span><span data-t="ar">اعرف ما في طعامك قبل أن تأكله. فاحص المكونات يبحث عن حساسياتك بين المكونات ويخبرك بما وجده. ثم ألقِ نظرة سريعة على العبوة أيضاً.</span></p><button id="again"><span data-t="en">Check a food</span><span data-t="ar">افحص طعاماً</span></button><button id="toHist"><span data-t="en">Next: History</span><span data-t="ar">التالي: السجل</span></button></section>
 </div>
 </main>
 <nav id="tabs" role="tablist">
@@ -1737,7 +1739,7 @@ document.addEventListener("click",()=>setTimeout(showWords));
    x=e.clientX;y=e.clientY;
    if(!root.classList.contains("lit")){px=x;py=y;root.classList.add("lit")}
    if(!frame)frame=requestAnimationFrame(draw);
-   const over=e.target.closest?.(".scan .btn");
+   const over=e.target.closest?.(".scan .btn,#answers li");
    if(over!==card)drop();
    if(over&&!over.matches(":disabled,:has(:disabled)")){
     card=over;
@@ -1891,13 +1893,34 @@ document.addEventListener("click",()=>setTimeout(showWords));
   };
   // Under the Scanner every scroll goes on to the next part of the page and stops there.
   // "free" is how far the Scanner itself scrolls, for a long answer. Nothing snaps inside it, or when a part is too tall for the window.
-  const parts=["names","answers","last"].map($);let rested=0;const swipe={last:0,sum:0,used:false,jumped:-1e4};
+  const parts=["names","answers","last"].map($);let rested=0;const swipe={last:0,sum:0,used:false,jumped:-1e4,wheel:0,edge:false,pull:0,turned:false};
   const stops=()=>{
    if(now!=="scanner"||!live()||calm.matches||!parts[0].offsetHeight)return null;
    const top=$("t-scanner").offsetHeight,room=innerHeight-top,end=root.scrollHeight-innerHeight,box=parts.map(p=>p.getBoundingClientRect());
    if(box.some(b=>b.height>room+2))return null;
    const free=Math.max(0,Math.round(box[0].top+scrollY-innerHeight));
    return {free,list:[free,...box.map(b=>Math.min(end,Math.round(b.top+scrollY-top-(room-b.height)/2)))]};
+  };
+  // The three tabs feel like one long page: scrolling on from the end of one opens the next, and back up from the top opens the one before.
+  // It takes a new scroll from a page that is already resting at its end, so rolling through a long list never switches by accident.
+  let moved=0;addEventListener("scroll",()=>{moved=performance.now()},{passive:true});
+  const turn=(to,on)=>{
+   shut();left[to]=on?0:1e7;open(to);
+   for(const x of [$("p-"+to),$("more")])if(x.offsetHeight){x.classList.remove("enter");x.animate([{opacity:0,translate:"0 "+(on?90:-90)+"px"},{opacity:1,translate:"0 0"}],{duration:520,easing:"cubic-bezier(.2,.9,.3,1)"})}
+  };
+  // Says whether this wheel event was used up here.
+  const link=(e,touchpad)=>{
+   const t=e.timeStamp,on=e.deltaY>0,to=names[names.indexOf(now)+(on?1:-1)];
+   const pause=t-swipe.wheel;swipe.wheel=t;
+   const edge=goal===null&&t-moved>350&&(touchpad||pause>220)&&t-swipe.jumped>600&&(on?scrollY>=root.scrollHeight-innerHeight-2:scrollY<=2);
+   if(touchpad){
+    if(pause>160){swipe.edge=edge;swipe.pull=0;swipe.turned=false}
+    if(swipe.turned)return true;
+    if(!swipe.edge||!edge||!to)return false;
+    swipe.pull+=e.deltaY;if(Math.abs(swipe.pull)<40)return true;
+    swipe.turned=true;
+   }else if(!edge||!to)return false;
+   swipe.jumped=t;turn(to,on);return true;
   };
   const jump=to=>{const fresh=goal===null;pace=120;if(fresh){at=scrollY;then=performance.now()}goal=rested=to;if(fresh)requestAnimationFrame(glide)};
   // Touchpad, keyboard and scroll bar move the page themselves. When they stop, the page settles on the closest part.
@@ -1915,9 +1938,12 @@ document.addEventListener("click",()=>setTimeout(showWords));
    if(Math.abs(to-y)>3)jump(to);else rested=to;
   });
   addEventListener("wheel",e=>{
-   if(!live()||calm.matches||e.defaultPrevented||e.ctrlKey||e.shiftKey||!e.deltaY||!e.wheelDeltaY)return;
+   if(!$("cam").hidden||!live()||calm.matches||e.defaultPrevented||e.ctrlKey||e.shiftKey||!e.deltaY||!e.wheelDeltaY)return;
    const touchpad=!!(e.wheelDeltaY%120);
    for(let n=e.target;n&&n!==document.body&&n!==root;n=n.parentElement)if(n.scrollHeight>n.clientHeight+1&&/auto|scroll/.test(getComputedStyle(n).overflowY))return;
+   if(link(e,touchpad))return e.preventDefault();
+   // The rest of a swipe that has already moved the page must not push against that move.
+   if(touchpad&&(goal!==null||swipe.used&&e.timeStamp-swipe.last<160)){swipe.last=e.timeStamp;swipe.used=true;return e.preventDefault()}
    const s=stops(),from=goal??scrollY,on=e.deltaY>0;let most=root.scrollHeight-innerHeight;
    if(s){
     if(on?from>=s.free-3:from>s.free+3){
@@ -1942,6 +1968,7 @@ document.addEventListener("click",()=>setTimeout(showWords));
    if(fresh)requestAnimationFrame(glide);
   },{passive:false});
   addEventListener("pointerdown",stop);addEventListener("keydown",stop);
+  $("toHist").addEventListener("click",()=>turn("history",true));
   $("hint").addEventListener("click",()=>{const s=stops();if(s)jump(s.list[1]);else $("names").scrollIntoView(ease())});
 
   const far=()=>root.classList.toggle("far",scrollY>420);
