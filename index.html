@@ -14,7 +14,7 @@
   --bg:#f0f5f2; --card:#fff; --fill:#e9f3ee; --fill-2:#d5e8de;
   --ink:#10151a; --soft:#51635b; --hair:rgba(15,73,55,.16);
   --tint:#0f5c43; --act:var(--forest); --act-ink:#fff;
-  --bar:rgba(15,73,55,.88);
+  --bar:rgba(15,73,55,.88); --dock:rgba(255,255,255,.95);
   --red:#c9162b; --amber:#ffc53a; --pale:#fff0c4; --green:#13803f;
   --red-soft:#ffd9d6; --red-ink:#a80f22;
   --lift:0 1px 2px rgba(20,20,40,.05),0 10px 30px -12px rgba(20,20,40,.12);
@@ -26,7 +26,7 @@
   --bg:#08120e; --card:#13221b; --fill:#20352b; --fill-2:#304b3f;
   --ink:#f0f8f3; --soft:#a5bab0; --hair:rgba(174,235,207,.18);
   --tint:#aeebcf; --act:var(--lime); --act-ink:#0b2b20;
-  --bar:rgba(15,73,55,.86);
+  --bar:rgba(15,73,55,.86); --dock:rgba(28,48,39,.95);
   --red-ink:#ffb3ba;
   --lift:none;
 }}
@@ -51,7 +51,7 @@ p.small{color:var(--soft);font-size:.9375rem;overflow-wrap:anywhere}
 .bar{
   position:sticky;top:0;z-index:10;
   display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:calc(8px + env(safe-area-inset-top,0px)) max(20px,calc((100% - 1080px)/2)) 8px;
+  padding:calc(8px + env(safe-area-inset-top,0px)) max(20px,calc((100% - 720px)/2)) 8px;
   background:var(--bar);color:var(--paper);
   -webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);
   box-shadow:0 1px 0 transparent;transition:box-shadow .3s;
@@ -67,10 +67,13 @@ p.small{color:var(--soft);font-size:.9375rem;overflow-wrap:anywhere}
 .lang button:focus-visible{outline-color:var(--paper)}
 
 /* Opening: a real ingredient line, read word by word */
-main{width:min(100% - 32px,1080px);margin:auto;padding:0 0 calc(40px + env(safe-area-inset-bottom,0px))}
+main{width:min(100% - 32px,720px);margin:auto;padding:0 0 calc(112px + env(safe-area-inset-bottom,0px))}
 /* The band runs under the see-through bar at the top and behind the first cards below */
-header{margin-top:-90px;padding:calc(90px + clamp(14px,4vw,44px)) max(20px,calc((100% - 1072px)/2)) calc(76px + clamp(8px,3vw,36px));background:var(--forest);color:var(--paper)}
+header{margin-top:-90px;padding:calc(90px + clamp(14px,4vw,44px)) max(20px,calc((100% - 712px)/2)) calc(76px + clamp(8px,3vw,36px));background:var(--forest);color:var(--paper)}
 main{margin-top:-76px!important}
+body:not([data-tab=scanner]) header{padding-bottom:calc(92px + clamp(8px,3vw,36px))}
+body[data-tab=scanner] header{padding-bottom:calc(136px + clamp(8px,3vw,36px))}
+body[data-tab=scanner] main{margin-top:-136px!important}
 .brand{display:flex;align-items:center;gap:clamp(12px,2.4vw,22px)}
 .logo{flex:none;width:clamp(56px,14vw,92px);height:auto;overflow:visible;animation:pop .8s var(--spring) backwards}
 .logo .tick{stroke-dasharray:1;animation:draw .5s .5s ease-out backwards}
@@ -91,12 +94,10 @@ html[lang=en] .demo[lang=ar],html[lang=ar] .demo[lang=en]{display:none}
 @keyframes unfold{from{max-width:0;padding-inline-start:0;opacity:0}}
 
 /* Cards */
-.col{display:contents}
 section,#credits{background:var(--card);border-radius:26px;box-shadow:var(--lift);padding:20px;margin-top:16px}
 h2{margin:0 2px 14px;font-size:1.375rem;line-height:1.25;font-weight:700;letter-spacing:-.018em}
 html[dir=rtl] h2{letter-spacing:0}
-h1,.demo,section,#go,#credits{animation:rise .8s var(--smooth) backwards}
-section{animation-delay:.08s}.col+.col section{animation-delay:.16s}#go{animation-delay:.22s}#credits{animation-delay:.28s}
+h1,.demo{animation:rise .8s var(--smooth) backwards}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}}
 
 button,.btn{
@@ -195,7 +196,7 @@ main:has(#go:disabled) #status::before{
 #fixNote+p{margin:12px 2px 0}
 
 #go{
-  position:sticky;z-index:3;bottom:calc(14px + env(safe-area-inset-bottom,0px));
+  position:sticky;z-index:3;bottom:calc(92px + env(safe-area-inset-bottom,0px));
   display:block;width:100%;min-height:58px;margin-top:16px;border-radius:999px;
   background:var(--act);color:var(--act-ink);font-size:1.125rem;font-weight:650;
   box-shadow:0 12px 28px -10px rgba(8,60,42,.6);
@@ -281,14 +282,49 @@ html[dir=rtl] #verdict b{letter-spacing:0;line-height:1.3}
 #closeCam{background:#20352b;color:#fff}
 @media(hover:hover){#closeCam:hover:not(:disabled){background:#304b3f}}
 
+/* Tabs */
+html[lang=en] [data-t=ar],html[lang=ar] [data-t=en]{display:none}
+.panel>:first-child{margin-top:0}
+.panel:focus{outline:0}
+.panel.enter{animation:slide .5s var(--smooth)}
+@keyframes slide{from{opacity:0;transform:translateX(var(--from,0))}}
+body:not([data-tab=scanner]) .demo{display:none!important}
+#tabs{
+  position:fixed;z-index:12;inset-inline:0;bottom:calc(12px + env(safe-area-inset-bottom,0px));margin-inline:auto;
+  display:grid;grid-template-columns:repeat(3,1fr);width:min(100% - 32px,400px);padding:5px;border-radius:999px;
+  background:var(--dock);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
+  box-shadow:0 0 0 1px var(--hair),0 16px 36px -12px rgba(2,25,17,.45);
+}
+#tabs::before{content:"";position:absolute;inset-block:5px;inset-inline-start:5px;width:calc((100% - 10px)/3);border-radius:999px;background:var(--lime);transition:transform var(--t-spring) var(--spring);transform:translateX(calc(var(--at,0)*100%))}
+html[dir=rtl] #tabs::before{transform:translateX(calc(var(--at,0)*-100%))}
+#tabs button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:56px;padding:4px 6px;border-radius:999px;background:none;color:var(--soft);font-size:.8125rem;line-height:1.25}
+#tabs button[aria-selected=true]{color:#0b2b20}
+#tabs svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+#tabs button[aria-selected=true] svg{animation:hop .6s var(--spring)}
+@keyframes hop{from{transform:scale(.7)}}
+#for{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:60px;padding:10px 20px;border-radius:22px;background:var(--card);box-shadow:var(--lift);text-align:start;line-height:1.3}
+#for small{display:block;font-size:.8125rem;font-weight:500;color:var(--soft)}
+#for b{font-weight:650;overflow-wrap:anywhere}
+#for::after{content:"";flex:none;width:9px;height:9px;border:solid var(--tint);border-width:2.5px 2.5px 0 0;border-radius:1px;transform:rotate(45deg)}
+html[dir=rtl] #for::after{transform:rotate(-135deg)}
+#for.none{background:var(--lime);color:#0b2b20}#for.none small{display:none}#for.none::after{border-color:#0b2b20}
+#none{padding:44px 24px;text-align:center;color:var(--soft)}
+#none svg{width:64px;height:64px;margin-bottom:12px;color:var(--tint);fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#none b{display:block;margin-bottom:4px;font-size:1.25rem;color:var(--ink)}
+#histBox:not([hidden])+#none{display:none}
+
 @media(min-width:880px){
-  main{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);column-gap:20px;align-items:start}
-  #credits{grid-column:1/-1}
-  .col{display:block}
-  .col>section:first-child{margin-top:0}
+  #tabs{top:8px;bottom:auto;width:330px;padding:3px;background:rgba(174,235,207,.15);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+  #tabs::before{inset-block:3px;inset-inline-start:3px;width:calc((100% - 6px)/3)}
+  #tabs button{flex-direction:row;gap:7px;min-height:38px;font-size:.9375rem;color:var(--mint)}
+  #tabs svg{width:20px;height:20px}
+  .bar{padding-inline:24px}
+  main{padding-bottom:48px}
   #go{position:static}
   section{padding:24px}
+  .chips{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+@media(max-height:480px) and (max-width:879px){#go{position:static}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after,::details-content{animation:none!important;transition:none!important}
@@ -301,11 +337,19 @@ html[dir=rtl] #verdict b{letter-spacing:0;line-height:1.3}
 <p class="demo" lang="ar" dir="rtl" aria-hidden="true"><span style="--i:0">سكر</span>، <span style="--i:1">زبدة الكاكاو</span>، <em>كازين<i>حليب</i></em>، <span style="--i:3">ملح</span></p>
 </header>
 <main>
-<div class="col"><section><h2 data-i="yours"></h2><div class="chips" id="chips"></div>
+<div class="panel" id="p-profile" role="tabpanel" aria-labelledby="t-profile" tabindex="-1" hidden>
+<section><h2 data-i="yours"></h2><div class="chips" id="chips"></div>
 <details id="wordsBox"><summary data-i="words"></summary><p id="words" class="small"></p></details>
 <button id="otherBtn" data-i="other" aria-expanded="false"></button>
 <div id="otherBox" hidden><p class="small" data-i="otherHint"></p><div class="add"><input id="own" maxlength="60" dir="auto"><button id="addBtn" data-i="add"></button></div><p class="small" id="ownMsg" role="status"></p><div id="ownList"></div></div></section>
-</div><div class="col"><section><h2 data-i="scanType"></h2>
+
+<details id="credits"><summary data-i="credits"></summary>
+<p class="small"><b data-i="creditData"></b>: <bdi dir="ltr"><a href="https://world.openfoodfacts.org" target="_blank" rel="noopener" dir="ltr">Open Food Facts</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener" dir="ltr">ODbL</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener" dir="ltr">CC BY-SA</a> images) · <a href="https://fdc.nal.usda.gov" target="_blank" rel="noopener" dir="ltr">USDA FoodData Central</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener" dir="ltr">CC0</a>)</bdi></p>
+<p class="small"><b data-i="creditCode"></b>: <bdi dir="ltr"><a href="https://github.com/zxing-js/library" target="_blank" rel="noopener" dir="ltr">ZXing for JS</a> (MIT) · <a href="https://github.com/naptha/tesseract.js" target="_blank" rel="noopener" dir="ltr">Tesseract.js</a> (Apache-2.0)</bdi></p></details>
+</div>
+<div class="panel" id="p-scanner" role="tabpanel" aria-labelledby="t-scanner" tabindex="-1" hidden>
+<button id="for"><span><small><span data-t="en">Checking for</span><span data-t="ar">نفحص لك</span></small><b id="forList"></b></span></button>
+<section><h2 data-i="scanType"></h2>
 <div class="scan">
 <label class="btn" id="photoBtn" hidden><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17a5 5 0 0 1 5-5h5l3-5h12l3 5h5a5 5 0 0 1 5 5v17a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z"/><circle class="blink" cx="23" cy="25" r="8"/></svg><span data-i="photoL"></span><input type="file" id="photo" accept="image/*"></label>
 <button class="btn" id="itemBtn"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13V9a5 5 0 0 1 5-5h4M33 4h4a5 5 0 0 1 5 5v4M42 33v4a5 5 0 0 1-5 5h-4M13 42H9a5 5 0 0 1-5-5v-4M13 14v18M19.500 14v18M26.500 14v18M33 14v18"/><path class="sweep" d="M8 23h30" stroke-width="2.600"/></svg><span data-i="itemL"></span></button>
@@ -315,11 +359,16 @@ html[dir=rtl] #verdict b{letter-spacing:0;line-height:1.3}
 <textarea id="text" readonly tabindex="-1" aria-readonly="true" dir="ltr" spellcheck="false" autocomplete="off"></textarea><p class="small" id="fixNote" role="status"></p><p class="small" data-i="tip"></p></section>
 <button id="go" data-i="go"></button>
 <div id="result" hidden aria-live="polite"><div id="mark" aria-hidden="true"><svg class="m-risk" viewBox="0 0 72 72"><circle pathLength="1" cx="36" cy="36" r="32"/><path pathLength="1" d="M36 19v20"/><path class="late" pathLength="1" d="M36 51v.500" stroke-width="7"/></svg><svg class="m-check" viewBox="0 0 72 72"><circle pathLength="1" cx="36" cy="36" r="32"/><path pathLength="1" d="M27 28c0-12 18-12 18 0 0 7-9 7-9 14"/><path class="late" pathLength="1" d="M36 52v.500" stroke-width="7"/></svg><svg class="m-possible" viewBox="0 0 72 72"><circle pathLength="1" cx="36" cy="36" r="32"/><path pathLength="1" d="M36 33v19"/><path class="late" pathLength="1" d="M36 21v.500" stroke-width="7"/></svg><svg class="m-ok" viewBox="0 0 72 72"><circle pathLength="1" cx="36" cy="36" r="32"/><path pathLength="1" d="m22 37 10 10 19-21"/></svg></div><div id="verdict"></div><ul id="why"></ul><p id="label" dir="auto"></p></div>
-<section id="histBox" hidden><h2 data-i="history"></h2><div id="hist"></div><button id="clearHist" data-i="clear"></button></section></div>
-<details id="credits"><summary data-i="credits"></summary>
-<p class="small"><b data-i="creditData"></b>: <bdi dir="ltr"><a href="https://world.openfoodfacts.org" target="_blank" rel="noopener" dir="ltr">Open Food Facts</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener" dir="ltr">ODbL</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener" dir="ltr">CC BY-SA</a> images) · <a href="https://fdc.nal.usda.gov" target="_blank" rel="noopener" dir="ltr">USDA FoodData Central</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener" dir="ltr">CC0</a>)</bdi></p>
-<p class="small"><b data-i="creditCode"></b>: <bdi dir="ltr"><a href="https://github.com/zxing-js/library" target="_blank" rel="noopener" dir="ltr">ZXing for JS</a> (MIT) · <a href="https://github.com/naptha/tesseract.js" target="_blank" rel="noopener" dir="ltr">Tesseract.js</a> (Apache-2.0)</bdi></p></details>
+</div>
+<div class="panel" id="p-history" role="tabpanel" aria-labelledby="t-history" tabindex="-1" hidden>
+<section id="histBox" hidden><h2 data-i="history"></h2><div id="hist"></div><button id="clearHist" data-i="clear"></button></section>
+<section id="none"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 12a8.500 8.500 0 1 0 2.700-6.200L3.500 8.300M3.500 3.800v4.500H8M12 7.500V12l3 2"/></svg><b><span data-t="en">No checks yet</span><span data-t="ar">لا توجد فحوص بعد</span></b><span data-t="en">Your answers will be kept here, on this device only.</span><span data-t="ar">ستُحفظ نتائجك هنا، على هذا الجهاز فقط.</span></section></div>
 </main>
+<nav id="tabs" role="tablist">
+<button id="t-profile" role="tab" aria-controls="p-profile" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12.500a4.500 4.500 0 1 0 0-9 4.500 4.500 0 0 0 0 9ZM4 21c.6-4 3.900-5.500 8-5.500s7.400 1.500 8 5.500"/></svg><span data-t="en">Profile</span><span data-t="ar">ملفي</span></button>
+<button id="t-scanner" role="tab" aria-controls="p-scanner" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V6a3 3 0 0 1 3-3h2M16 3h2a3 3 0 0 1 3 3v2M21 16v2a3 3 0 0 1-3 3h-2M8 21H6a3 3 0 0 1-3-3v-2M8 8v8M12 8v8M16 8v8"/></svg><span data-t="en">Scanner</span><span data-t="ar">الماسح</span></button>
+<button id="t-history" role="tab" aria-controls="p-history" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 12a8.500 8.500 0 1 0 2.700-6.200L3.500 8.300M3.500 3.800v4.500H8M12 7.500V12l3 2"/></svg><span data-t="en">History</span><span data-t="ar">السجل</span></button>
+</nav>
 <div id="cam" hidden role="dialog" aria-modal="true">
 <div class="view"><video id="video" playsinline muted></video><i></i></div>
 <p data-i="aim"></p><p id="camMsg" role="status"></p>
@@ -396,7 +445,7 @@ for(const a of A){
 const T={en:{aiName:"AI helper",likely:"Probably risky",likelyHas:"Likely contains: ",likelyM:"No confirmed ingredient list was found, so this is an estimate from the product’s name and type. Don’t eat it unless the pack shows it is free of your allergens.",oftenM:"No confirmed ingredient list was found. Products like this often contain: {list}. Read the pack before eating.",inName:"in the product’s name",kind:"this kind of product usually contains it",kindOften:"this kind of product often contains it",aiSays:"AI estimate for this kind of product",askingAI:"No list in the databases. Asking AI to search the web: ",nameOnlyS:"Found the product, but not its ingredient list.",addOFF:"Add its ingredients for everyone",nameOnly:"Found the name, but no ingredient list: ",savedOn:"Using the ingredient list you photographed on {date} for",shootAgain:"Photograph it again",savedNow:"Saved. This device will use this list the next time you scan this barcode.",fromSaved:"Checked your saved photo. Recipes change, so compare it with the pack.",pasteL:"Type or paste the ingredients",pastePh:"e.g. wheat flour, sugar, milk powder",codeL:"Barcode number",badCode:"That number isn’t a complete barcode. Check the digits under the bars and type them again.",aiNote:"Opens Google and sends it the product name and the allergies you selected.",foreignText:"Some of this text looks like another language, which can’t be fully checked here. Look for the English or Arabic list, or ask the maker.",unsure:"unclear word in the photo, check the pack",ocrRest:"Photo reading can miss words, so this doesn’t rule out: ",addName:"not checked in this language. Add its name in Arabic or English too.",notSeen:"not seen in this list",cant:"Couldn’t check your allergies",shoot:"Photograph the ingredients",words:"Allergies we search for",tip:"For photos: fill the frame with the ingredient list. Keep it flat and use good light.",undo:"Undo",fixed:"Corrected: ",notFound:"Not in the product databases: ",web:"Search the web for it",geminiAsk:"Paste a Gemini API key to search the web for this barcode. The key stays in this browser tab only. Get a key from aistudio.google.com. Cancel to use normal search links only.",geminiSearching:"Asking Gemini to research this barcode…",geminiFound:"Gemini found a possible product record. Check its sources and compare the package.",geminiFailed:"Gemini could not verify an ingredient list for this barcode.",aiModeBtn:"AI mode — does this product contain my allergies?",aiModeQuestion:'AI mode: Does "{product}" contain "{allergies}"?',aiModeBusy:"AI mode is searching for this product and your selected allergies…",aiModeDone:"AI search finished. Read the notes and open the sources below.",aiModeNoInfo:"AI mode could not find enough product-specific information. Check the package.",aiFound:"Possible match in AI research",aiNotListed:"Not listed in the source AI reviewed (this does not prove absence)",aiUnknown:"Could not confirm from the sources",aiDisclaimer:"AI research only — not a verified package label. Do not treat a missing match as proof of safety.",onlineCheck:"An online or AI-assisted result mentions a possible allergy match, but it is not a verified barcode ingredient record. Check the package.",egyptSearch:"Egypt-focused product search",egyptPrefix:"This barcode starts with 622, a GS1 prefix associated with Egypt. It does not prove where the food was made.",googleEgypt:"Search Google Egypt",bingSearch:"Search Bing",noApiKey:"No Gemini key was entered. You can still open the search links.",noIng:"The databases know this product’s name, but nobody has added its ingredients. Photograph the list once, and this device will remember it for this barcode.",foreign:"The online list is in another language and can’t be fully checked. Photograph the pack.",aim:"Point the camera at the barcode, or type the number.",find:"Search",close:"Close",noCam:"The camera didn’t open. Allow camera access or type the number.",history:"History",clear:"Clear history",clearQ:"Delete all history and the ingredient photos saved for barcodes?",local:"",ocrM:"No selected allergy words were detected in the readable photo text. OCR can miss small or blurry print, so compare every line with the package.",typeCode:"Couldn’t read the barcode. Type the numbers under it:",other:"Other allergy",otherHint:"Not in the list? Type its name. Only the words you type are searched, so add every name you know, in English and Arabic, separated by commas.",add:"Add",ownPh:"e.g. garlic, ثوم",already:"Selected from the list: ",added:"Added: ",remove:"Remove",ownNote:". For allergies you added, only the words you typed were searched.",title:"Label Check",sub:"Find allergies in ingredient lists.",yours:"Your allergies",scanType:"Scan",photoL:"Photo of ingredients",itemL:"Scan barcode",ph:"Only matches for your selected allergies appear here.",go:"Check ingredients",
 
 loading:"Photo reading is loading.",noPhoto:"Photo reading isn’t available here.",sent:"Photos are sent to Claude to be read.",reading:"Reading the label…",unreadable:"Couldn’t read a list. Retake it closer, flat and in good light.",compare:"Checked the label photo. The box lists only your allergy matches.",identifying:"Identifying the product…",unknown:"Couldn’t identify it. Photograph the ingredient list instead.",searching:"Searching for ingredients: ",noList:"No reliable list found. Photograph the ingredient list once, and this device will remember it for this barcode.",fromWeb:"This list came from the web, not your pack.",fromBarcode:"Barcode product records found.",fail:"That scan didn’t work. Try again.",
-pick:"Pick an allergy",pickM:"Select at least one allergy above, then check again.",nothing:"Nothing to check",nothingM:"Add the ingredient list in English or Arabic.",risk:"Risky",riskM:"Don’t eat this. It lists something you’re allergic to.",check:"Check first",checkM:"Possible or hidden source. Confirm with the maker before eating.",unread:" Some words were unreadable.",pack:"Not confirmed safe",packM:"No trigger names in the list found online, but your pack may differ. Photograph its ingredient list before eating.",ok:"SAFE — matching records agree",okM:"No selected allergy terms were found in two exact-barcode ingredient records that agree. This still does not guarantee safety. Compare the physical package.",possible:"Possibly safe",possibleSafe:"Possibly safe — limited evidence",possibleSafeM:"One exact-barcode database returned an ingredient list with no selected allergy matches. This is limited evidence, not a measured 40% probability or proof of safety. Check the package.",noneMatches:"No matches for your selected allergies were found in this list.",allergyMatches:"Matches for your selected allergies",ingredientsFrom:"Ingredient list from",containsLabel:"Contains",mayContainLabel:"May contain",offName:"Open Food Facts",usdaName:"USDA FoodData Central",manualCheck:"Check first",manualCheckM:"This text is not backed by a verified barcode record. Check the package.",
+pick:"Pick an allergy",pickM:"Select at least one allergy in Profile, then check again.",nothing:"Nothing to check",nothingM:"Add the ingredient list in English or Arabic.",risk:"Risky",riskM:"Don’t eat this. It lists something you’re allergic to.",check:"Check first",checkM:"Possible or hidden source. Confirm with the maker before eating.",unread:" Some words were unreadable.",pack:"Not confirmed safe",packM:"No trigger names in the list found online, but your pack may differ. Photograph its ingredient list before eating.",ok:"SAFE — matching records agree",okM:"No selected allergy terms were found in two exact-barcode ingredient records that agree. This still does not guarantee safety. Compare the physical package.",possible:"Possibly safe",possibleSafe:"Possibly safe — limited evidence",possibleSafeM:"One exact-barcode database returned an ingredient list with no selected allergy matches. This is limited evidence, not a measured 40% probability or proof of safety. Check the package.",noneMatches:"No matches for your selected allergies were found in this list.",allergyMatches:"Matches for your selected allergies",ingredientsFrom:"Ingredient list from",containsLabel:"Contains",mayContainLabel:"May contain",offName:"Open Food Facts",usdaName:"USDA FoodData Central",manualCheck:"Check first",manualCheckM:"This text is not backed by a verified barcode record. Check the package.",
 contains:"contains it",may:"may come from it, confirm the source",cross:"cross-contact warning",readAs:"read as",found:"Found online: ",match:"Check it matches your item.",source:"source",noReply:"Didn’t answer",noReplyTip:"Try again later.",credits:"Sources and licences",creditData:"Food data",creditCode:"Code libraries",dbs:"Databases searched",foundIn:"Exact barcode records found in",conflict:"The barcode databases disagree about this product or its ingredient list. Check the physical package before eating."},
 ar:{aiName:"مساعد الذكاء الاصطناعي",likely:"غالبًا خطر",likelyHas:"غالبًا يحتوي على: ",likelyM:"لم نجد قائمة مكونات مؤكدة، فهذا تقدير من اسم المنتج ونوعه. لا تأكله إلا إذا أكدت العبوة خلوه مما يسبب لك الحساسية.",oftenM:"لم نجد قائمة مكونات مؤكدة. منتجات مثل هذا كثيرًا ما تحتوي على: {list}. اقرأ العبوة قبل الأكل.",inName:"مذكور في اسم المنتج",kind:"هذا النوع من المنتجات يحتوي عليه عادة",kindOften:"هذا النوع من المنتجات كثيرًا ما يحتوي عليه",aiSays:"تقدير الذكاء الاصطناعي لهذا النوع من المنتجات",askingAI:"لا توجد قائمة في قواعد البيانات. نسأل الذكاء الاصطناعي ليبحث في الإنترنت: ",nameOnlyS:"وجدنا المنتج، لكن بدون قائمة مكوناته.",addOFF:"أضف مكوناته ليستفيد الجميع",nameOnly:"وجدنا الاسم لكن بدون قائمة مكونات: ",savedOn:"نستخدم قائمة المكونات التي صوّرتها يوم {date} للمنتج",shootAgain:"صوّرها مرة أخرى",savedNow:"تم الحفظ. سيستخدم هذا الجهاز هذه القائمة عند مسح هذا الباركود مرة أخرى.",fromSaved:"فحصنا صورتك المحفوظة. قد تتغير المكونات، فقارنها بالعبوة.",pasteL:"اكتب المكونات أو الصقها",pastePh:"مثلاً: دقيق قمح، سكر، حليب مجفف",codeL:"رقم الباركود",badCode:"هذا الرقم ليس باركود كاملاً. راجع الأرقام أسفل الخطوط واكتبها مرة أخرى.",aiNote:"يفتح Google ويرسل إليه اسم المنتج والحساسيات التي اخترتها.",foreignText:"يبدو أن جزءًا من النص بلغة أخرى لا يمكن فحصها بالكامل هنا. ابحث عن القائمة بالعربية أو الإنجليزية، أو اسأل الشركة المصنعة.",unsure:"كلمة غير واضحة في الصورة، راجع العبوة",ocrRest:"قد تفوت قراءة الصور بعض الكلمات، لذلك لا يمكن استبعاد: ",addName:"لم نفحصه بهذه اللغة. أضف اسمه بالعربية أو الإنجليزية أيضًا.",notSeen:"لم يظهر في هذه القائمة",cant:"تعذر فحص حساسيتك",shoot:"صوّر المكونات",words:"الكلمات التي نبحث عنها",tip:"للتصوير: اجعل قائمة المكونات تملأ الإطار. أبقِها مستوية واستخدم إضاءة جيدة.",undo:"تراجع",fixed:"صححنا: ",notFound:"غير موجود في قواعد بيانات المنتجات: ",web:"ابحث عنه في الإنترنت",geminiAsk:"أدخل مفتاح Gemini للبحث عن هذا الباركود عبر الإنترنت. سيبقى المفتاح في علامة التبويب الحالية فقط. يمكنك الحصول على مفتاح من aistudio.google.com. اضغط إلغاء لاستخدام روابط البحث العادية فقط.",geminiSearching:"جارٍ مطالبة Gemini بالبحث عن هذا الباركود…",geminiFound:"وجد Gemini سجلاً محتملاً للمنتج. راجع المصادر وقارن بالعبوة.",geminiFailed:"لم يتمكن Gemini من تأكيد قائمة مكونات لهذا الباركود.",aiModeBtn:"وضع الذكاء الاصطناعي — هل يحتوي هذا المنتج على مسببات حساسيتك؟",aiModeQuestion:'وضع الذكاء الاصطناعي: هل يحتوي "{product}" على "{allergies}"؟',aiModeBusy:"يبحث الذكاء الاصطناعي عن المنتج ومسببات الحساسية المحددة…",aiModeDone:"انتهى بحث الذكاء الاصطناعي. راجع الملاحظات والمصادر أدناه.",aiModeNoInfo:"لم يجد الذكاء الاصطناعي معلومات كافية عن هذا المنتج تحديداً. افحص العبوة.",aiFound:"احتمال وجود مسبب حساسية في بحث الذكاء الاصطناعي",aiNotListed:"لم يظهر في المصدر الذي راجعه الذكاء الاصطناعي (وهذا لا يثبت غيابه)",aiUnknown:"تعذر التأكد من المصادر",aiDisclaimer:"بحث بالذكاء الاصطناعي فقط — وليس ملصق العبوة المؤكد. عدم ظهور تطابق لا يثبت السلامة.",onlineCheck:"تذكر نتيجة بحث أو ذكاء اصطناعي احتمال وجود مسبب حساسية، لكنها ليست قائمة مكونات مؤكدة بالباركود. افحص العبوة.",egyptSearch:"بحث مخصص للمنتجات في مصر",egyptPrefix:"يبدأ هذا الباركود بالرقم 622، وهو بادئة GS1 مرتبطة بمصر، لكنها لا تثبت بلد تصنيع الطعام.",googleEgypt:"بحث Google مصر",bingSearch:"بحث Bing",noApiKey:"لم يتم إدخال مفتاح Gemini. يمكنك استخدام روابط البحث العادية.",noIng:"قواعد البيانات تعرف اسم المنتج، لكن لم يضف أحد مكوناته. صوّر القائمة مرة واحدة وسيتذكرها هذا الجهاز لهذا الباركود.",foreign:"القائمة على الإنترنت بلغة أخرى ولا يمكن فحصها بالكامل. صوّر العبوة.",aim:"وجّه الكاميرا نحو الباركود، أو اكتب الرقم.",find:"ابحث",close:"إغلاق",noCam:"لم تفتح الكاميرا. اسمح باستخدامها أو اكتب الرقم.",history:"السجل",clear:"امسح السجل",clearQ:"هل تريد حذف السجل كله وقوائم المكونات المحفوظة للباركود؟",local:"",ocrM:"لم نجد أسماء مقلقة في النص المقروء من صورتك، لكن القارئ قد يُسقط كلمات. قارن النص بالعبوة.",typeCode:"تعذرت قراءة الباركود. اكتب الأرقام المكتوبة تحته:",other:"حساسية أخرى",otherHint:"غير موجودة في القائمة؟ اكتب اسمها. نبحث فقط عن الكلمات التي تكتبها، فأضف كل اسم تعرفه بالعربية والإنجليزية، وافصل بينها بفاصلة.",add:"أضف",ownPh:"مثلاً: ثوم، garlic",already:"اخترنا من القائمة: ",added:"أضفنا: ",remove:"احذف",ownNote:". أما الحساسية التي أضفتها فبحثنا فقط عن الكلمات التي كتبتها.",title:"فاحص المكونات",sub:"اكتشف مسببات الحساسية المختبئة في قائمة المكونات.",yours:"حساسيتك",scanType:"امسح",photoL:"صورة المكونات",itemL:"امسح الباركود",ph:"تظهر هنا الكلمات المطابقة لحساسياتك بعد الفحص.",go:"افحص المكونات",
 
@@ -1211,7 +1260,7 @@ document.addEventListener("click",()=>setTimeout(showWords));
 })();
 </script>
 <script>
-// Movement only. This script never reads or changes a result, so the checking code above works the same without it.
+// Tabs and movement only. This script never changes a result: that is all in the checking code above.
 {
  const $=id=>document.getElementById(id),root=document.documentElement,result=$("result"),verdict=$("verdict");
  // The small title appears in the top bar once the big one has scrolled away.
@@ -1234,5 +1283,41 @@ document.addEventListener("click",()=>setTimeout(showWords));
   if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
   document.querySelector("main").animate([{opacity:0,transform:"scale(.985)"},{opacity:1,transform:"none"}],{duration:420,easing:"cubic-bezier(.25,.9,.3,1)"});
  }).observe(root,{attributes:true,attributeFilter:["lang"]});
+ // Tabs: Profile, Scanner, History.
+ const names=["profile","scanner","history"],left={};
+ let now="";
+ const chosen=()=>[...$("chips").children].filter(b=>b.getAttribute("aria-pressed")==="true").map(b=>b.textContent);
+ function open(to,focus){
+  if(to===now)return scrollTo({top:0,behavior:"smooth"});
+  const step=names.indexOf(to)-names.indexOf(now),flip=root.dir==="rtl"?-1:1;
+  if(now)left[now]=scrollY;
+  for(const n of names){
+   const on=n===to,tab=$("t-"+n),panel=$("p-"+n);
+   tab.setAttribute("aria-selected",on);tab.tabIndex=on?0:-1;panel.hidden=!on;panel.classList.remove("enter");
+  }
+  document.body.dataset.tab=to;$("tabs").style.setProperty("--at",names.indexOf(to));
+  if(now){$("p-"+to).style.setProperty("--from",Math.sign(step)*flip*70+"px");$("p-"+to).classList.add("enter")}
+  // The matches box could not measure itself while its tab was closed.
+  if(to==="scanner"){const t=$("text");t.style.height="";if(t.value)t.style.height=t.scrollHeight+4+"px"}
+  now=to;scrollTo({top:left[to]||0,behavior:"instant"});if(focus)$("t-"+to).focus();
+ }
+ names.forEach((n,i)=>{
+  $("t-"+n).addEventListener("click",()=>open(n));
+  $("t-"+n).addEventListener("keydown",e=>{
+   const way={ArrowRight:1,ArrowLeft:-1}[e.key];
+   if(way){e.preventDefault();open(names[(i+(root.dir==="rtl"?-way:way)+3)%3],true)}
+  });
+ });
+ $("for").addEventListener("click",()=>open("profile"));
+ // Opening an earlier check shows its answer in Scanner. This runs before the click reaches the entry.
+ $("hist").addEventListener("click",e=>{if(e.target.closest("button")&&!$("go").disabled)open("scanner")},true);
+ // Scanner always shows which allergies it is checking for.
+ const showFor=()=>{
+  const list=chosen(),ar=root.lang==="ar";
+  $("for").classList.toggle("none",!list.length);
+  $("forList").textContent=list.length?list.join(ar?"، ":", "):ar?"اختر حساسيتك أولاً":"Pick your allergies first";
+ };
+ new MutationObserver(showFor).observe($("chips"),{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["aria-pressed"]});
+ showFor();open(chosen().length?"scanner":"profile");
 }
 </script></body></html>
