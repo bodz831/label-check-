@@ -316,8 +316,9 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
 #idle{display:none}
 @media(min-width:600px) and (max-width:999px){.chips{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
-/* Laptop: a side menu, the work on one side and the answer on the other */
-@media(min-width:1000px){
+/* Laptop: a side menu, the work on one side and the answer on the other.
+   A narrow window on a computer (one with a mouse) gets it too, with a slimmer menu. */
+@media(min-width:1000px),(min-width:600px) and (hover:hover) and (pointer:fine){
   body{--side:clamp(200px,17vw,232px);--ox:76px;background:var(--card);font-size:1rem}
   html[dir=rtl] body{--ox:calc(100% - 76px)}
   html{scroll-padding-top:24px}
@@ -406,7 +407,7 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
   #clearHist{width:auto;min-height:42px;font-size:.9375rem}
   #none{max-width:420px;padding:20vh 0 0;margin:auto}
 }
-@media(min-width:1000px) and (max-width:1240px){
+@media(min-width:1000px) and (max-width:1240px),(min-width:600px) and (max-width:1240px) and (hover:hover) and (pointer:fine){
   body{--ox:64px}html[dir=rtl] body{--ox:calc(100% - 64px)}
   #p-scanner>*{margin-inline:24px}
   #for.none,#go{margin-inline:24px}
@@ -414,7 +415,7 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
   #verdict{padding:116px 28px 32px}
   #why{padding-inline:28px}
 }
-@media(min-width:1000px) and (max-height:760px){
+@media(min-width:1000px) and (max-height:760px),(min-width:600px) and (max-height:760px) and (hover:hover) and (pointer:fine){
   #for{min-height:58px;padding-block:8px}
   #p-scanner>section{margin-top:16px}
   #p-scanner h2{margin-bottom:10px}
@@ -423,6 +424,36 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
   #paste{min-height:92px}
   #text{min-height:66px}
   #p-scanner #go{margin-block:12px 16px;min-height:50px}
+}
+@media(min-width:600px) and (max-width:999px) and (hover:hover) and (pointer:fine){
+  body{--side:84px}
+  body[data-tab] header{padding:22px 10px}
+  .brand{justify-content:center}
+  .brand .logo{width:38px}
+  h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #tabs{inset-inline:8px auto;top:84px}
+  #tabs::before{height:60px}
+  #tabs button{flex-direction:column;justify-content:center;gap:3px;min-height:60px;padding:0 2px;font-size:.8125rem}
+  .lang{inset-inline-start:8px;width:calc(var(--side) - 16px);grid-template-columns:1fr;bottom:14px}
+  html[dir=rtl] .lang{right:8px}
+  .lang::before{right:3px;bottom:auto;width:auto;height:calc(50% - 3px)}
+  .lang:has([data-l=ar][aria-pressed=true])::before{transform:translateY(100%)}
+  .lang button{padding:0 2px;font-size:.8125rem}
+  #p-profile,#p-history{padding:32px 28px 40px}
+  #p-profile>section{grid-template-columns:minmax(0,1fr) minmax(190px,240px);column-gap:28px}
+  .chips{grid-template-columns:repeat(auto-fill,minmax(136px,1fr))}
+  #p-scanner{grid-template-columns:minmax(276px,44%) minmax(0,1fr)}
+  #p-scanner>*,#for.none,#go{margin-inline:20px}
+  #p-scanner .scan{grid-template-columns:1fr;margin-bottom:6px}
+  #p-scanner #text{min-height:92px}
+  #p-scanner>#result,#p-scanner>#idle{margin-inline:20px}
+  #verdict{padding-inline:22px}#mark{inset-inline-start:22px}#why{padding-inline:22px}
+  #verdict b,html[dir=rtl] #verdict b{font-size:1.75rem}
+  #idle .demo{font-size:clamp(1.5rem,3.7vw,2.25rem)}
+}
+@media(min-width:600px) and (max-width:739px) and (hover:hover) and (pointer:fine){
+  #p-profile>section{display:block}
+  .chips{margin-bottom:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @keyframes settle{from{opacity:0;transform:translateY(14px)}}
 @keyframes floodside{from{clip-path:circle(0 at var(--ox) 76px)}to{clip-path:circle(170% at var(--ox) 76px)}}
@@ -1427,7 +1458,7 @@ document.addEventListener("click",()=>setTimeout(showWords));
  };
  new MutationObserver(showFor).observe($("chips"),{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["aria-pressed"]});
  // A laptop has room for the typing box, and typing is easier there than using a camera.
- if(matchMedia("(min-width:1000px)").matches)$("pasteBox").open=true;
+ if(matchMedia("(min-width:1000px),(min-width:600px) and (hover:hover) and (pointer:fine)").matches)$("pasteBox").open=true;
  showFor();open(chosen().length?"scanner":"profile");
 }
 </script></body></html>
