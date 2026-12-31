@@ -155,8 +155,14 @@ details[open]::details-content{height:auto;opacity:1}
 #otherBtn::after{content:"";flex:none;width:16px;height:16px;background:linear-gradient(currentColor 0 0) center/100% 2.5px no-repeat,linear-gradient(currentColor 0 0) center/2.5px 100% no-repeat;transition:transform var(--t-spring) var(--spring)}
 #otherBtn[aria-expanded=true]::after{transform:rotate(135deg)}
 #undo:not([hidden]),#install:not([hidden]){display:block}
-#undo,#install{width:fit-content;min-height:46px;margin:12px auto 0;background:none;color:var(--tint);font-weight:600}
-#install{margin-top:18px}
+#undo,#install,#acctBtn{width:fit-content;min-height:46px;margin:12px auto 0;background:none;color:var(--tint);font-weight:600}
+#install,#acctBtn{margin-top:18px}#acctBtn{display:block}#acctBtn+#install{margin-top:4px}
+#acct{width:min(430px,calc(100% - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:22px;border:0;border-radius:26px;background:var(--card);color:var(--ink);overflow:auto}
+#acct::backdrop{background:rgba(4,16,11,.6)}
+#acct :is(form,#acctMe){display:grid;gap:10px}#acct [hidden]{display:none!important}
+#acct label{font-weight:600}#acct input{display:block;width:100%;min-height:50px;margin-top:6px;padding:0 14px;border:0;border-radius:14px;background:var(--fill);color:var(--ink);font:inherit;font-size:1rem}
+#acct .main{background:var(--act);color:var(--act-ink)}#acct .plain{background:none;color:var(--tint)}#acct>button{width:100%;margin-top:4px}
+#acctMsg:not(:empty){margin:14px 0 6px;padding:12px 14px;border-radius:14px;background:var(--fill)}#acctWho{overflow-wrap:anywhere;font-weight:600}
 #otherBox{padding:14px 2px 2px;animation:drop var(--t-smooth) var(--smooth)}
 @keyframes drop{from{opacity:0;transform:translateY(-14px) scale(.98)}}
 .add{display:flex;gap:8px;margin-top:10px}
@@ -921,11 +927,12 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
 <button id="otherBtn" data-i="other" aria-expanded="false"></button>
 <div id="otherBox" hidden><p class="small" data-i="otherHint"></p><label id="ownL" for="own"><span data-t="en">Add an allergy</span><span data-t="ar">أضف حساسية</span></label><div class="add"><input id="own" maxlength="60" dir="auto"><button id="addBtn" data-i="add"></button></div><div id="pick" role="listbox" hidden></div><p class="small" id="ownMsg" role="status"></p><div id="ownList"></div></div><button id="undo" hidden><span data-t="en">Undo last change</span><span data-t="ar">تراجع عن آخر تغيير</span></button><button id="next" hidden><span data-t="en">Start scanning</span><span data-t="ar">ابدأ الفحص</span></button></section>
 
+<button id="acctBtn"></button>
 <button id="install" hidden><span data-t="en">Install Label Check on this device</span><span data-t="ar">ثبّت Label Check على جهازك</span></button>
-<details id="news"><summary><span data-t="en">What’s new</span><span data-t="ar">ما الجديد</span></summary><p class="small"><span data-t="en">Added on 31 December 2026, after we wrote our competition file:</span><span data-t="ar">أضفناه يوم 31 ديسمبر 2026 بعد كتابة ملف المسابقة:</span></p><ul class="small"><li><span data-t="en">Take the photo right from the button, with filters that make it clearer.</span><span data-t="ar">التقاط الصورة من الزر مباشرة، مع فلاتر تجعلها أوضح.</span></li><li><span data-t="en">AI reads photos in Arabic and English. You can still have your own device read them.</span><span data-t="ar">الذكاء الاصطناعي يقرأ الصور بالعربية والإنجليزية، ويمكنك أن تجعل جهازك يقرؤها بدلاً منه.</span></li><li><span data-t="en">AI looks online for the ingredients when a barcode has no list.</span><span data-t="ar">الذكاء الاصطناعي يبحث في الإنترنت عن المكونات إذا لم نجد قائمة للباركود.</span></li><li><span data-t="en">One big answer, Safe or Risky, with the level under it.</span><span data-t="ar">إجابة واحدة كبيرة: آمن أو خطر، وتحتها الدرجة.</span></li><li><span data-t="en">A new design, with tabs for Profile, Scanner and History.</span><span data-t="ar">تصميم جديد فيه ثلاثة أقسام: ملفي، والماسح، والسجل.</span></li><li><span data-t="en">Install Label Check like an app; it opens without internet to check typed ingredients.</span><span data-t="ar">تثبيت الموقع كتطبيق يفتح بدون إنترنت لفحص المكونات المكتوبة.</span></li><li><span data-t="en">Undo your last allergy change.</span><span data-t="ar">التراجع عن آخر تغيير في حساسياتك.</span></li></ul></details>
+<details id="news"><summary><span data-t="en">What’s new</span><span data-t="ar">ما الجديد</span></summary><p class="small"><span data-t="en">Added on 31 December 2026, after we wrote our competition file:</span><span data-t="ar">أضفناه يوم 31 ديسمبر 2026 بعد كتابة ملف المسابقة:</span></p><ul class="small"><li><span data-t="en">Take the photo right from the button, with filters that make it clearer.</span><span data-t="ar">التقاط الصورة من الزر مباشرة، مع فلاتر تجعلها أوضح.</span></li><li><span data-t="en">AI reads photos in Arabic and English. You can still have your own device read them.</span><span data-t="ar">الذكاء الاصطناعي يقرأ الصور بالعربية والإنجليزية، ويمكنك أن تجعل جهازك يقرؤها بدلاً منه.</span></li><li><span data-t="en">AI looks online for the ingredients when a barcode has no list.</span><span data-t="ar">الذكاء الاصطناعي يبحث في الإنترنت عن المكونات إذا لم نجد قائمة للباركود.</span></li><li><span data-t="en">One big answer, Safe or Risky, with the level under it.</span><span data-t="ar">إجابة واحدة كبيرة: آمن أو خطر، وتحتها الدرجة.</span></li><li><span data-t="en">A new design, with tabs for Profile, Scanner and History.</span><span data-t="ar">تصميم جديد فيه ثلاثة أقسام: ملفي، والماسح، والسجل.</span></li><li><span data-t="en">Install Label Check like an app; it opens without internet to check typed ingredients.</span><span data-t="ar">تثبيت الموقع كتطبيق يفتح بدون إنترنت لفحص المكونات المكتوبة.</span></li><li><span data-t="en">Undo your last allergy change.</span><span data-t="ar">التراجع عن آخر تغيير في حساسياتك.</span></li><li><span data-t="en">Optional account: sign in to keep your allergies and history online. Without it, they stay on this device.</span><span data-t="ar">حساب اختياري: سجّل الدخول لحفظ حساسياتك وسجلك على الإنترنت. بدونه تبقى على هذا الجهاز.</span></li></ul></details>
 <details id="credits"><summary data-i="credits"></summary>
 <p class="small"><b data-i="creditData"></b>: <bdi dir="ltr"><a href="https://world.openfoodfacts.org" target="_blank" rel="noopener" dir="ltr">Open Food Facts</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener" dir="ltr">ODbL</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener" dir="ltr">CC BY-SA</a> images) · <a href="https://fdc.nal.usda.gov" target="_blank" rel="noopener" dir="ltr">USDA FoodData Central</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener" dir="ltr">CC0</a>)</bdi></p>
-<p class="small"><b data-i="creditCode"></b>: <bdi dir="ltr"><a href="https://github.com/zxing-js/library" target="_blank" rel="noopener" dir="ltr">ZXing for JS</a> (MIT) · <a href="https://github.com/naptha/tesseract.js" target="_blank" rel="noopener" dir="ltr">Tesseract.js</a> (Apache-2.0) · <a href="https://github.com/vercel/geist-font" target="_blank" rel="noopener" dir="ltr">Geist</a> (OFL) · <a href="https://github.com/IBM/plex" target="_blank" rel="noopener" dir="ltr">IBM Plex Sans Arabic</a> (OFL) · <a href="https://developers.cloudflare.com/workers-ai/models/qwen3.8-27b/" target="_blank" rel="noopener" dir="ltr">Qwen3.8 27B, Cloudflare Workers AI</a></bdi></p></details>
+<p class="small"><b data-i="creditCode"></b>: <bdi dir="ltr"><a href="https://github.com/zxing-js/library" target="_blank" rel="noopener" dir="ltr">ZXing for JS</a> (MIT) · <a href="https://github.com/naptha/tesseract.js" target="_blank" rel="noopener" dir="ltr">Tesseract.js</a> (Apache-2.0) · <a href="https://github.com/supabase/supabase-js" target="_blank" rel="noopener" dir="ltr">supabase-js</a> (MIT) · <a href="https://github.com/vercel/geist-font" target="_blank" rel="noopener" dir="ltr">Geist</a> (OFL) · <a href="https://github.com/IBM/plex" target="_blank" rel="noopener" dir="ltr">IBM Plex Sans Arabic</a> (OFL) · <a href="https://developers.cloudflare.com/workers-ai/models/qwen3.8-27b/" target="_blank" rel="noopener" dir="ltr">Qwen3.8 27B, Cloudflare Workers AI</a></bdi></p></details>
 </div>
 <div class="panel" id="p-scanner" role="tabpanel" aria-labelledby="t-scanner" tabindex="-1" hidden>
 <button id="for"><span><small><span data-t="en">Checking for</span><span data-t="ar">نفحص لك</span></small><b id="forList"></b></span></button>
@@ -946,13 +953,13 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
 </div>
 <div class="panel" id="p-history" role="tabpanel" aria-labelledby="t-history" tabindex="-1" hidden>
 <section id="histBox" hidden><h2 data-i="history"></h2><div id="hist"></div><button id="clearHist" data-i="clear"></button></section>
-<section id="none"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 12a8.500 8.500 0 1 0 2.700-6.200L3.500 8.300M3.500 3.800v4.500H8M12 7.500V12l3 2"/></svg><b><span data-t="en">No checks yet</span><span data-t="ar">لا توجد فحوص بعد</span></b><span data-t="en">Your answers will be kept here, on this device only.</span><span data-t="ar">ستُحفظ نتائجك هنا، على هذا الجهاز فقط.</span></section></div>
+<section id="none"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 12a8.500 8.500 0 1 0 2.700-6.200L3.500 8.300M3.500 3.800v4.500H8M12 7.500V12l3 2"/></svg><b><span data-t="en">No checks yet</span><span data-t="ar">لا توجد فحوص بعد</span></b><span data-t="en">Your answers will be kept here, on this device only unless you sign in.</span><span data-t="ar">ستُحفظ نتائجك هنا، على هذا الجهاز فقط ما لم تسجّل الدخول.</span></section></div>
 <div id="more">
 <button id="hint"><span data-t="en">See how it works</span><span data-t="ar">شاهد كيف يعمل</span></button>
 <section id="names"><p class="demo big" lang="en" dir="ltr" aria-hidden="true"><span style="--i:0">Sugar</span>, <span style="--i:1">cocoa butter</span>, <em>casein<i>milk</i></em>, <span style="--i:3">salt</span></p>
 <p class="demo big" lang="ar" dir="rtl" aria-hidden="true"><span style="--i:0">سكر</span>، <span style="--i:1">زبدة الكاكاو</span>، <em>كازين<i>حليب</i></em>، <span style="--i:3">ملح</span></p><p><span data-t="en">Some foods hide behind other names. Casein is milk, and tahini is sesame. Cocoa butter isn’t dairy, so it isn’t counted as milk.</span><span data-t="ar">بعض الأطعمة تختبئ خلف أسماء أخرى. الكازين حليب، والطحينة سمسم. أما زبدة الكاكاو فليست من الألبان، فلا نعدّها حليباً.</span></p></section>
 <section id="answers"><h3><span data-t="en">How we decide</span><span data-t="ar">كيف نقرر النتيجة</span></h3><p class="only"><span data-t="en">This is what happens behind the scenes. The big answer is always Safe or Risky, with its level in small text under it.</span><span data-t="ar">هذا ما يحدث خلف الكواليس. أما النتيجة الكبيرة فهي دائماً: آمن أو خطر، وتحتها الدرجة بخط صغير.</span></p><ul><li class="risk"><b><span data-t="en">Risky</span><span data-t="ar">خطر</span></b><span><span data-t="en">The list has something you’re allergic to. Don’t eat it.</span><span data-t="ar">في القائمة شيء يسبب لك الحساسية. لا تأكله.</span></span><em><span data-t="en">You see: Risky</span><span data-t="ar">تظهر لك: خطر</span></em></li><li class="likely"><b><span data-t="en">Probably risky</span><span data-t="ar">غالبًا خطر</span></b><span><span data-t="en">No confirmed list was found, so this is an estimate from the product’s name and type. Don’t eat it unless the pack shows it’s free of your allergens.</span><span data-t="ar">لم نجد قائمة مؤكدة، فهذا تقدير من اسم المنتج ونوعه. لا تأكله إلا إذا أكدت العبوة خلوه مما يسبب لك الحساسية.</span></span><em><span data-t="en">You see: Risky</span><span data-t="ar">تظهر لك: خطر</span></em></li><li class="check"><b><span data-t="en">Check first</span><span data-t="ar">تأكد أولاً</span></b><span><span data-t="en">A possible or hidden source, a warning, or text we can’t confirm. Ask the maker before eating.</span><span data-t="ar">مصدر محتمل أو خفي، أو تحذير، أو نص لا يمكننا تأكيده. اسأل الشركة المصنعة قبل الأكل.</span></span><em><span data-t="en">You see: Risky, or Safe when a photo or typed list shows nothing</span><span data-t="ar">تظهر لك: خطر، أو آمن إذا لم نجد شيئاً في صورة أو نص مكتوب</span></em></li><li class="cant"><b><span data-t="en">Couldn’t check your allergies</span><span data-t="ar">تعذر فحص حساسيتك</span></b><span><span data-t="en">There wasn’t enough information to check. Photograph the ingredients on the pack.</span><span data-t="ar">لم تكن المعلومات كافية للفحص. صوّر المكونات المكتوبة على العبوة.</span></span><em><span data-t="en">You see: Risky</span><span data-t="ar">تظهر لك: خطر</span></em></li><li class="pack"><b><span data-t="en">Not confirmed safe</span><span data-t="ar">غير مؤكد أنه آمن</span></b><span><span data-t="en">Nothing found in an online list, but your pack may be different. Photograph its ingredients.</span><span data-t="ar">لم نجد شيئاً في قائمة من الإنترنت، لكن عبوتك قد تختلف. صوّر مكوناتها.</span></span><em><span data-t="en">You see: Risky</span><span data-t="ar">تظهر لك: خطر</span></em></li><li class="possible"><b><span data-t="en">Possibly safe</span><span data-t="ar">قد يكون آمناً</span></b><span><span data-t="en">One database has this barcode, and its list doesn’t show your allergies. Check the pack too.</span><span data-t="ar">قاعدة بيانات واحدة فيها هذا الباركود، ولا تظهر حساسياتك في قائمتها. افحص العبوة أيضاً.</span></span><em><span data-t="en">You see: Safe</span><span data-t="ar">تظهر لك: آمن</span></em></li><li class="ok"><b><span data-t="en">Safe, records agree</span><span data-t="ar">آمن حسب سجلين متطابقين</span></b><span><span data-t="en">Two matching records don’t show your allergies. This is still not a guarantee.</span><span data-t="ar">لا تظهر حساسياتك في سجلين متطابقين. هذا أيضاً ليس ضماناً.</span></span><em><span data-t="en">You see: Safe</span><span data-t="ar">تظهر لك: آمن</span></em></li></ul></section>
-<section id="last"><h3><span data-t="en">Your allergies are saved on this device only</span><span data-t="ar">تُحفظ حساسياتك على هذا الجهاز فقط</span></h3><p><span data-t="en">Know what’s in your food before you eat it. Label Check looks for your allergies in the ingredients and tells you what it found. Then take a quick look at the pack too.</span><span data-t="ar">اعرف ما في طعامك قبل أن تأكله. فاحص المكونات يبحث عن حساسياتك بين المكونات ويخبرك بما وجده. ثم ألقِ نظرة سريعة على العبوة أيضاً.</span></p><button id="again"><span data-t="en">Check a food</span><span data-t="ar">افحص طعاماً</span></button><button id="toHist"><span data-t="en">Next: History</span><span data-t="ar">التالي: السجل</span></button></section>
+<section id="last"><h3><span data-t="en">Your allergies stay on this device unless you sign in</span><span data-t="ar">تبقى حساسياتك على هذا الجهاز ما لم تسجّل الدخول</span></h3><p><span data-t="en">Know what’s in your food before you eat it. Label Check looks for your allergies in the ingredients and tells you what it found. Then take a quick look at the pack too.</span><span data-t="ar">اعرف ما في طعامك قبل أن تأكله. فاحص المكونات يبحث عن حساسياتك بين المكونات ويخبرك بما وجده. ثم ألقِ نظرة سريعة على العبوة أيضاً.</span></p><button id="again"><span data-t="en">Check a food</span><span data-t="ar">افحص طعاماً</span></button><button id="toHist"><span data-t="en">Next: History</span><span data-t="ar">التالي: السجل</span></button></section>
 </div>
 </main>
 <nav id="tabs" role="tablist">
@@ -962,6 +969,14 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
 </nav>
 <div id="menu" role="menu" hidden></div>
 <button id="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span data-t="en">Back to top</span><span data-t="ar">العودة إلى الأعلى</span></button>
+<dialog id="acct" aria-labelledby="acctT"><h2 id="acctT"></h2>
+<form id="acctIn" novalidate><p class="small"><span data-t="en">An account keeps your allergies and history on all your devices. They and your email are kept in an online database run by the Label Check team. Without an account, they stay on this device.</span><span data-t="ar">الحساب يحفظ حساسياتك وسجلك على كل أجهزتك. تُحفظ مع بريدك في قاعدة بيانات على الإنترنت يديرها فريق فاحص المكونات. بدون حساب تبقى على هذا الجهاز.</span></p>
+<label><span data-t="en">Email</span><span data-t="ar">البريد الإلكتروني</span><input id="acctMail" type="email" autocomplete="username" maxlength="254" dir="ltr"></label>
+<label><span data-t="en">Password, 8 characters or more</span><span data-t="ar">كلمة المرور، 8 أحرف أو أكثر</span><input id="acctPass" type="password" autocomplete="current-password" dir="ltr"></label>
+<button class="main"><span data-t="en">Sign in</span><span data-t="ar">تسجيل الدخول</span></button><button type="button" id="acctUp"><span data-t="en">Create account</span><span data-t="ar">إنشاء حساب</span></button><button type="button" class="plain" id="acctForgot"><span data-t="en">Forgot password?</span><span data-t="ar">نسيت كلمة المرور؟</span></button></form>
+<form id="acctNew" novalidate hidden><label><span data-t="en">New password, 8 characters or more</span><span data-t="ar">كلمة مرور جديدة، 8 أحرف أو أكثر</span><input id="acctPass2" type="password" autocomplete="new-password" dir="ltr"></label><button class="main"><span data-t="en">Save password</span><span data-t="ar">حفظ كلمة المرور</span></button></form>
+<div id="acctMe" hidden><bdi id="acctWho"></bdi><button id="acctOut"><span data-t="en">Sign out</span><span data-t="ar">تسجيل الخروج</span></button></div>
+<p id="acctMsg" class="small" role="status"></p><button class="plain" id="acctClose" data-i="close"></button></dialog>
 <dialog id="photoPick" aria-labelledby="pickT"><h2 id="pickT" data-i="photoL"></h2><p id="pickWhy" data-i="needPhoto" hidden></p>
 <button id="pickCam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a2.500 2.500 0 0 1 2.500-2.500H8L9.500 4h5L16 6.500h2.500A2.500 2.500 0 0 1 21 9v8.500a2.500 2.500 0 0 1-2.500 2.500h-13A2.500 2.500 0 0 1 3 17.500Z"/><circle cx="12" cy="13" r="4"/></svg><span data-i="takeL"></span></button>
 <button id="pickFile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.500" cy="9.500" r="1.500"/><path d="m3.500 17.500 5-4.500 3.500 3 4-4.500 4.500 4.500"/></svg><span data-i="galleryL"></span></button>
@@ -1051,6 +1066,7 @@ loading:"جارٍ تحميل قراءة الصور.",noPhoto:"قراءة الص�
 pick:"اختر نوع الحساسية",pickM:"حدد حساسية واحدة على الأقل ثم افحص مرة أخرى.",nothing:"لا يوجد ما نفحصه",nothingM:"أضف قائمة المكونات بالعربية أو الإنجليزية.",risk:"خطر",riskM:"لا تأكل هذا. يحتوي على ما يسبب لك الحساسية.",check:"تأكد أولاً",checkM:"مصدر محتمل أو خفي. تأكد من الشركة المصنعة قبل الأكل.",unread:" بعض الكلمات غير مقروءة.",pack:"غير مؤكد أنه آمن",packM:"لا توجد أسماء مقلقة في القائمة من الإنترنت، لكن عبوتك قد تختلف. صوّر مكوناتها قبل الأكل.",ok:"آمن",blurry:"تعذرت قراءة بعض الكلمات بوضوح. صوّر القائمة من مسافة أقرب وبإضاءة جيدة، أو اكتب المكونات.",notInList:"لم نجد حساسيتك: ",notList:"هذا لا يبدو قائمة مكونات كاملة. اكتب أو صوّر كل المكونات المكتوبة على العبوة.",unsure:"لم نتأكد أنه آمن",okM:"سجلان متطابقان لهذا الباركود يذكران المكونات، وحساسيتك ليست في أيٍّ منهما. قارنهما بالعبوة أيضاً.",possible:"قد يكون آمناً",possibleSafe:"قد يكون آمناً — معلومات محدودة",possibleSafeM:"لا تظهر حساسياتك في قاعدة بيانات واحدة لهذا الباركود، لكن سجلاً واحداً لا يكفي للتأكد. اقرأ العبوة.",noneMatches:"لم نجد كلمات مرتبطة بحساسياتك المحددة في هذه القائمة.",allergyMatches:"الكلمات المطابقة لحساسياتك المحددة",ingredientsFrom:"قائمة المكونات من",containsLabel:"يحتوي على",mayContainLabel:"قد يحتوي على",offName:"أوبن فود فاكتس",usdaName:"قاعدة بيانات الغذاء الأمريكية",manualCheck:"تحقق أولاً",manualCheckM:"هذه النتيجة تخص الكلمات الموجودة في هذه القائمة فقط، فقارنها بالعبوة.",
 contains:"يحتوي عليه",may:"قد يكون مصدره، تأكد",cross:"تحذير من التلامس العرضي",readAs:"قُرئت على أنها",found:"تم العثور عليه عبر الإنترنت: ",match:"تأكد من أنه نفس المنتج.",source:"المصدر",noReply:"لم تستجب",noReplyTip:"حاول مرة أخرى لاحقًا.",credits:"المصادر والتراخيص",creditData:"بيانات الطعام",creditCode:"مكتبات برمجية",dbs:"قواعد البيانات التي تم البحث فيها",foundIn:"سجلات الباركود المطابقة في",conflict:"تختلف قواعد بيانات الباركود حول المنتج أو قائمة مكوناته. افحص العبوة نفسها قبل الأكل."}};
 const $=id=>document.getElementById(id);
+const account={}; // filled in by the optional sign-in script at the end
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/œ/g,"oe").replace(/ß/g,"ss").replace(/’/g,"'").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه");
 const list=s=>(s||"").split(",").filter(Boolean);
 const EXACT=norm(Object.values(MORE2).flat().join(",")).split(/[, ]+/).filter(w=>w&&w.length<7);
@@ -1251,17 +1267,16 @@ const samePicks=(a,b)=>["mine","own"].every(k=>a[k].length===b[k].length&&a[k].e
 let picksNow=picks(),picksBefore=null;
 function changed(){
  const p=picks();if(samePicks(p,picksNow))return;
- picksBefore=picksNow;picksNow=p;$("undo").hidden=false;
+ picksBefore=picksNow;picksNow=p;$("undo").hidden=false;account.picks?.();
 }
-$("undo").onclick=()=>{
- if(!picksBefore)return;
- const back=picksBefore;
+function setPicks(back){
  for(const a of A.slice(N))if(!back.own.includes(a[0])){A.splice(A.indexOf(a),1);[...$("chips").children].find(c=>c.dataset.id==a[0])?.remove()}
  back.own.forEach(addOwn);mine=new Set(back.mine);
  for(const b of $("chips").children)b.setAttribute("aria-pressed",mine.has(b.dataset.id));
  keep();ownList();refreshAI();$("ownMsg").textContent="";picksNow=picks();picksBefore=null;$("undo").hidden=true;
  fullList.trim()||src?.missing?check(true):stale();
-};
+}
+$("undo").onclick=()=>{if(picksBefore)setPicks(picksBefore)};
 $("addBtn").onclick=add;
 $("own").onkeydown=e=>{if(e.key=="Enter")add()};
 $("otherBtn").onclick=()=>{const o=$("otherBox").hidden;$("otherBox").hidden=!o;$("otherBtn").setAttribute("aria-expanded",o);if(o)$("own").focus()};
@@ -1400,20 +1415,22 @@ function record(v){
  // Keep where the text came from, so opening it later gives the same answer.
  const s=(lookup||!text)&&src?Object.fromEntries(["name","url","foreign","complete","trusted","barcodeVerified","sourceCount","sourceConflict","unverifiedOnline","noList","item","sources","sourcesChecked","missing","nameOnly","down"].map(k=>[k,src[k]])):null;
  hist=[{t:Date.now(),v,k:shown,x,s,c:text?"":currentBarcode,a:[...mine],f:byOcr?(readAll?"a":"o"):lookup?"l":""},...hist.filter(h=>h.x!==x||!x&&h.c!==currentBarcode)].slice(0,20);
- saveHist();showHist();
+ saveHist();showHist();account.scan?.(hist[0],lookup||!text?plainCodeText():"",lookup||!text?src?.name:"");
 }
+const plainCodeText=()=>digits(currentBarcode||"");
 function showHist(){
  const t=T[lang];
  $("histBox").hidden=!hist.length;$("hist").textContent="";
  for(const h of hist){
   const b=document.createElement("button");b.className="h-"+h.v;
   const when=new Date(h.t).toLocaleString(lang=="ar"?"ar-EG":"en-GB",{dateStyle:"medium",timeStyle:"short"});
-  b.textContent=(h.v==="ok"?t.ok:t.risk)+" – "+when+"\n"+String(h.x||h.s?.name||h.c||"").replace(/\s+/g," ").slice(0,70)+"\n"+h.a.map(id=>A.some(a=>a[0]==id)?name(id):id).join(lang==="ar"?"، ":", ");
-  b.onclick=()=>{if($("go").disabled)return;fullList=h.x;byOcr=h.f=="o"||h.f=="a";readAll=h.f=="a";$("seen").hidden=true;lookup=h.f=="l";src=h.s?{...h.s}:null;currentBarcode=h.c||"";if(src?.missing)src.extraLinks=searchLinks(h.c,src.nameOnly?src.name:"");$("paste").value="";showSource();check()};
+  b.textContent=(h.v==="ok"?t.ok:t.risk)+" – "+when+"\n"+String(h.x||h.s?.name||h.n||h.c||"").replace(/\s+/g," ").slice(0,70)+"\n"+h.a.map(id=>A.some(a=>a[0]==id)?name(id):id).join(lang==="ar"?"، ":", ");
+  b.onclick=()=>{if($("go").disabled)return;if(h.cloud&&h.c)return look(h.c); // from another device: look the product up again
+   fullList=h.x;byOcr=h.f=="o"||h.f=="a";readAll=h.f=="a";$("seen").hidden=true;lookup=h.f=="l";src=h.s?{...h.s}:null;currentBarcode=h.c||"";if(src?.missing)src.extraLinks=searchLinks(h.c,src.nameOnly?src.name:"");$("paste").value="";showSource();check()};
   $("hist").append(b);
  }
 }
-$("clearHist").onclick=()=>{if(confirm(T[lang].clearQ)){hist=[];saveHist();save("photoLists","{}");showHist()}};
+$("clearHist").onclick=()=>{if(confirm(T[lang].clearQ+(account.on?.()?(lang==="ar"?" سيُحذف من حسابك أيضاً.":" It will be deleted from your account too."):""))){hist=[];saveHist();save("photoLists","{}");showHist();account.clear?.()}};
 $("paste").onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key=="Enter"&&!$("go").disabled)check()};
 for(const b of document.querySelectorAll("[data-l]"))b.onclick=()=>{setLang(b.dataset.l);save("lang",lang)};
 setLang(lang);
@@ -2380,6 +2397,139 @@ document.addEventListener("click",()=>setTimeout(showWords));
  showFor();open(chosen().length?"scanner":"profile");
 }
 </script><script>
+// Accounts are optional. Nothing here runs or is sent until someone signs in; then their allergies and history are also kept online.
+// The key below is the public one, made for web pages. The database itself decides who can read what.
+{
+ const $=id=>document.getElementById(id),STORE="label-check-account",HOME="https://bodz831.github.io/label-check-/";
+ const URL_="https://epdxwjosrkohnfmhbhyk.supabase.co",KEY="sb_publishable_y0tIDBmkbiE5P1WvELecvg_qKUI2zg4";
+ const say=(en,ar)=>lang==="ar"?ar:en;
+ let db=null,opening=null,user=null,timer=0,quiet=false,view="in",notice=["",""];
+ const tell=(en="",ar="")=>{notice=[en,ar];$("acctMsg").textContent=say(en,ar)};
+ function paint(){
+  $("acctIn").hidden=view!=="in";$("acctNew").hidden=view!=="new";$("acctMe").hidden=view!=="me";
+  $("acctT").textContent=view==="me"?say("Your account","حسابك"):view==="new"?say("Choose a new password","اختر كلمة مرور جديدة"):say("Sign in or create an account","سجّل الدخول أو أنشئ حساباً");
+  $("acctWho").textContent=user?.email||"";
+  $("acctBtn").textContent=user?say("Your account: saved online","حسابك: محفوظ على الإنترنت"):say("Sign in to save online","سجّل الدخول للحفظ على الإنترنت");
+  $("acctMsg").textContent=say(...notice);
+ }
+ function open_(v){view=v;tell();paint();if(!$("acct").open)$("acct").showModal()}
+ const reason=e=>{
+  const m=String(e?.message||e);
+  if(/invalid login/i.test(m))return["Email or password is incorrect.","البريد أو كلمة المرور غير صحيحة."];
+  if(/not confirmed/i.test(m))return["Open the confirmation email we sent you first, then sign in.","افتح رسالة التأكيد التي أرسلناها إلى بريدك أولاً، ثم سجّل الدخول."];
+  if(/already/i.test(m))return["This email already has an account. Sign in instead.","لهذا البريد حساب بالفعل. سجّل الدخول."];
+  if(/rate limit|security purposes|too many/i.test(m))return["Too many tries. Wait a few minutes, then try again.","محاولات كثيرة. انتظر بضع دقائق ثم حاول مجدداً."];
+  if(/password/i.test(m))return["Choose a stronger password, with at least 8 characters.","اختر كلمة مرور أقوى، من 8 أحرف على الأقل."];
+  if(/email/i.test(m))return["Enter a valid email address.","اكتب بريداً إلكترونياً صحيحاً."];
+  return["Couldn’t reach your account. Check your internet and try again.","تعذر الوصول إلى حسابك. تحقق من الإنترنت وحاول مجدداً."];
+ };
+ function connect(){
+  return opening||=(async()=>{
+   if(!window.supabase)await new Promise((ok,no)=>{
+    const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js";
+    s.integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p";s.crossOrigin="anonymous";
+    s.onload=ok;s.onerror=()=>{s.remove();no(Error("offline"))};document.head.append(s);
+   });
+   db=window.supabase.createClient(URL_,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:STORE}});
+   db.auth.onAuthStateChange(e=>{if(e==="PASSWORD_RECOVERY")setTimeout(()=>open_("new"))});
+  })().catch(e=>{opening=null;throw e});
+ }
+ const need=r=>{if(r.error)throw r.error;return r.data};
+ const listed=v=>(Array.isArray(v)?v:[]).filter(x=>typeof x==="string"&&x.trim()&&x.length<=60);
+ const same=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+ async function push(){
+  if(!user)return;
+  const sent=[...mine];
+  const rows=need(await db.from("profiles").update({allergy_names:sent}).eq("id",user.id).select("id"));
+  if(!rows?.length)throw Error("not saved");
+  if(same(sent,[...mine]))save("acctDirty","0");
+ }
+ const unsaved=()=>tell("Your last change is saved on this device, but not online yet. It will be sent next time.","آخر تغيير محفوظ على هذا الجهاز، لكنه لم يُحفظ على الإنترنت بعد. سنرسله في المرة القادمة.");
+ async function enter(u,fresh){
+  user=u;paint();
+  let row=null;
+  for(let i=0;i<5&&!row;i++){if(i)await new Promise(r=>setTimeout(r,400));row=need(await db.from("profiles").select("allergy_names").eq("id",u.id).maybeSingle())}
+  if(user!==u)return;
+  if(!row)throw Error("no profile");
+  // An allergy is never dropped silently: this device's list and the account's list are joined, unless this device's list belonged to someone else's account.
+  const cloud=listed(row.allergy_names),before=read("acctUser"),other=!!before&&before!==u.id,local=[...mine];
+  const next=!cloud.length?local:other&&fresh?cloud:fresh||read("acctDirty")==="1"?[...new Set([...cloud,...local])]:cloud;
+  const own=[...new Set([...(other&&fresh?[]:A.slice(N).map(a=>a[0])),...next.filter(x=>!A.slice(0,N).some(a=>a[0]===x))])];
+  quiet=true;try{setPicks({mine:next,own})}finally{quiet=false}
+  save("acctUser",u.id);
+  if(!same(next,cloud)){save("acctDirty","1");await push()}else save("acctDirty","0");
+  const rows=need(await db.from("scan_history").select("barcode,product_name,verdict,checked_text,allergy_ids,created_at").eq("user_id",u.id).order("created_at",{ascending:false}).limit(20))||[];
+  if(user!==u)return;
+  const mineHere=other&&fresh?[]:hist;
+  const more=rows.map(r=>{
+   const v=["ok","risk"].includes(r.verdict)?r.verdict:"unsure",x=String(r.checked_text||""),c=r.barcode||"";
+   return{t:+new Date(r.created_at),v,k:"",x,s:null,c,n:r.product_name||"",a:listed(r.allergy_ids),f:c?"l":v==="ok"?"":"o",cloud:1};
+  }).filter((r,i,all)=>all.findIndex(y=>y.x===r.x&&y.c===r.c)===i&&!mineHere.some(h=>r.x?h.x===r.x:h.c===r.c));
+  hist=[...mineHere,...more].sort((a,b)=>b.t-a.t).slice(0,20);saveHist();showHist();
+ }
+ account.on=()=>!!user;
+ account.picks=()=>{
+  if(!user||quiet)return;
+  save("acctDirty","1");clearTimeout(timer);timer=setTimeout(()=>push().catch(unsaved),500);
+ };
+ account.scan=(h,code,title)=>{
+  if(!user)return;
+  db.from("scan_history").insert({user_id:user.id,barcode:/^\d{8,14}$/.test(code)?code:null,product_name:title?String(title).slice(0,180):null,verdict:h.v==="unsure"?"check":h.v,checked_text:h.x||"",allergy_ids:h.a}).then(need)
+   .catch(()=>tell("Your last check is in this device’s History, but it wasn’t saved online.","آخر فحص موجود في سجل هذا الجهاز، لكنه لم يُحفظ على الإنترنت."));
+ };
+ account.clear=()=>{
+  if(!user)return;
+  db.from("scan_history").delete().eq("user_id",user.id).then(need).catch(()=>{open_("me");tell("History was cleared on this device, but not online. Try again when you have internet.","مُسح السجل من هذا الجهاز، لكنه لم يُمسح من الإنترنت. حاول مجدداً عند توفر الإنترنت.")});
+ };
+ async function work(fn){
+  const all=[...$("acct").querySelectorAll("button,input")];if(all.some(x=>x.disabled))return;
+  tell("One moment…","لحظة…");all.forEach(x=>x.disabled=true);
+  try{await connect();await fn()}catch(e){console.warn("Account:",e);tell(...reason(e))}
+  finally{all.forEach(x=>x.disabled=false)}
+ }
+ const email=()=>{const v=$("acctMail").value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))throw Error("email");return v};
+ const pass=id=>{const v=$(id).value;if(v.length<8)throw Error("password");return v};
+ async function arrive(u){
+  $("acctPass").value="";
+  try{await enter(u,true);view="me";tell("You’re signed in. Your allergies and history are saved online.","سجّلت الدخول. حساسياتك وسجلك محفوظان على الإنترنت.")}
+  catch(e){console.warn("Account:",e);view="me";tell("You’re signed in, but your saved list couldn’t be loaded. Reload the page to try again.","سجّلت الدخول، لكن تعذر تحميل قائمتك المحفوظة. أعد تحميل الصفحة للمحاولة مجدداً.")}
+  paint();
+ }
+ $("acctIn").onsubmit=e=>{e.preventDefault();work(async()=>{
+  const d=need(await db.auth.signInWithPassword({email:email(),password:$("acctPass").value}));await arrive(d.user);
+ })};
+ $("acctUp").onclick=()=>work(async()=>{
+  const d=need(await db.auth.signUp({email:email(),password:pass("acctPass"),options:{emailRedirectTo:HOME}}));
+  if(d.user?.identities?.length===0)throw Error("already");
+  if(d.session)return arrive(d.user);
+  tell("Almost done. Open the email we sent you and confirm, then come back here and sign in.","بقيت خطوة. افتح الرسالة التي أرسلناها إلى بريدك وأكّد حسابك، ثم ارجع إلى هنا وسجّل الدخول.");
+ });
+ $("acctForgot").onclick=()=>work(async()=>{
+  need(await db.auth.resetPasswordForEmail(email(),{redirectTo:HOME}));
+  tell("If this email has an account, a link to change the password is on its way.","إذا كان لهذا البريد حساب، فسيصلك رابط لتغيير كلمة المرور.");
+ });
+ $("acctNew").onsubmit=e=>{e.preventDefault();work(async()=>{
+  const d=need(await db.auth.updateUser({password:pass("acctPass2")}));$("acctPass2").value="";await arrive(d.user);
+ })};
+ $("acctOut").onclick=()=>work(async()=>{
+  clearTimeout(timer);if(read("acctDirty")==="1")await push().catch(()=>{});
+  user=null;await db.auth.signOut({scope:"local"});view="in";
+  tell("You’re signed out. Your list and history are still on this device.","سجّلت الخروج. قائمتك وسجلك ما زالا على هذا الجهاز.");paint();
+ });
+ $("acctBtn").onclick=()=>open_(user?"me":"in");
+ $("acctClose").onclick=()=>$("acct").close();
+ new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+ paint();
+ const back=/[#&](access_token|error_description)=/.test(location.hash);
+ if(back||read(STORE))(async()=>{
+  try{
+   await connect();const u=need(await db.auth.getSession()).session?.user;if(!u)return;
+   user=u;await enter(u,back);
+  }catch(e){console.warn("Account:",e);paint()}
+ })();
+}
+</script>
+<script>
 // Install as an app. The page is always loaded fresh when there is internet; the saved copy is only for offline.
 if("serviceWorker" in navigator&&location.protocol==="https:"&&self===top)addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));
 {
