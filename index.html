@@ -709,6 +709,125 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
   #paste{min-height:132px}
   #for,#for.none{margin-top:0}
 }
+/* Phone and small tablet: the features of the laptop version, made for a finger. The green band, the cards and the tab bar at the bottom stay as they were. */
+@media (max-width:599.98px),(max-width:999.98px) and (hover:none),(max-width:999.98px) and (pointer:coarse){
+  :root{
+    --dock-h:calc(80px + env(safe-area-inset-bottom,0px));--bar-h:calc(54px + env(safe-area-inset-top,0px));
+    --ray:rgba(20,150,95,.17);--glow-c:rgba(20,140,90,.5);--band-ray:rgba(215,250,102,.17);
+    --lift:0 1px 2px rgba(16,40,30,.05),0 18px 38px -20px rgba(16,40,30,.38);
+  }
+  /* Light rays from the top left corner, over the green band and behind the page */
+  html{background:var(--bg)}body{background:none}
+  body::before,header::before{content:"";position:fixed;z-index:-1;left:-4vmax;top:-5vmax;width:120vmax;height:120vmax;transform-origin:0 0;pointer-events:none;-webkit-mask:radial-gradient(circle 112vmax at 0 0,#000 8%,transparent 90%);mask:radial-gradient(circle 112vmax at 0 0,#000 8%,transparent 90%);animation:sway 18s ease-in-out infinite alternate}
+  body::before{background:conic-gradient(from 90deg at 0 0,transparent 8deg,var(--ray) 14deg,transparent 21deg 31deg,var(--ray) 38deg,transparent 45deg 53deg,var(--ray) 60deg,transparent 67deg 73deg,var(--ray) 79deg,transparent 86deg)}
+  header{position:relative;z-index:-1;isolation:isolate;overflow:hidden;overflow:clip}
+  header::before{position:absolute;background:conic-gradient(from 90deg at 0 0,transparent 8deg,var(--band-ray) 14deg,transparent 21deg 31deg,var(--band-ray) 38deg,transparent 45deg 53deg,var(--band-ray) 60deg,transparent 67deg 73deg,var(--band-ray) 79deg,transparent 86deg)}
+
+  /* The main buttons glow */
+  .scan #itemBtn:not(:disabled),#go:not(:disabled),#next,#again{box-shadow:0 0 0 1px rgba(215,250,102,.2),0 8px 28px -4px var(--glow-c);animation:breathe-glow 3.2s ease-in-out infinite}
+  #next:not([hidden]){display:block}
+  #next{width:100%;min-height:56px;margin-top:14px;border-radius:999px;background:var(--act);color:var(--act-ink);font-size:1.0625rem;font-weight:650}
+  /* The answer throws a shadow in its own color */
+  #result:has(.risk){box-shadow:0 22px 44px -20px var(--red)}#result:has(.ok){box-shadow:0 22px 44px -20px var(--green)}#result:has(.check){box-shadow:0 22px 44px -20px #d99a10}#result:has(.possible){box-shadow:0 22px 44px -20px #c9ae5a}
+
+  /* A card leans towards the finger that presses it, with a light under the finger */
+  .scan .btn,#answers li{transition:transform .45s cubic-bezier(.2,.9,.3,1),background-color .25s,box-shadow .25s}
+  .scan .btn.tilt{transform:perspective(520px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(.97);background-image:radial-gradient(circle 120px at var(--tx,50%) var(--ty,50%),rgba(255,255,255,.6),transparent);transition-duration:.14s}
+  #answers li.tilt{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(.985);background-image:radial-gradient(circle 160px at var(--tx,50%) var(--ty,50%),rgba(255,255,255,.14),transparent);transition-duration:.14s}
+
+  /* Typing part of an allergy's name offers the matching ones */
+  #pick:not([hidden]){display:grid;gap:6px;margin-top:10px}
+  #pick div{padding:12px 16px;border-radius:14px;background:var(--lime);color:#0b2b20;font-weight:600}
+
+  /* The page under the Scanner */
+  body[data-tab=scanner] #more{display:block}
+  #more{margin-top:8px;text-align:center}
+  #more section{margin:0;padding:0;border-radius:0;background:none;box-shadow:none}
+  #more h3{margin:0;font-size:clamp(1.625rem,7.4vw,2.25rem);font-weight:750;line-height:1.25;letter-spacing:-.025em;text-wrap:balance}
+  html[dir=rtl] #more h3{letter-spacing:0;line-height:1.45}
+  :is(#hint,#toHist){display:flex;flex-direction:column;align-items:center;gap:4px;height:68px;margin:0 auto;padding:6px 20px;background:none!important;color:var(--soft);font-size:.9375rem;font-weight:600}
+  :is(#hint,#toHist)::after{content:"";width:10px;height:10px;border:solid var(--tint);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);animation:nod 1.8s ease-in-out infinite}
+  #names,#last{display:grid;align-content:center;justify-items:center;min-height:calc(100svh - var(--bar-h) - var(--dock-h) - 8px)}
+  #more .demo.big{display:block!important;width:auto;max-width:100%;margin:0;padding:0;background:none;color:var(--ink);font-size:clamp(2.25rem,11.5vw,4rem);font-weight:750;line-height:1.4;letter-spacing:-.03em;text-wrap:balance}
+  html[dir=rtl] #more .demo.big{letter-spacing:0;line-height:1.6}
+  html[lang=en] #more .demo[lang=ar],html[lang=ar] #more .demo[lang=en]{display:none!important}
+  #more .demo i{font-size:.5em}
+  #more .demo span{animation:none}
+  #more .demo em{margin-inline:0 .12em}
+  #names>p:last-child{max-width:32em;margin-top:22px;font-size:1.0625rem;line-height:1.6;color:var(--soft);text-wrap:pretty}
+
+  #answers{padding:28px 0 6vh!important}
+  #answers ul{list-style:none;margin:24px 0 0;padding:0}
+  #answers ul::after{content:"";display:block;height:90px}
+  #answers li{--cut:40px;position:sticky;top:calc(var(--bar-h) + 12px + var(--k)*42px);display:grid;align-content:start;gap:4px;min-height:146px;margin-bottom:20px;padding:8px 18px 18px;padding-inline-end:52px;border-radius:22px;text-align:start;font-size:1rem;line-height:1.5;clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%)}
+  html[dir=rtl] #answers li{clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%,0 var(--cut))}
+  #answers li::after{content:"";position:absolute;top:0;right:0;width:var(--cut);height:var(--cut);border-bottom-left-radius:12px;background:rgba(255,255,255,.4)}
+  html[dir=rtl] #answers li::after{right:auto;left:0;border-radius:0 0 12px 0}
+  #answers b{font-size:clamp(1rem,4.7vw,1.375rem);font-weight:700;line-height:1.7}
+  #answers li:nth-child(1){--k:0}#answers li:nth-child(2){--k:1}#answers li:nth-child(3){--k:2}#answers li:nth-child(4){--k:3}#answers li:nth-child(5){--k:4}#answers li:nth-child(6){--k:5}#answers li:nth-child(7){--k:6}#answers li:last-child{margin-bottom:0}
+  #answers .likely{background:#ffad33;color:#2c2000}
+  #answers .cant{background:#ffd166;color:#2c2000}
+  #answers .check{background:var(--amber);color:#2c2000}
+  #answers .pack{background:#ffdf94;color:#2c2000}
+  #answers .possible{background:var(--pale);color:#2c2000}
+  #answers .risk{background:var(--red);color:#fff}
+  #answers .ok{background:var(--green);color:#fff}
+
+  #last{position:relative;gap:14px;padding-bottom:76px!important}
+  #last p{max-width:32em;font-size:1.0625rem;line-height:1.6;color:var(--soft);text-wrap:pretty}
+  #last #toHist{position:absolute;bottom:0;left:50%;translate:-50% 0}
+  #again{min-height:56px;margin-top:8px;padding:0 32px;border-radius:999px;background:var(--act);color:var(--act-ink);font-size:1.0625rem;font-weight:650}
+
+  /* Back to top, above the tab bar and out of the way of the check button */
+  #up{position:fixed;z-index:11;bottom:calc(var(--dock-h) + 16px);inset-inline-end:16px;display:grid;place-items:center;width:48px;height:48px;min-height:0;padding:0;border-radius:50%;background:var(--act);color:var(--act-ink);box-shadow:0 8px 28px -4px var(--glow-c);opacity:0;visibility:hidden;translate:0 16px;transition:opacity .25s,translate .25s,visibility 0s .25s,bottom .25s}
+  #up svg{width:24px;height:24px}
+  #up span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  html.far #up{opacity:1;visibility:visible;translate:0 0;transition-delay:0s}
+  html.tocheck body[data-tab=scanner] #up{bottom:calc(var(--dock-h) + 84px)}
+
+  /* It never covers the last row of a list, and it makes room for typing */
+  body:not([data-tab=scanner]) main{padding-bottom:calc(var(--dock-h) + 84px)}
+  html:has(input:focus,textarea:focus) #up{opacity:0;visibility:hidden}
+
+  /* Holding a tab opens its menu */
+  #tabs button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  #menu:not([hidden]){display:block}
+  #menu{position:fixed;z-index:13;bottom:calc(var(--dock-h) + 8px);left:0;width:min(270px,100vw - 24px);padding:8px;border-radius:24px;background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--hair),0 24px 60px -12px rgba(0,0,0,.5);transform-origin:50% 100%;animation:menu-up .22s cubic-bezier(.2,.9,.3,1)}
+  #menu p{padding:10px 14px;font-size:.9375rem;line-height:1.55;color:var(--soft)}
+  #menu button{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:8px 14px;border-radius:16px;background:none;font-weight:600;line-height:1.4;text-align:start}
+  #menu button:active{background:var(--fill)}
+  #menu svg{flex:none;width:24px;height:24px;color:var(--tint)}
+  #menu button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #menu i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--amber)}
+  #menu .h-risk i{background:var(--red)}#menu .h-ok i{background:var(--green)}
+
+  /* Pulling down at the top of these tabs goes to the tab before, so it must not reload the page */
+  html:has(body:is([data-tab=scanner],[data-tab=history])){overscroll-behavior-y:contain}
+}
+@media(max-width:345px){
+  .bar b span{display:none}
+  #answers li{--cut:32px;padding-inline:14px 36px}
+  #answers b{font-size:.9375rem;line-height:1.8}
+}
+@media (max-width:599.98px) and (prefers-color-scheme:dark),(max-width:999.98px) and (hover:none) and (prefers-color-scheme:dark),(max-width:999.98px) and (pointer:coarse) and (prefers-color-scheme:dark){
+  :root{--ray:rgba(150,240,195,.13);--glow-c:rgba(200,245,90,.4);--lift:0 1px 2px rgba(0,0,0,.25),0 22px 44px -18px rgba(0,0,0,.8)}
+}
+@media (max-width:599.98px) and (max-height:539.98px),(max-width:999.98px) and (hover:none) and (max-height:539.98px),(max-width:999.98px) and (pointer:coarse) and (max-height:539.98px){
+  /* Too short for a pile: the cards are a plain list */
+  #answers li{position:relative;top:auto;min-height:0}
+  #names,#last{min-height:0;padding-block:40px!important}
+  #last{padding-bottom:90px!important}
+}
+@supports(animation-timeline:view()){@media (max-width:599.98px),(max-width:999.98px) and (hover:none),(max-width:999.98px) and (pointer:coarse){
+  #names .demo,#names>p,#answers h3,#answers li,#last>*{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+  #names .demo{animation-range:entry 0% cover 34%}
+  #names>p:last-child{animation-range:entry 0% cover 26%}
+  #answers li{animation-name:reveal-card;animation-range:entry 0% entry 90%}
+  #last #toHist{animation:none}
+  #names .demo em{animation:caught-scroll linear both;animation-timeline:view();animation-range:cover 32% cover 46%}
+  #names .demo i{animation:unfold linear both;animation-timeline:view();animation-range:cover 36% cover 50%}
+}}
+@keyframes menu-up{from{opacity:0;transform:translateY(10px) scale(.96)}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after,::details-content{animation:none!important;transition:none!important}
@@ -1735,6 +1854,19 @@ document.addEventListener("click",()=>setTimeout(showWords));
    root.style.setProperty("--cx",px.toFixed(1)+"px");root.style.setProperty("--cy",py.toFixed(1)+"px");
    frame=Math.abs(x-px)+Math.abs(y-py)>.5?requestAnimationFrame(draw):0;
   };
+  const lean=(over,x,y)=>{
+   card=over;
+   const w=over.offsetWidth,h=over.offsetHeight,b=over.getBoundingClientRect(),u=Math.min(1,Math.max(0,(x-b.left)/b.width)),v=Math.min(1,Math.max(0,(y-b.top)/b.height));
+   over.style.setProperty("--ry",((u-.5)*16).toFixed(1)+"deg");over.style.setProperty("--rx",((.5-v)*20).toFixed(1)+"deg");
+   over.style.setProperty("--tx",(u*w).toFixed()+"px");over.style.setProperty("--ty",(v*h).toFixed()+"px");
+   over.classList.add("tilt");
+  };
+  // On a touch screen the card under the finger leans while it is pressed.
+  addEventListener("pointerdown",e=>{
+   const over=e.pointerType!=="mouse"&&!calm.matches&&e.target.closest?.(".scan .btn,#answers li");
+   if(over&&!over.matches(":disabled,:has(:disabled)"))lean(over,e.clientX,e.clientY);
+  },{passive:true});
+  for(const n of ["pointerup","pointercancel"])addEventListener(n,e=>{if(e.pointerType!=="mouse")drop()},{passive:true});
   addEventListener("pointermove",e=>{
    if(e.pointerType!=="mouse"||!live())return;
    x=e.clientX;y=e.clientY;
@@ -1742,13 +1874,7 @@ document.addEventListener("click",()=>setTimeout(showWords));
    if(!frame)frame=requestAnimationFrame(draw);
    const over=e.target.closest?.(".scan .btn,#answers li");
    if(over!==card)drop();
-   if(over&&!over.matches(":disabled,:has(:disabled)")){
-    card=over;
-    const w=over.offsetWidth,h=over.offsetHeight,b=over.getBoundingClientRect(),u=Math.min(1,Math.max(0,(x-b.left)/b.width)),v=Math.min(1,Math.max(0,(y-b.top)/b.height));
-    over.style.setProperty("--ry",((u-.5)*16).toFixed(1)+"deg");over.style.setProperty("--rx",((.5-v)*20).toFixed(1)+"deg");
-    over.style.setProperty("--tx",(u*w).toFixed()+"px");over.style.setProperty("--ty",(v*h).toFixed()+"px");
-    over.classList.add("tilt");
-   }
+   if(over&&!over.matches(":disabled,:has(:disabled)"))lean(over,x,y);
    // The check button leans towards a pointer that is on it or close to it.
    if(go.disabled||!go.offsetWidth)return rest();
    const b=go.getBoundingClientRect(),mx=parseFloat(go.style.getPropertyValue("--mx"))||0,my=parseFloat(go.style.getPropertyValue("--my"))||0;
@@ -1790,8 +1916,9 @@ document.addEventListener("click",()=>setTimeout(showWords));
    own.setAttribute("aria-activedescendant",all[at].id);all[at].scrollIntoView({block:"nearest"});
   };
   const fill=()=>{
-   if(!lap.matches)return;
    const typed=norm(own.value).trim(),hits=[];
+   // A phone already shows the whole list, so it only offers what matches the typed letters.
+   if(!lap.matches&&!typed)return close();
    for(const chip of $("chips").children){
     if(chip.getAttribute("aria-pressed")==="true")continue;
     const a=A.find(a=>a[0]===chip.dataset.id),names=[a[0],a[2]].map(norm);
@@ -1808,10 +1935,9 @@ document.addEventListener("click",()=>setTimeout(showWords));
    box.classList.toggle("unknown",!hits.length&&typed.length>1);
   };
   const take=row=>{own.value="";[...$("chips").children].find(c=>c.dataset.id===row.dataset.id)?.click();fill();own.focus()};
-  if(lap.matches){own.setAttribute("role","combobox");own.setAttribute("aria-controls","pick");own.setAttribute("aria-autocomplete","list");close()}
+  {own.setAttribute("role","combobox");own.setAttribute("aria-controls","pick");own.setAttribute("aria-autocomplete","list");close()}
   for(const when of ["focus","input","click"])own.addEventListener(when,fill);
   own.addEventListener("keydown",e=>{
-   if(!lap.matches)return;
    if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(pick.hidden)fill();mark(at<0&&e.key==="ArrowUp"?-1:at+(e.key==="ArrowDown"?1:-1))}
    else if(e.key==="Escape"){close()}
    else if(e.key==="Enter"){if(at>=0){e.preventDefault();e.stopImmediatePropagation();take(pick.children[at])}else setTimeout(fill)}
@@ -1835,7 +1961,7 @@ document.addEventListener("click",()=>setTimeout(showWords));
  $("again").addEventListener("click",()=>{scrollTo({top:0,behavior:ease().behavior});$("itemBtn").focus({preventScroll:true})});
  // Laptop extras: menus under the tabs, smooth wheel scrolling, back to top.
  {
-  const live=()=>mouse.matches&&innerWidth>=600,menu=$("menu"),say=(en,ar)=>root.lang==="ar"?ar:en;
+  const live=()=>mouse.matches,menu=$("menu"),say=(en,ar)=>root.lang==="ar"?ar:en;
   let owner=null,timer=0;
   const shut=focus=>{clearTimeout(timer);if(!owner)return;const t=owner;owner=null;menu.hidden=true;t.removeAttribute("data-open");t.setAttribute("aria-expanded","false");if(focus)t.focus()};
   const item=(text,act,icon,kind)=>{
@@ -1846,7 +1972,7 @@ document.addEventListener("click",()=>setTimeout(showWords));
   const note=text=>{const p=document.createElement("p");p.textContent=text;menu.append(p)};
   const go=n=>{if(now!==n)open(n)};
   const fill={
-   profile(){const list=chosen();note(list.length?list.join(say(", ","، ")):say("No allergies chosen yet","لم تختر حساسية بعد"));item(say("Add an allergy","أضف حساسية"),()=>{go("profile");$("own").focus()})},
+   profile(){const list=chosen();note(list.length?list.join(say(", ","، ")):say("No allergies chosen yet","لم تختر حساسية بعد"));item(say("Add an allergy","أضف حساسية"),()=>{go("profile");if(!$("own").offsetWidth)$("otherBtn").click();$("own").focus()})},
    scanner(){
     for(const btn of document.querySelectorAll(".scan .btn"))if(!btn.hidden&&!btn.matches(":disabled,:has(:disabled)"))item(btn.textContent.trim(),()=>{go("scanner");btn.click()},btn.querySelector("svg"));
     item(say("Type ingredients","اكتب المكونات"),()=>{go("scanner");$("pasteBox").open=true;$("paste").focus()});
@@ -1868,11 +1994,22 @@ document.addEventListener("click",()=>setTimeout(showWords));
   for(const n of names){
    const t=$("t-"+n);if(live()){t.setAttribute("aria-haspopup","menu");t.setAttribute("aria-expanded","false")}
    t.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"&&live()){clearTimeout(timer);timer=setTimeout(()=>drop(t),owner?0:110)}});
-   t.addEventListener("pointerleave",later);
+   t.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")later()});
    t.addEventListener("click",()=>shut());
    t.addEventListener("keydown",e=>{if(e.key==="ArrowDown"&&live()){e.preventDefault();drop(t,true)}});
   }
-  menu.addEventListener("pointerenter",()=>clearTimeout(timer));menu.addEventListener("pointerleave",later);
+  menu.addEventListener("pointerenter",()=>clearTimeout(timer));menu.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")later()});
+  // On a touch screen, holding a tab opens its menu. Letting go must not count as a press.
+  let press=0,held=false,px=0,py=0;
+  $("tabs").addEventListener("pointerdown",e=>{
+   const t=e.target.closest("[role=tab]");held=false;clearTimeout(press);
+   if(e.pointerType==="mouse"||!t)return;
+   px=e.clientX;py=e.clientY;press=setTimeout(()=>{held=true;drop(t)},420);
+  });
+  $("tabs").addEventListener("pointermove",e=>{if(Math.hypot(e.clientX-px,e.clientY-py)>12)clearTimeout(press)});
+  for(const n of ["pointerup","pointercancel"])$("tabs").addEventListener(n,()=>clearTimeout(press));
+  $("tabs").addEventListener("contextmenu",e=>{if(held||!mouse.matches)e.preventDefault()});
+  $("tabs").addEventListener("click",e=>{if(held){held=false;e.stopPropagation();e.preventDefault()}},true);
   menu.addEventListener("focusout",e=>{if(e.relatedTarget&&!menu.contains(e.relatedTarget))shut()});
   menu.addEventListener("keydown",e=>{
    const all=[...menu.querySelectorAll("button")],way={ArrowDown:1,ArrowUp:-1}[e.key];
@@ -1894,16 +2031,19 @@ document.addEventListener("click",()=>setTimeout(showWords));
   };
   // Under the Scanner every scroll goes on to the next part of the page and stops there.
   // "free" is how far the Scanner itself scrolls, for a long answer. Nothing snaps inside it, or when a part is too tall for the window.
+  const low=()=>$("tabs").getBoundingClientRect().top>innerHeight/2;
   const parts=["names","answers","last"].map($);let rested=0;const swipe={last:0,sum:0,used:false,jumped:-1e4,wheel:0,edge:false,pull:0,turned:false};
   const stops=()=>{
-   if(now!=="scanner"||!live()||calm.matches||!parts[0].offsetHeight)return null;
-   const top=$("t-scanner").offsetHeight,room=innerHeight-top,end=root.scrollHeight-innerHeight,box=parts.map(p=>p.getBoundingClientRect());
+   if(now!=="scanner"||calm.matches||!parts[0].offsetHeight)return null;
+   // On a phone the tab bar covers the bottom of the window.
+   const bar=document.querySelector(".bar").offsetHeight,dock=$("tabs").getBoundingClientRect(),under=low()?innerHeight-dock.top+6:0;
+   const top=bar,room=innerHeight-top-under,end=root.scrollHeight-innerHeight,box=parts.map(p=>p.getBoundingClientRect());
    // The answers are a pile of cards that is taller than the window: scrolling stops at its heading, then after every second card.
-   const cards=[...$("answers").querySelectorAll("li")],pile=[];let down=cards[0].parentElement.getBoundingClientRect().top+scrollY;
-   if(box[0].height>room+2||box[2].height>room+2||20+50*(cards.length-1)+cards.at(-1).offsetHeight>room)return null;
-   cards.forEach((c,k)=>{if(k&&k%2===0)pile.push(Math.round(down-top-20-50*k));down+=c.offsetHeight+34});
-   const free=Math.max(0,Math.round(box[0].top+scrollY-innerHeight));
-   return {free,list:[free,...box.flatMap((b,i)=>i===1?[Math.round(b.top+scrollY-top),...pile]:Math.min(end,Math.round(b.top+scrollY-top-(room-b.height)/2)))]};
+   const cards=[...$("answers").querySelectorAll("li")],looks=cards.map(c=>getComputedStyle(c)),pile=[];let down=cards[0].parentElement.getBoundingClientRect().top+scrollY;
+   if(box[0].height>room+2||box[2].height>room+2||looks.at(-1).position!=="sticky"||parseFloat(looks.at(-1).top)-top+cards.at(-1).offsetHeight>room)return null;
+   cards.forEach((c,k)=>{if(k&&k%2===0)pile.push(Math.round(down-parseFloat(looks[k].top)));down+=c.offsetHeight+parseFloat(looks[k].marginBottom)});
+   const free=Math.max(0,Math.round(box[0].top+scrollY-innerHeight+under));
+   return {free,list:[free,...box.flatMap((b,i)=>i===1?[Math.round(b.top+scrollY-top),...pile]:i===2&&under?end:Math.min(end,Math.round(b.top+scrollY-top-(room-b.height)/2)))]};
   };
   // The three tabs feel like one long page: scrolling on from the end of one opens the next, and back up from the top opens the one before.
   // It takes a new scroll from a page that is already resting at its end, so rolling through a long list never switches by accident.
@@ -1933,14 +2073,46 @@ document.addEventListener("click",()=>setTimeout(showWords));
   new MutationObserver(()=>{hold=true}).observe(verdict,{childList:true});
   for(const n of ["wheel","keydown","pointerdown"])addEventListener(n,()=>{hold=false},{capture:true,passive:true});
   addEventListener("scrollend",()=>{
-   if(goal!==null)return;
+   settle();
+  });
+  const settle=()=>{
+   // Nothing moves while a finger is on the page or someone is typing.
+   if(goal!==null||finger||/^(TEXTAREA|INPUT)$/.test(document.activeElement?.tagName||"")&&!mouse.matches)return;
    const s=stops(),y=scrollY;if(!s||y<=s.free+3){rested=Math.min(y,s?s.free:y);return}
-   if(hold)return jump(s.free);
+   // On a phone the app puts a new answer at the top of the page, which is already the right place.
+   if(hold){if(low())rested=y;else jump(s.free);return}
    let to=s.list.reduce((a,b)=>Math.abs(b-y)<Math.abs(a-y)?b:a);
    // A small push is enough to move on, otherwise the arrow keys would never leave a part.
    if(Math.abs(to-rested)<4&&Math.abs(y-rested)>24)to=(y>rested?s.list.find(x=>x>y):s.list.findLast(x=>x<y))??to;
    if(Math.abs(to-y)>3)jump(to);else rested=to;
-  });
+  };
+  // Touch: pulling on past the end of a tab opens the next one, and pulling down at its top opens the one before.
+  // The finger has to start on a page that is resting at that edge, and pull a good way.
+  let finger=false,pull=null,cut=false;
+  const main=document.querySelector("main"),far1=88;
+  const still=()=>{if(main.style.translate){const from=main.style.translate;main.style.translate="";main.animate([{translate:from},{translate:"0 0"}],{duration:260,easing:"cubic-bezier(.2,.9,.3,1)"})}};
+  addEventListener("touchstart",e=>{
+   finger=true;cut=goal!==null;stop();if(pull)still();pull=null;
+   if(calm.matches||!$("cam").hidden||e.touches.length>1||e.target.closest?.("#tabs,#menu,.bar,textarea,input,#text"))return;
+   const end=root.scrollHeight-innerHeight,resting=performance.now()-moved>250&&!cut;
+   if(resting&&(scrollY<=2||scrollY>=end-3))pull={x:e.touches[0].clientX,y:e.touches[0].clientY,at:scrollY,up:scrollY<=2,down:scrollY>=end-3,by:0};
+  },{passive:true});
+  addEventListener("touchmove",e=>{
+   if(!pull)return;
+   const dx=e.touches[0].clientX-pull.x,dy=pull.y-e.touches[0].clientY,to=names[names.indexOf(now)+(dy>0?1:-1)];
+   if(e.touches.length>1||Math.abs(scrollY-pull.at)>3||Math.abs(dx)>Math.max(24,Math.abs(dy))){still();pull=null;return}
+   pull.by=(dy>0?pull.down:pull.up)&&to?dy:0;
+   main.style.translate=Math.abs(pull.by)>10?"0 "+(-Math.sign(pull.by)*Math.min(44,(Math.abs(pull.by)-10)*.4)).toFixed(1)+"px":"";
+  },{passive:true});
+  const lift=e=>{
+   if(e.touches.length)return;
+   finger=false;const p=pull;pull=null;
+   if(p&&e.type==="touchend"&&Math.abs(p.by)>far1){main.style.translate="";turn(names[names.indexOf(now)+(p.by>0?1:-1)],p.by>0);return}
+   if(p)still();
+   // A tap that stopped the page halfway between two parts lets it go on to the closest one.
+   if(cut){cut=false;setTimeout(()=>{if(performance.now()-moved>120)settle()},160)}
+  };
+  addEventListener("touchend",lift,{passive:true});addEventListener("touchcancel",lift,{passive:true});
   addEventListener("wheel",e=>{
    if(!$("cam").hidden||!live()||calm.matches||e.defaultPrevented||e.ctrlKey||e.shiftKey||!e.deltaY||!e.wheelDeltaY)return;
    const touchpad=!!(e.wheelDeltaY%120);
