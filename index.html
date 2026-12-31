@@ -1,0 +1,1544 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Label Check</title>
+
+<style>
+:root{
+  color-scheme:light;
+  --bg:#0b1020;
+  --panel:#f4f6ff;
+  --panel-2:#e8edff;
+  --ink:#17213b;
+  --muted:#66708a;
+  --navy:#18234a;
+  --navy-2:#28356d;
+  --cyan:#62dce8;
+  --lime:#d7fa68;
+  --coral:#ff766e;
+  --purple:#897cff;
+  --line:#cbd3ed;
+  --red:#aa293f;
+  --amber:#f7d36d;
+  --safe:#276a50;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--ink);
+  background-color:var(--bg);
+  background-image:
+    linear-gradient(rgba(98,220,232,.065) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(98,220,232,.065) 1px,transparent 1px),
+    radial-gradient(circle at 12% 12%,rgba(137,124,255,.17),transparent 30%),
+    radial-gradient(circle at 88% 72%,rgba(98,220,232,.10),transparent 28%);
+  background-size:28px 28px,28px 28px,auto,auto;
+  font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"Noto Sans Arabic",sans-serif;
+}
+main{width:min(100% - 28px,1080px);margin:0 auto;padding:22px 0 36px}
+header{
+  position:relative;
+  overflow:hidden;
+  min-height:190px;
+  padding:25px 28px 28px;
+  color:#f7f8ff;
+  background:linear-gradient(128deg,#17234b 0%,#293878 64%,#175d70 100%);
+  border:1px solid #5265a8;
+  border-radius:13px 17px 9px 15px;
+  box-shadow:0 0 0 4px rgba(98,220,232,.055),7px 7px 0 rgba(1,5,17,.7);
+}
+header::before{
+  content:"LABEL CHECK";
+  display:block;
+  width:max-content;
+  max-width:calc(100% - 120px);
+  margin:0 0 15px;
+  padding:5px 8px;
+  color:var(--lime);
+  background:rgba(5,11,31,.34);
+  border:1px solid rgba(215,250,104,.35);
+  border-radius:4px;
+  font:700 .68rem/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;
+  letter-spacing:.06em;
+}
+html[dir=rtl] header::before{content:" LABEL_CHECK  /  فحص مكونات";letter-spacing:0}
+header::after{
+  content:"READY FOR USE!";
+  position:absolute;
+  right:20px;
+  bottom:18px;
+  padding:6px 9px;
+  color:#dce7ff;
+  background:rgba(5,11,31,.32);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:5px 7px 4px 7px;
+  font:700 .62rem/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;
+  letter-spacing:.06em;
+  animation:statusFlicker 3.8s steps(1,end) infinite;
+}
+html[dir=rtl] header::after{right:auto;left:20px;content:"جاهز للاستخدام"}
+h1{
+  max-width:720px;
+  margin:0;
+  font:850 clamp(2.25rem,6vw,4rem)/1.02 system-ui,-apple-system,"Segoe UI",sans-serif;
+  letter-spacing:-.065em;
+  text-shadow:2px 2px 0 rgba(8,13,37,.45);
+}
+.lang{
+  position:relative;
+  z-index:2;
+  display:flex;
+  gap:4px;
+  width:max-content;
+  margin:0 0 18px auto;
+  padding:4px;
+  background:rgba(5,11,31,.42);
+  border:1px solid rgba(255,255,255,.22);
+  border-radius:7px;
+  transform:rotate(.25deg);
+}
+html[dir=rtl] .lang{margin-right:0;margin-left:auto;transform:rotate(-.25deg)}
+.lang button{min-height:34px;padding:4px 12px;border:0;border-radius:4px;background:transparent;color:#eef2ff;font-size:.8rem;font-weight:750;box-shadow:none}
+.lang button[aria-pressed=true]{color:#111a35;background:var(--lime);box-shadow:2px 2px 0 rgba(0,0,0,.22)}
+.col{display:contents}
+section{
+  position:relative;
+  margin-top:19px;
+  padding:20px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-top:3px solid var(--purple);
+  border-radius:11px 14px 9px 13px;
+  box-shadow:5px 5px 0 rgba(74,88,153,.32);
+}
+section::after{
+  content:"";
+  position:absolute;
+  top:8px;
+  right:9px;
+  width:5px;
+  height:5px;
+  background:var(--coral);
+  border-radius:1px;
+  opacity:.9;
+}
+html[dir=rtl] section::after{right:auto;left:9px}
+section:nth-of-type(2){border-top-color:var(--cyan)}
+h2{
+  position:relative;
+  display:flex;
+  align-items:baseline;
+  gap:9px;
+  margin:0 0 15px;
+  color:#202d58;
+  font:800 1.12rem/1.25 ui-monospace,SFMono-Regular,Consolas,monospace;
+  letter-spacing:-.035em;
+}
+h2::before{content:""}
+h2::after{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,#cbd3ed 0 7px,transparent 7px 11px);transform:translateY(-3px)}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+button,.btn{
+  min-height:46px;
+  padding:10px 13px;
+  color:var(--ink);
+  background:#fff;
+  border:1px solid #bac5e6;
+  border-radius:6px 8px 6px 7px;
+  font:inherit;
+  font-weight:680;
+  cursor:pointer;
+  box-shadow:0 3px 0 #d4daf0;
+  transition:background-color .13s ease,border-color .13s ease,transform .13s ease,box-shadow .13s ease;
+}
+button:focus-visible,.btn:focus-within,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+button:disabled,.btn:has(:disabled){opacity:.5;cursor:not-allowed;transform:none}
+.chips button{text-align:start;font-size:.92rem}
+.chips button[aria-pressed=true]{color:#142039;background:var(--lime);border-color:#8eb02c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.65),0 3px 0 #a7c64c}
+@media(hover:hover){button:not(:disabled):hover,.btn:hover{background:#eaf7ff;border-color:#70bfcf;transform:translate(-1px,-2px);box-shadow:1px 5px 0 #c8d4ec}.chips button[aria-pressed=true]:hover{background:#e5ff8c;border-color:#7e9f24;animation:tinyJolt .24s steps(2,end) 1}}
+button:active:not(:disabled),.btn:active{transform:translate(1px,1px);box-shadow:0 0 0 transparent}
+.scan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.btn{
+  display:flex;
+  min-width:0;
+  min-height:112px;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:9px;
+  padding:15px;
+  text-align:start;
+  background:#e9f6ff;
+  border:1px solid #9ccddd;
+  border-bottom:3px solid #8ab7d0;
+  box-shadow:0 3px 0 #cbd9eb;
+}
+.btn::before{display:block;padding:3px 6px;color:#1b4a67;background:#c9eff7;border:1px solid #8fd3df;border-radius:3px;font:800 .65rem/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.07em}
+#photoBtn::before{content:"IMG / INPUT"}
+#itemBtn{background:#f0edff;border-color:#c0b8f2;border-bottom-color:#a89fe5}
+#itemBtn::before{content:"BARCODE / INPUT";color:#3a3475;background:#dedaff;border-color:#b5acf0}
+html[dir=rtl] #photoBtn::before{content:"صورة / إدخال"}
+html[dir=rtl] #itemBtn::before{content:"باركود / إدخال"}
+.btn span{font-weight:800;line-height:1.3}
+input[type=file]{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0}
+#source{
+  margin:12px 0 0;
+  padding:11px 13px;
+  color:var(--ink);
+  background:#fff7db;
+  border:1px solid #e4d28c;
+  border-left:4px solid #dbb83b;
+  overflow-wrap:anywhere;
+}
+html[dir=rtl] #source{border-left:1px solid #e4d28c;border-right:4px solid #dbb83b}
+#source a{color:#293d83!important;font-weight:800;text-decoration-thickness:1px;text-underline-offset:3px}
+#status{min-height:1.4em;margin:12px 3px 7px;color:#37476e;font:650 .84rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+textarea{
+  display:block;
+  width:100%;
+  min-height:118px;
+  padding:13px 14px;
+  color:#dce8ff;
+  background:#111a35;
+  border:1px solid #394b80;
+  border-radius:6px 9px 6px 8px;
+  box-shadow:inset 0 0 0 3px rgba(98,220,232,.035);
+  font:.9rem/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;
+  overflow-wrap:anywhere;
+}
+textarea[readonly]{cursor:default;caret-color:transparent;resize:none;pointer-events:none;user-select:text}
+textarea[readonly]:focus,textarea[readonly]:focus-visible{outline:none}
+#fixNote{color:#9b3d4e;font-weight:700}
+p.small{margin:10px 3px 0;color:var(--muted);font-size:.85rem;line-height:1.5}
+#tip{padding-inline-start:12px;border-inline-start:3px solid var(--cyan)}
+#go{
+  position:sticky;
+  z-index:3;
+  bottom:calc(10px + env(safe-area-inset-bottom,0px));
+  display:block;
+  width:100%;
+  min-height:58px;
+  margin-top:15px;
+  color:#101a32;
+  background:var(--lime);
+  border:1px solid #a8cf47;
+  border-radius:7px 10px 6px 9px;
+  box-shadow:4px 4px 0 #596c9d;
+  font-size:1rem;
+  font-weight:900;
+  letter-spacing:.005em;
+}
+#go:hover:not(:disabled){background:#e7ff91}
+#verdict{
+  margin-top:15px;
+  padding:18px;
+  border:1px solid rgba(15,26,58,.16);
+  border-radius:9px 12px 8px 11px;
+  box-shadow:4px 4px 0 rgba(74,88,153,.3);
+}
+#verdict b{display:block;margin:0 0 7px;font:850 1.65rem/1.15 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.04em}
+#verdict.risk{color:#fff7f8;background:var(--red);border-color:#822035}
+#verdict.risk b::before{content:"!";display:inline-grid;width:1.45rem;height:1.45rem;margin-inline-end:7px;place-items:center;border:2px solid currentColor;border-radius:5px;font:900 1rem/1 ui-monospace,monospace}
+#verdict.check{color:#32270a;background:#f7d36d;border-color:#d3a930}
+#verdict.check b::before{content:"?";display:inline-grid;width:1.45rem;height:1.45rem;margin-inline-end:7px;place-items:center;border:2px solid currentColor;border-radius:5px;font:900 1rem/1 ui-monospace,monospace}
+#verdict.ok{color:#f3fff8;background:var(--safe);border-color:#174f3a}
+#verdict.possible{color:#30270f;background:#e9d28b;border-color:#b89c4c}
+#why{padding-inline-start:23px;margin:13px 0 0}
+#why li{margin:0 0 8px;padding-inline-start:3px;line-height:1.5}
+#why li::marker{color:var(--coral)}
+#label{
+  margin:13px 0 0;
+  padding:13px;
+  color:#e8efff;
+  background:#182344;
+  border:1px solid #53638e;
+  border-left:4px solid var(--cyan);
+  border-radius:6px 9px 6px 7px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font:.9rem/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+html[dir=rtl] #label{border-left:1px solid #53638e;border-right:4px solid var(--cyan)}
+#label:empty{display:none}
+mark{padding:0 3px;color:#18213c;background:var(--lime);border-radius:2px;font-weight:850}
+#otherBtn{width:100%;margin-top:12px;text-align:start;color:#3c4389;background:#f0efff;border:1px dashed #9a94d5;box-shadow:none}
+#otherBtn[aria-expanded=true]{color:#fff;background:#46428c;border-color:#46428c}
+.add{display:flex;gap:8px;align-items:stretch}
+#own,#code{
+  flex:1;
+  min-width:0;
+  padding:10px 12px;
+  color:var(--ink);
+  background:#fff;
+  border:1px solid #b9c5e3;
+  border-radius:5px 8px 5px 7px;
+  font:inherit;
+}
+.add button{min-width:78px;color:#101a32;background:var(--cyan);border-color:#41afc0;box-shadow:0 3px 0 #b5d8e1}
+#ownList{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+#ownList button{min-height:34px;padding:5px 10px;font-size:.82rem}
+details{margin-top:13px;padding-top:11px;border-top:1px dashed #bdc7e2}
+details summary{min-height:40px;padding:5px 2px;color:#34417d;font-weight:800;cursor:pointer}
+details summary::marker{color:#7771d7}
+#words{margin:6px 2px 0;white-space:pre-line;overflow-wrap:anywhere}
+#hist{display:grid;gap:8px;margin-bottom:10px}
+#hist button{width:100%;min-width:0;text-align:start;white-space:pre-line;overflow-wrap:anywhere;font-size:.88rem;font-weight:550;border-left:4px solid #d6b43d}
+html[dir=rtl] #hist button{border-left:1px solid #bac5e6;border-right:4px solid #d6b43d}
+#hist .h-risk{border-left-color:var(--red)}
+#hist .h-ok{border-left-color:var(--safe)}
+html[dir=rtl] #hist .h-risk{border-right-color:var(--red)}
+html[dir=rtl] #hist .h-ok{border-right-color:var(--safe)}
+#histBox button{width:100%}
+main>p.small[data-i=disc]{margin:23px 3px 0;padding:13px 15px;color:#c2cbe4;background:rgba(21,30,62,.86);border:1px solid #344474;border-radius:7px 10px 6px 8px;font-size:.82rem}
+[hidden]{display:none!important}
+#cam{
+  position:fixed;
+  inset:0;
+  z-index:20;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:13px;
+  overflow:auto;
+  padding:18px;
+  color:#f3f5ff;
+  background:rgba(9,14,31,.98);
+}
+#cam>*{width:min(100%,36rem);margin-inline:auto}
+.view{position:relative;flex:none;aspect-ratio:4/3;overflow:hidden;border:2px solid var(--cyan);border-radius:9px 13px 7px 11px;background:#050a18;box-shadow:0 0 0 5px rgba(98,220,232,.08),6px 6px 0 rgba(70,82,142,.38)}
+.view video{width:100%;height:100%;object-fit:cover}
+.view i{position:absolute;left:10%;right:10%;top:30%;height:2px;background:var(--lime);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 0 12px rgba(215,250,104,.65);animation:scanSkip 2.6s steps(1,end) infinite}
+#cam p{text-align:center}
+#code{color:#f3f5ff;background:#182344;border-color:#53638e}
+#cam button{color:#f3f5ff;background:#293768;border-color:#6879b8;box-shadow:none}
+@keyframes scanSkip{
+  0%,17%{top:30%}
+  18%{top:32%}
+  19%,43%{top:47%}
+  44%{top:45%}
+  45%,73%{top:63%}
+  74%{top:67%}
+  75%,100%{top:70%}
+}
+@keyframes tinyJolt{
+  0%{transform:translate(0,0)}
+  35%{transform:translate(-1px,1px)}
+  70%{transform:translate(1px,-1px)}
+  100%{transform:translate(0,0)}
+}
+@keyframes statusFlicker{
+  0%,18%,20%,61%,63%,100%{opacity:1}
+  19%,62%{opacity:.42}
+}
+@media(max-width:420px){
+  body{font-size:15px}
+  main{width:min(100% - 20px,1080px);padding-top:12px}
+  header{padding:18px 16px 24px;min-height:180px}
+  header::after{right:12px;bottom:12px;font-size:.56rem}
+  html[dir=rtl] header::after{right:auto;left:12px}
+  .chips{gap:6px}
+  .chips button{padding:9px 8px;font-size:.84rem}
+  .scan{grid-template-columns:1fr}
+  .btn{min-height:82px;flex-direction:row;align-items:center;flex-wrap:wrap;gap:7px 10px}
+  .btn::before{flex:none}
+  section{padding:16px}
+}
+@media(min-width:700px){main{padding-top:28px}.chips{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}}
+@media(min-width:880px){
+  main{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);column-gap:24px;align-items:start}
+  main>header,main>p{grid-column:1/-1}
+  .col{display:block;min-width:0}
+  .col:first-of-type section{margin-top:22px}
+  .col:nth-of-type(2)>section:first-child{margin-top:22px}
+  h1{font-size:3.75rem}
+  textarea{min-height:150px}
+  #go{position:static}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* -------------------------------------------------------------
+   STUDENT BUILD OVERRIDES
+   Intentionally a little uneven: less polished, still readable.
+   Only presentation changes live here; the app logic is untouched.
+-------------------------------------------------------------- */
+:root{
+  --bg:#d2d2cd;
+  --panel:#f0efe8;
+  --panel-2:#e5e4dc;
+  --ink:#252b2d;
+  --muted:#60696a;
+  --navy:#263c4a;
+  --navy-2:#3b5665;
+  --cyan:#69bac0;
+  --lime:#c9d96b;
+  --coral:#d77b61;
+  --purple:#8c82a8;
+  --line:#a8aaa3;
+  --red:#9d3b3b;
+  --amber:#d9b957;
+  --safe:#47765e;
+}
+body{
+  background-color:#d2d2cd;
+  background-image:
+    linear-gradient(90deg,rgba(30,42,43,.035) 1px,transparent 1px),
+    linear-gradient(rgba(30,42,43,.025) 1px,transparent 1px);
+  background-size:31px 29px;
+  font-family:Arial,Helvetica,sans-serif;
+}
+main{max-width:1050px;padding-top:19px}
+header{
+  min-height:178px;
+  padding:22px 25px 25px;
+  background:#314754;
+  border:2px solid #263840;
+  border-radius:3px 13px 5px 2px;
+  box-shadow:4px 5px 0 #8e9189;
+}
+header::before{
+  color:#d8e3a0;
+  background:#27383d;
+  border:1px solid #71817d;
+  border-radius:2px;
+  transform:rotate(-.6deg);
+}
+header::after{
+  right:16px;bottom:13px;
+  color:#d1d8cb;
+  background:#3b4c50;
+  border:1px solid #77847f;
+  border-radius:2px;
+  animation:statusFlicker 5.4s steps(1,end) infinite;
+}
+html[dir=rtl] header::after{right:auto;left:16px}
+h1{
+  font-family:Arial,Helvetica,sans-serif;
+  font-weight:800;
+  letter-spacing:-.045em;
+  text-shadow:1px 2px 0 #17252b;
+}
+header>p{max-width:590px;color:#d0d8d3}
+.lang{
+  gap:5px;
+  padding:3px 5px 4px 3px;
+  background:#24363c;
+  border:1px solid #87928d;
+  border-radius:2px 7px 3px 5px;
+  transform:rotate(-.45deg);
+}
+html[dir=rtl] .lang{transform:rotate(.35deg)}
+.lang button{border-radius:2px;padding-inline:10px}
+.lang button[aria-pressed=true]{color:#1e2d30;background:#cbd77b;box-shadow:1px 2px 0 #7e8b51}
+section{
+  margin-top:17px;
+  padding:18px 19px 20px;
+  background:#f0efe8;
+  border:1px solid #8f928b;
+  border-top:4px solid #8c82a8;
+  border-radius:3px 9px 4px 6px;
+  box-shadow:3px 4px 0 #a6a69e;
+}
+section:nth-of-type(2){border-top-color:#69aeb2}
+section::after{top:10px;right:12px;width:7px;height:4px;background:#d77b61}
+html[dir=rtl] section::after{right:auto;left:12px}
+h2{
+  color:#293b42;
+  font-family:Arial,Helvetica,sans-serif;
+  font-size:1.08rem;
+  letter-spacing:-.02em;
+}
+h2::before{content:""}
+h2::after{height:1px;background:repeating-linear-gradient(90deg,#aeb1a8 0 9px,transparent 9px 13px)}
+button,.btn{
+  color:#273034;
+  background:#fbfaf5;
+  border:1px solid #9da49d;
+  border-radius:3px 6px 2px 5px;
+  box-shadow:0 2px 0 #b7b8ae;
+  transition:background-color .17s ease,border-color .12s ease,transform .19s steps(2,end),box-shadow .19s ease;
+}
+.chips{gap:9px 7px}
+.chips button{font-weight:650}
+.chips button:nth-child(4n){border-radius:7px 2px 5px 3px}
+.chips button:nth-child(7n){transform:translateY(1px)}
+.chips button[aria-pressed=true]{
+  color:#26322a;
+  background:#dce6a1;
+  border-color:#89965c;
+  box-shadow:inset 0 0 0 1px #eef2d5,1px 3px 0 #aab78a;
+}
+@media(hover:hover){
+  button:not(:disabled):hover,.btn:hover{
+    background:#e3eeee;
+    border-color:#779b9d;
+    transform:translate(1px,-1px) rotate(-.25deg);
+    box-shadow:1px 3px 0 #b2b7ad;
+  }
+  .chips button[aria-pressed=true]:hover{animation:tinyJolt .38s steps(2,end) 1}
+}
+.scan{gap:13px 9px}
+.btn{
+  min-height:106px;
+  padding:14px 16px;
+  background:#e5eeee;
+  border-color:#91aaab;
+  border-bottom:3px solid #819a9b;
+  box-shadow:2px 3px 0 #c2c8bd;
+}
+.btn::before{background:#d0e4e2;border-color:#99bab6;border-radius:2px 5px 2px 3px}
+#itemBtn{background:#ece9f0;border-color:#aaa0b8;border-bottom-color:#8d819a}
+#itemBtn::before{background:#ddd6e5;border-color:#b8aec1}
+#source{
+  background:#f4edcf;
+  border-color:#c7b87a;
+  border-left-width:3px;
+}
+#status{color:#505b5b;font-family:Consolas,monospace;font-size:.81rem}
+textarea{
+  color:#d9e2da;
+  background:#26373c;
+  border:1px solid #657a79;
+  border-radius:2px 6px 3px 5px;
+  box-shadow:inset 0 0 0 2px rgba(210,225,214,.04);
+}
+#go{
+  color:#23312b;
+  background:#cbd984;
+  border:1px solid #8c9b59;
+  border-radius:3px 7px 2px 5px;
+  box-shadow:3px 3px 0 #87916d;
+  letter-spacing:-.01em;
+}
+#go:hover:not(:disabled){background:#dce69e;transform:translate(1px,-1px) rotate(.2deg)}
+#verdict{border-radius:4px 8px 3px 6px;box-shadow:3px 3px 0 #a6a69e}
+#verdict.ok{background:#47765e}
+#verdict.check{background:#d9b957}
+#verdict.risk{background:#9d3b3b}
+#label{
+  background:#293a3f;
+  border-color:#60716f;
+  border-radius:3px 6px 2px 5px;
+}
+#otherBtn{background:#e9e7ef;border-color:#a9a2bc;border-radius:2px 7px 3px 5px}
+.add input{border-radius:2px 5px 3px 4px}
+.add button{box-shadow:1px 2px 0 #9caea5}
+details{border-top-color:#b3b4aa}
+details summary{color:#354e56}
+#hist button{border-radius:2px 6px 3px 4px}
+#cam{background:rgba(24,34,37,.97)}
+.view{
+  border-color:#78b6b2;
+  border-radius:3px 9px 2px 6px;
+  box-shadow:4px 4px 0 rgba(115,133,119,.45);
+}
+.view i{
+  background:#d6e28c;
+  box-shadow:0 0 0 1px rgba(0,0,0,.35);
+  animation:scanSkip 3.1s steps(1,end) infinite;
+}
+#cam button{background:#405b60;border-color:#738b87;border-radius:3px 5px 2px 4px}
+main>p.small[data-i=disc]{background:#33464b;border-color:#667a76;border-radius:3px 8px 2px 5px}
+
+/* Deliberately imperfect movement: small pauses and uneven jumps. */
+@keyframes tinyJolt{
+  0%{transform:translate(0,0)}
+  28%{transform:translate(-1px,1px)}
+  54%{transform:translate(1px,-1px)}
+  72%{transform:translate(0,1px)}
+  100%{transform:translate(0,0)}
+}
+@keyframes scanSkip{
+  0%,12%{top:29%}
+  13%{top:34%}
+  14%,39%{top:46%}
+  40%{top:43%}
+  41%,65%{top:61%}
+  66%{top:69%}
+  67%,89%{top:70%}
+  90%{top:65%}
+  91%,100%{top:70%}
+}
+@keyframes statusFlicker{
+  0%,23%,25%,59%,61%,100%{opacity:1}
+  24%,60%{opacity:.55}
+}
+@media(max-width:420px){
+  header{padding:18px 16px 23px}
+  section{padding:15px 14px 17px}
+  .chips{gap:7px 6px}
+  .scan{gap:9px}
+  .btn{border-radius:3px 5px 2px 4px}
+}
+
+
+
+/* HOVER + GLITCH PASS
+   Buttons darken in place. The roughness is in a few decorative animations,
+   never in the controls or their hit areas. */
+button,
+.btn{
+  transition:background-color .12s steps(2,end), color .12s linear,
+             border-color .12s steps(2,end), box-shadow .12s linear !important;
+}
+/* Clear the old accidental offsets so hover never snaps an element around. */
+.chips button:nth-child(7n){transform:none}
+@media(hover:hover){
+  button:not(:disabled):hover,
+  .btn:hover{
+    color:#f5f3e9 !important;
+    background:#27383d !important;
+    border-color:#17282d !important;
+    transform:none !important;
+    box-shadow:0 2px 0 #111f23 !important;
+    animation:none !important;
+  }
+  .chips button[aria-pressed=true]:hover,
+  .lang button[aria-pressed=true]:hover{
+    color:#fff !important;
+    background:#35464a !important;
+    border-color:#17282d !important;
+    transform:none !important;
+    box-shadow:0 2px 0 #111f23 !important;
+  }
+  #go:hover:not(:disabled){
+    color:#fff !important;
+    background:#27383d !important;
+    border-color:#17282d !important;
+    transform:none !important;
+    box-shadow:3px 3px 0 #111f23 !important;
+  }
+  #otherBtn:hover:not(:disabled){background:#27383d !important;color:#fff !important}
+  #cam button:hover:not(:disabled){background:#1d2b30 !important;color:#fff !important}
+}
+button:active:not(:disabled),.btn:active{
+  transform:none !important;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.2) !important;
+}
+
+/* Purposely rough motion: the scanner pauses, jumps, and briefly skips back. */
+.view i{
+  animation:scannerBug 4.7s steps(1,end) infinite !important;
+}
+header::after{
+  animation:statusBug 6.3s steps(1,end) infinite !important;
+}
+@keyframes scannerBug{
+  0%,10%{top:29%}
+  11%{top:29%}
+  12%,31%{top:48%}
+  32%{top:47%}
+  33%,34%{top:47%}
+  35%,56%{top:68%}
+  57%{top:55%}
+  58%,78%{top:70%}
+  79%{top:69%}
+  80%,100%{top:70%}
+}
+@keyframes statusBug{
+  0%,28%,29%,30%,71%,73%,100%{opacity:1}
+  28.5%,72%{opacity:.18}
+  29.5%{opacity:.62}
+}
+@media(prefers-reduced-motion:reduce){
+  .view i,header::after{animation:none !important}
+  button,.btn{transition:none !important}
+}
+
+
+
+/* ROUGHER STUDENT LOOK
+   Deliberately less polished, but keeps contrast, spacing and controls usable. */
+body{
+  background:#c4c4bd !important;
+  background-image:linear-gradient(90deg,rgba(20,30,30,.025) 1px,transparent 1px) !important;
+  background-size:37px 37px !important;
+  color:#292e2c !important;
+  font-family:Arial,Helvetica,sans-serif !important;
+}
+main{max-width:1010px !important;padding-top:16px !important}
+header{
+  min-height:155px !important;
+  padding:19px 21px 22px !important;
+  background:#39484a !important;
+  border:1px solid #293436 !important;
+  border-radius:2px 8px 3px 5px !important;
+  box-shadow:2px 3px 0 #999b94 !important;
+}
+header::before{
+  margin-bottom:12px !important;
+  padding:3px 6px !important;
+  color:#d6d5ad !important;
+  background:#303c3c !important;
+  border:1px solid #77807b !important;
+  border-radius:1px 3px 1px 2px !important;
+  letter-spacing:0 !important;
+}
+header::after{
+  right:12px !important;
+  bottom:10px !important;
+  padding:4px 6px !important;
+  color:#d0d4ca !important;
+  background:#465253 !important;
+  border:1px solid #707b78 !important;
+  border-radius:2px !important;
+  font-size:.57rem !important;
+}
+html[dir=rtl] header::after{right:auto !important;left:12px !important}
+h1{
+  font-size:clamp(2rem,5vw,3.3rem) !important;
+  font-weight:750 !important;
+  letter-spacing:-.025em !important;
+  text-shadow:1px 1px 0 #172426 !important;
+}
+.lang{
+  margin-bottom:13px !important;
+  padding:2px 3px !important;
+  background:#273536 !important;
+  border:1px solid #707c76 !important;
+  border-radius:2px 5px 2px 3px !important;
+  transform:rotate(-.35deg) !important;
+}
+.lang button{min-height:31px !important;padding:3px 9px !important;border-radius:1px 4px 2px 1px !important}
+section{
+  margin-top:15px !important;
+  padding:17px 16px 19px !important;
+  background:#e9e8df !important;
+  border:1px solid #a2a39b !important;
+  border-top:3px solid #9891a0 !important;
+  border-radius:2px 7px 3px 5px !important;
+  box-shadow:2px 3px 0 #a6a69e !important;
+}
+section:nth-of-type(2){border-top-color:#8da5a1 !important}
+h2{
+  margin-bottom:13px !important;
+  color:#384346 !important;
+  font:700 1rem/1.3 Arial,Helvetica,sans-serif !important;
+  letter-spacing:0 !important;
+}
+h2::before{content:""}
+h2::after{height:1px !important;background:#b8b9b0 !important;transform:translateY(-2px) !important}
+.chips{gap:8px 6px !important}
+button,.btn{
+  color:#303838 !important;
+  background:#f5f4ec !important;
+  border:1px solid #a4aaa3 !important;
+  border-radius:2px 5px 2px 4px !important;
+  box-shadow:0 2px 0 #c2c2b8 !important;
+  font-family:Arial,Helvetica,sans-serif !important;
+}
+.chips button:nth-child(3n){border-radius:5px 2px 3px 2px !important}
+.chips button:nth-child(5n){background:#eeeee5 !important}
+.chips button[aria-pressed=true]{
+  color:#29332b !important;
+  background:#d9dfa9 !important;
+  border-color:#969d6d !important;
+  box-shadow:1px 2px 0 #b0b68b !important;
+}
+.scan{gap:11px 8px !important}
+.btn{
+  min-height:93px !important;
+  padding:12px 13px !important;
+  background:#e4e9e5 !important;
+  border-color:#a1b0aa !important;
+  border-bottom:2px solid #93a29c !important;
+  box-shadow:1px 2px 0 #c3c8c0 !important;
+}
+.btn::before{
+  padding:2px 5px !important;
+  color:#455653 !important;
+  background:#d1ddda !important;
+  border:1px solid #aabbb3 !important;
+  border-radius:1px 3px 1px 2px !important;
+  letter-spacing:0 !important;
+}
+#itemBtn{background:#e9e6eb !important;border-color:#b1a9b5 !important;border-bottom-color:#98909f !important}
+#itemBtn::before{background:#ddd8e0 !important;border-color:#b8b0bd !important}
+#source{background:#eeebd9 !important;border-color:#bdb58f !important;border-left-width:3px !important}
+#status{color:#5a6260 !important;font-family:Arial,Helvetica,sans-serif !important;font-size:.82rem !important}
+textarea{
+  color:#d8ddd8 !important;
+  background:#303e40 !important;
+  border:1px solid #788783 !important;
+  border-radius:2px 5px 2px 3px !important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.025) !important;
+}
+#tip{border-inline-start-color:#a5b6a9 !important}
+#go{
+  color:#27322d !important;
+  background:#d2d99e !important;
+  border:1px solid #969e6c !important;
+  border-radius:3px 6px 2px 4px !important;
+  box-shadow:2px 3px 0 #969a7c !important;
+}
+#verdict{border-radius:3px 6px 2px 5px !important;box-shadow:2px 3px 0 #a6a69e !important}
+#verdict.ok{background:#4d765f !important}
+#verdict.check{background:#d5b85f !important}
+#verdict.risk{background:#994848 !important}
+#label{background:#303e40 !important;border-color:#788783 !important;border-radius:2px 5px 2px 3px !important}
+#otherBtn{color:#475051 !important;background:#e9e7ec !important;border-color:#aba6b1 !important;border-radius:2px 6px 2px 4px !important}
+.add input{border-radius:2px 5px 2px 3px !important}
+.add button{background:#c9d5cd !important;border-color:#9baea3 !important;box-shadow:1px 2px 0 #aeb9b2 !important}
+details{border-top-color:#b8b9b0 !important}
+details summary{color:#4b5a59 !important}
+#hist button{border-radius:2px 5px 2px 3px !important}
+main>p.small[data-i=disc]{background:#3c4b4d !important;border-color:#697875 !important;border-radius:2px 6px 2px 4px !important}
+.view{border-radius:2px 6px 2px 4px !important;box-shadow:3px 3px 0 rgba(115,133,119,.35) !important}
+
+/* Keep the previously requested dark hover, with no movement. */
+@media(hover:hover){
+  button:not(:disabled):hover,.btn:hover,
+  .chips button[aria-pressed=true]:hover,
+  .lang button[aria-pressed=true]:hover,
+  #go:hover:not(:disabled),#otherBtn:hover:not(:disabled),#cam button:hover:not(:disabled){
+    color:#f4f3ec !important;
+    background:#293537 !important;
+    border-color:#172426 !important;
+    transform:none !important;
+    box-shadow:0 2px 0 #111b1d !important;
+    animation:none !important;
+  }
+}
+button:active:not(:disabled),.btn:active{transform:none !important}
+@media(max-width:420px){
+  header{min-height:148px !important;padding:17px 14px 22px !important}
+  section{padding:14px 13px 16px !important}
+  .btn{min-height:80px !important}
+}
+
+
+#credits{grid-column:1/-1}
+#credits a{color:inherit}
+/* AI mode link. */
+.ai-mode{
+  display:block;width:100%;min-height:48px;margin:10px 0 0;padding:11px 14px;
+  color:#263b40;background:#d8e3c4;border:1px solid #8d9c72;
+  border-radius:3px 7px 2px 5px;box-shadow:2px 3px 0 #969a7c;
+  font-weight:800;text-align:start;cursor:pointer;box-sizing:border-box;text-decoration:none;
+}
+</style></head><body><main>
+<header><div class="lang"><button data-l="en" lang="en">English</button><button data-l="ar" lang="ar">عربي</button></div><h1 data-i="title"></h1></header>
+<div class="col"><section><h2 data-i="yours"></h2><div class="chips" id="chips"></div>
+<details id="wordsBox"><summary data-i="words"></summary><p id="words" class="small"></p></details>
+<button id="otherBtn" data-i="other" aria-expanded="false"></button>
+<div id="otherBox" hidden><p class="small" data-i="otherHint"></p><div class="add"><input id="own" maxlength="60" dir="auto"><button id="addBtn" data-i="add"></button></div><p class="small" id="ownMsg" role="status"></p><div id="ownList"></div></div></section>
+</div><div class="col"><section><h2 data-i="scanType"></h2>
+<div class="scan">
+<label class="btn" id="photoBtn" hidden><span data-i="photoL"></span><input type="file" id="photo" accept="image/*"></label>
+<button class="btn" id="itemBtn"><span data-i="itemL"></span></button>
+</div>
+<p id="source" class="small" hidden></p><a id="aiModeBtn" class="ai-mode" target="_blank" rel="noopener" data-i="aiModeBtn" hidden></a><p class="small" id="status" role="status"></p>
+<textarea id="text" readonly tabindex="-1" aria-readonly="true" dir="ltr" spellcheck="false" autocomplete="off"></textarea><p class="small" id="fixNote" role="status"></p><p class="small" data-i="tip"></p></section>
+<button id="go" data-i="go"></button>
+<div id="result" hidden aria-live="polite"><div id="verdict"></div><ul id="why"></ul><p id="label" dir="auto"></p></div>
+<section id="histBox" hidden><h2 data-i="history"></h2><div id="hist"></div><button id="clearHist" data-i="clear"></button></section></div>
+<details id="credits"><summary data-i="credits"></summary>
+<p class="small"><b data-i="creditData"></b>: <bdi dir="ltr"><a href="https://world.openfoodfacts.org" target="_blank" rel="noopener" dir="ltr">Open Food Facts</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener" dir="ltr">ODbL</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener" dir="ltr">CC BY-SA</a> images) · <a href="https://fdc.nal.usda.gov" target="_blank" rel="noopener" dir="ltr">USDA FoodData Central</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener" dir="ltr">CC0</a>)</bdi></p>
+<p class="small"><b data-i="creditCode"></b>: <bdi dir="ltr"><a href="https://github.com/zxing-js/library" target="_blank" rel="noopener" dir="ltr">ZXing for JS</a> (MIT) · <a href="https://github.com/naptha/tesseract.js" target="_blank" rel="noopener" dir="ltr">Tesseract.js</a> (Apache-2.0)</bdi></p></details>
+</main>
+<div id="cam" hidden role="dialog" aria-modal="true">
+<div class="view"><video id="video" playsinline muted></video><i></i></div>
+<p data-i="aim"></p><p id="camMsg" role="status"></p>
+<div class="add"><input id="code" inputmode="numeric" maxlength="20"><button id="findBtn" data-i="find"></button></div>
+<button id="closeCam" data-i="close"></button>
+</div>
+<script>
+const A=[
+["Peanuts","","الفول السوداني","peanut,pea nut,groundnut,ground nut,arachis,monkey nut,beer nut,فول سوداني","nuts,satay,praline,مكسرات"],
+["Tree nuts","","المكسرات","almond,hazelnut,filbert,walnut,cashew,pecan,pistachio,macadamia,brazil nut,pine nut,chestnut,marzipan,frangipane,gianduja,praline,nougat,nut,مكسرات,لوز,بندق,عين جمل,جوز,كاجو,فستق,بيكان,صنوبر,كستناء,ابو فروة,مرزبان,نوجا","pesto,بيستو","water chestnut,جوز هند,جوز طيب"],
+["Milk","","الحليب","milk,buttermilk,butter,butterfat,cream,cheese,yogurt,yoghurt,whey,casein,caseinate,lactose,lactalbumin,lactoglobulin,lactoferrin,ghee,curd,paneer,custard,dairy,حليب,لبن,البان,زبدة,سمن,سمنة,قشطة,كريمة,جبن,جبنة,زبادي,مصل لبن,كازين,لاكتوز","lactic acid,natural flavor,natural flavour,caramel,chocolate,margarine,شوكولاتة,كراميل,مارجرين","cocoa butter,shea butter,peanut butter,almond butter,cashew butter,coconut milk,coconut cream,almond milk,soy milk,soya milk,oat milk,rice milk,cream of tartar,زبدة كاكاو,زبدة شيا,زبدة فول سوداني,زبدة لوز,حليب جوز هند,كريمة جوز هند,حليب لوز,حليب صويا,حليب شوفان,حليب ارز"],
+["Gluten","","الجلوتين","wheat,barley,rye,malt,spelt,kamut,triticale,semolina,durum,farro,couscous,bulgur,seitan,farina,einkorn,emmer,gluten,flour,breadcrumb,brewer's yeast,قمح,شعير,جاودار,جلوتين,غلوتين,سميد,برغل,كسكسي,دقيق,طحين,مالت,بقسماط","oat,modified starch,modified food starch,soy sauce,seasoning,شوفان,صلصة صويا,نشا معدل,توابل","rice flour,corn flour,maize flour,almond flour,coconut flour,chickpea flour,gram flour,potato flour,tapioca flour,buckwheat flour,دقيق ارز,دقيق ذرة,دقيق لوز,دقيق جوز هند,دقيق حمص,دقيق بطاطس,طحين ارز,طحين ذرة"],
+["Shellfish","","القشريات والمحار","shellfish,shrimp,prawn,crab,lobster,crayfish,crawfish,langoustine,scampi,krill,crustacean,mussel,oyster,clam,scallop,squid,calamari,octopus,mollusc,mollusk,snail,abalone,جمبري,روبيان,قريدس,كابوريا,سلطعون,استاكوزا,محار,قشريات,رخويات,بلح بحر,جندوفلي,سبيط,كاليماري,اخطبوط","surimi,glucosamine,seafood,fish sauce,سوريمي,مأكولات بحرية,صلصة سمك","oyster mushroom,فطر محار,مشروم محار"],
+["Soy","","الصويا","soy,soya,soybean,edamame,tofu,tempeh,miso,natto,shoyu,tamari,tvp,صويا,توفو","lecithin,e322,vegetable protein,hydrolyzed protein,hydrolysed protein,ليسيثين,ليستين,بروتين نباتي","sunflower lecithin,egg lecithin,rapeseed lecithin,ليسيثين دوار شمس"],
+["Egg","","البيض","egg,albumen,albumin,ovalbumin,ovomucoid,mayonnaise,meringue,lysozyme,e1105,بيض,بيضة,البومين,مايونيز,ميرينج","lecithin,e322,ليسيثين,ليستين","soy lecithin,soya lecithin,sunflower lecithin,ليسيثين صويا,ليستين صويا"],
+["Fish","","السمك","fish,anchovy,anchovies,tuna,salmon,cod,haddock,sardine,mackerel,pollock,isinglass,سمك,اسماك,تونة,سلمون,سردين,انشوجة,ماكريل,رنجة,فسيخ","worcestershire,surimi,caesar,سوريمي,سيزر"],
+["Sesame","","السمسم","sesame,tahini,tahina,benne,gingelly,halva,halvah,سمسم,طحينة,حلاوة طحينية","hummus,za'atar,spice,حمص,زعتر,دقة,توابل"],
+["Mustard","","الخردل","mustard,خردل,مستردة,مسطردة","curry,mayonnaise,كاري,مايونيز"],
+["Celery","","الكرفس","celery,celeriac,كرفس","stock,bouillon,مرقة"],
+["Sulphites","","الكبريتيت","sulphite,sulfite,sulphur dioxide,sulfur dioxide,metabisulphite,metabisulfite,bisulphite,bisulfite,e220,e221,e222,e223,e224,e226,e227,e228,كبريتيت,ثاني اكسيد كبريت,ميتابيسلفيت","wine,vinegar,dried apricot,مشمش مجفف,قمر الدين"],
+["Corn","","الذرة","corn,maize,cornstarch,cornflour,popcorn,polenta,ذرة","starch,glucose syrup,dextrose,نشا,جلوكوز"],
+["Coconut","","جوز الهند","coconut,copra,جوز هند,نارجيل",""],
+["Fava beans","","الفول","fava,faba,broad bean,فول,فول مدمس,ful medames","","فول سوداني,فول صويا"],
+["Strawberry","","الفراولة","strawberry,strawberries,فراولة",""],
+["Kiwi","","الكيوي","kiwi,كيوي",""],
+["Banana","","الموز","banana,موز",""]];
+const MORE={"Peanuts":["cacahuete,arachide"],"Tree nuts":["nutella,pralin,noisette"],
+"Milk":["kefir,labneh,ricotta,mozzarella,parmesan,cheddar,milkfat,رايب,لبنة,مهلبية"],
+"Gluten":["graham,orzo,udon,noodle,pasta,bran,ردة,نخالة,فريك,حنطة,مكرونة,معكرونة"],
+"Egg":["yolk,aioli,mayo,ovum,صفار,زلال"],
+"Fish":["herring,trout,tilapia,seabass,hake,بلطي,بوري,قاروص,تونا","gelatin,جيلاتين"],
+"Shellfish":["cuttlefish,cockle,whelk,لوبستر"],"Soy":["soja,e426,okara,kinako"],"Sesame":["sesamum,simsim,gomasio","حلاوة,falafel"],
+"Mustard":["moutarde","dressing,pickle,مخلل"],"Celery":["celery salt","soup,شوربة"],"Sulphites":["","e150b,e150d,raisin,زبيب"],
+"Corn":["sweetcorn,hominy"],"Coconut":["coco,cocos"],"Fava beans":["field bean,بصارة"],
+"Strawberry":["fraise,fragaria,فريز"],"Kiwi":["actinidia"],"Banana":["plantain,banane"]};
+for(const a of A){const m=MORE[a[0]];if(m){if(m[0])a[3]+=","+m[0];if(m[1])a[4]+=(a[4]?",":"")+m[1]}}
+const T={en:{addName:"not checked in this language. Add its name in Arabic or English too.",notSeen:"not seen in this list",cant:"Couldn’t check your allergies",shoot:"Photograph the ingredients",words:"Allergies we search for",tip:"For photos: fill the frame with the ingredient list. Keep it flat and use good light.",undo:"Undo",fixed:"Corrected: ",notFound:"Not in the product databases: ",web:"Search the web for it",geminiAsk:"Paste a Gemini API key to search the web for this barcode. The key stays in this browser tab only. Get a key from aistudio.google.com. Cancel to use normal search links only.",geminiSearching:"Asking Gemini to research this barcode…",geminiFound:"Gemini found a possible product record. Check its sources and compare the package.",geminiFailed:"Gemini could not verify an ingredient list for this barcode.",aiModeBtn:"AI mode — does this product contain my allergies?",aiModeQuestion:'AI mode: Does "{product}" contain "{allergies}"?',aiModeBusy:"AI mode is searching for this product and your selected allergies…",aiModeDone:"AI search finished. Read the notes and open the sources below.",aiModeNoInfo:"AI mode could not find enough product-specific information. Check the package.",aiFound:"Possible match in AI research",aiNotListed:"Not listed in the source AI reviewed (this does not prove absence)",aiUnknown:"Could not confirm from the sources",aiDisclaimer:"AI research only — not a verified package label. Do not treat a missing match as proof of safety.",onlineCheck:"An online or AI-assisted result mentions a possible allergy match, but it is not a verified barcode ingredient record. Check the package.",egyptSearch:"Egypt-focused product search",egyptPrefix:"This barcode starts with 622, a GS1 prefix associated with Egypt. It does not prove where the food was made.",googleEgypt:"Search Google Egypt",bingSearch:"Search Bing",noApiKey:"No Gemini key was entered. You can still open the search links.",noIng:"Product found, but it has no ingredient list. Photograph the ingredients.",foreign:"The online list is in another language and can’t be fully checked. Photograph the pack.",aim:"Point the camera at the barcode, or type the number.",find:"Search",close:"Close",noCam:"The camera didn’t open. Allow camera access or type the number.",history:"History",clear:"Clear history",clearQ:"Delete all history?",local:"",ocrM:"No selected allergy words were detected in the readable photo text. OCR can miss small or blurry print, so compare every line with the package.",typeCode:"Couldn’t read the barcode. Type the numbers under it:",other:"Other allergy",otherHint:"Not in the list? Type its name. Only the words you type are searched, so add every name you know, in English and Arabic, separated by commas.",add:"Add",ownPh:"e.g. garlic, ثوم",already:"Selected from the list: ",added:"Added: ",remove:"Remove",ownNote:". For allergies you added, only the words you typed were searched.",title:"Label Check",sub:"Find allergies in ingredient lists.",yours:"Your allergies",scanType:"Scan",photoL:"Photo of ingredients",itemL:"Scan barcode",ph:"Only matches for your selected allergies appear here.",go:"Check ingredients",
+
+loading:"Photo reading is loading.",noPhoto:"Photo reading isn’t available here.",sent:"Photos are sent to Claude to be read.",reading:"Reading the label…",unreadable:"Couldn’t read a list. Retake it closer, flat and in good light.",compare:"Checked the label photo. The box lists only your allergy matches.",identifying:"Identifying the product…",unknown:"Couldn’t identify it. Photograph the ingredient list instead.",searching:"Searching for ingredients: ",noList:"No reliable list found. Photograph the ingredient list instead.",fromWeb:"This list came from the web, not your pack.",fromBarcode:"Barcode product records found.",fail:"That scan didn’t work. Try again.",
+pick:"Pick an allergy",pickM:"Select at least one allergy above, then check again.",nothing:"Nothing to check",nothingM:"Add the ingredient list in English or Arabic.",risk:"Risky",riskM:"Don’t eat this. It lists something you’re allergic to.",check:"Check first",checkM:"Possible or hidden source. Confirm with the maker before eating.",unread:" Some words were unreadable.",pack:"Not confirmed safe",packM:"No trigger names in the list found online, but your pack may differ. Photograph its ingredient list before eating.",ok:"SAFE — matching records agree",okM:"No selected allergy terms were found in two exact-barcode ingredient records that agree. This still does not guarantee safety. Compare the physical package.",possible:"Possibly safe",possibleSafe:"Possibly safe — limited evidence",possibleSafeM:"One exact-barcode database returned an ingredient list with no selected allergy matches. This is limited evidence, not a measured 40% probability or proof of safety. Check the package.",noneMatches:"No matches for your selected allergies were found in this list.",allergyMatches:"Matches for your selected allergies",ingredientsFrom:"Ingredient list from",containsLabel:"Contains",mayContainLabel:"May contain",offName:"Open Food Facts",usdaName:"USDA FoodData Central",manualCheck:"Check first",manualCheckM:"This text is not backed by a verified barcode record. Check the package.",
+contains:"contains it",may:"may come from it, confirm the source",cross:"cross-contact warning",readAs:"read as",found:"Found online: ",match:"Check it matches your item.",source:"source",noReply:"Didn’t answer",noReplyTip:"Try again later.",credits:"Sources and licences",creditData:"Food data",creditCode:"Code libraries",dbs:"Databases searched",foundIn:"Exact barcode records found in",conflict:"The barcode databases disagree about this product or its ingredient list. Check the physical package before eating."},
+ar:{addName:"لم نفحصه بهذه اللغة. أضف اسمه بالعربية أو الإنجليزية أيضًا.",notSeen:"لم يظهر في هذه القائمة",cant:"تعذر فحص حساسيتك",shoot:"صوّر المكونات",words:"الكلمات التي نبحث عنها",tip:"للتصوير: اجعل قائمة المكونات تملأ الإطار. أبقِها مستوية واستخدم إضاءة جيدة.",undo:"تراجع",fixed:"صححنا: ",notFound:"غير موجود في قواعد بيانات المنتجات: ",web:"ابحث عنه في الإنترنت",geminiAsk:"أدخل مفتاح Gemini للبحث عن هذا الباركود عبر الإنترنت. سيبقى المفتاح في علامة التبويب الحالية فقط. يمكنك الحصول على مفتاح من aistudio.google.com. اضغط إلغاء لاستخدام روابط البحث العادية فقط.",geminiSearching:"جارٍ مطالبة Gemini بالبحث عن هذا الباركود…",geminiFound:"وجد Gemini سجلاً محتملاً للمنتج. راجع المصادر وقارن بالعبوة.",geminiFailed:"لم يتمكن Gemini من تأكيد قائمة مكونات لهذا الباركود.",aiModeBtn:"وضع الذكاء الاصطناعي — هل يحتوي هذا المنتج على مسببات حساسيتك؟",aiModeQuestion:'وضع الذكاء الاصطناعي: هل يحتوي "{product}" على "{allergies}"؟',aiModeBusy:"يبحث الذكاء الاصطناعي عن المنتج ومسببات الحساسية المحددة…",aiModeDone:"انتهى بحث الذكاء الاصطناعي. راجع الملاحظات والمصادر أدناه.",aiModeNoInfo:"لم يجد الذكاء الاصطناعي معلومات كافية عن هذا المنتج تحديداً. افحص العبوة.",aiFound:"احتمال وجود مسبب حساسية في بحث الذكاء الاصطناعي",aiNotListed:"لم يظهر في المصدر الذي راجعه الذكاء الاصطناعي (وهذا لا يثبت غيابه)",aiUnknown:"تعذر التأكد من المصادر",aiDisclaimer:"بحث بالذكاء الاصطناعي فقط — وليس ملصق العبوة المؤكد. عدم ظهور تطابق لا يثبت السلامة.",onlineCheck:"تذكر نتيجة بحث أو ذكاء اصطناعي احتمال وجود مسبب حساسية، لكنها ليست قائمة مكونات مؤكدة بالباركود. افحص العبوة.",egyptSearch:"بحث مخصص للمنتجات في مصر",egyptPrefix:"يبدأ هذا الباركود بالرقم 622، وهو بادئة GS1 مرتبطة بمصر، لكنها لا تثبت بلد تصنيع الطعام.",googleEgypt:"بحث Google مصر",bingSearch:"بحث Bing",noApiKey:"لم يتم إدخال مفتاح Gemini. يمكنك استخدام روابط البحث العادية.",noIng:"وجدنا المنتج لكن لا توجد له قائمة مكونات. صوّر المكونات.",foreign:"القائمة على الإنترنت بلغة أخرى ولا يمكن فحصها بالكامل. صوّر العبوة.",aim:"وجّه الكاميرا نحو الباركود، أو اكتب الرقم.",find:"ابحث",close:"إغلاق",noCam:"لم تفتح الكاميرا. اسمح باستخدامها أو اكتب الرقم.",history:"السجل",clear:"امسح السجل",clearQ:"هل تريد حذف السجل كله؟",local:"",ocrM:"لم نجد أسماء مقلقة في النص المقروء من صورتك، لكن القارئ قد يُسقط كلمات. قارن النص بالعبوة.",typeCode:"تعذرت قراءة الباركود. اكتب الأرقام المكتوبة تحته:",other:"حساسية أخرى",otherHint:"غير موجودة في القائمة؟ اكتب اسمها. نبحث فقط عن الكلمات التي تكتبها، فأضف كل اسم تعرفه بالعربية والإنجليزية، وافصل بينها بفاصلة.",add:"أضف",ownPh:"مثلاً: ثوم، garlic",already:"اخترنا من القائمة: ",added:"أضفنا: ",remove:"احذف",ownNote:". أما الحساسية التي أضفتها فبحثنا فقط عن الكلمات التي كتبتها.",title:"فاحص المكونات",sub:"اكتشف مسببات الحساسية المختبئة في قائمة المكونات.",yours:"حساسيتك",scanType:"امسح",photoL:"صورة المكونات",itemL:"امسح الباركود",ph:"تظهر هنا الكلمات المطابقة لحساسياتك بعد الفحص.",go:"افحص المكونات",
+
+loading:"جارٍ تحميل قراءة الصور.",noPhoto:"قراءة الصور غير متاحة هنا.",sent:"تُرسل الصور إلى Claude لقراءتها.",reading:"جارٍ قراءة الملصق…",unreadable:"تعذرت قراءة القائمة. صوّرها من مسافة أقرب وبإضاءة جيدة.",compare:"فحصنا صورة الملصق. المربع يعرض فقط ما يطابق حساسيتك.",identifying:"جارٍ التعرف على المنتج…",unknown:"تعذر التعرف عليه. صوّر قائمة المكونات.",searching:"جارٍ البحث عن مكونات: ",noList:"لم نجد قائمة موثوقة. صوّر قائمة المكونات.",fromWeb:"هذه القائمة من الإنترنت وليست من عبوتك.",fromBarcode:"تم العثور على سجلات المنتج من الباركود.",fail:"لم ينجح المسح. حاول مرة أخرى.",
+pick:"اختر نوع الحساسية",pickM:"حدد حساسية واحدة على الأقل ثم افحص مرة أخرى.",nothing:"لا يوجد ما نفحصه",nothingM:"أضف قائمة المكونات بالعربية أو الإنجليزية.",risk:"خطر",riskM:"لا تأكل هذا. يحتوي على ما يسبب لك الحساسية.",check:"تأكد أولاً",checkM:"مصدر محتمل أو خفي. تأكد من الشركة المصنعة قبل الأكل.",unread:" بعض الكلمات غير مقروءة.",pack:"غير مؤكد أنه آمن",packM:"لا توجد أسماء مقلقة في القائمة من الإنترنت، لكن عبوتك قد تختلف. صوّر مكوناتها قبل الأكل.",ok:"آمن حسب سجلين متطابقين",okM:"لم تظهر مسببات الحساسية المحددة في سجلين متطابقين للمكونات مرتبطين بالباركود. هذا لا يضمن السلامة. قارن النتيجة بملصق العبوة.",possible:"قد يكون آمناً",possibleSafe:"قد يكون آمناً — معلومات محدودة",possibleSafeM:"وجدت قاعدة بيانات واحدة قائمة مكونات للباركود ولم تظهر فيها حساسياتك المحددة. هذه معلومات محدودة وليست احتمالاً مؤكداً بنسبة 40٪ أو دليلاً على السلامة. افحص العبوة.",noneMatches:"لم نجد كلمات مرتبطة بحساسياتك المحددة في هذه القائمة.",allergyMatches:"الكلمات المطابقة لحساسياتك المحددة",ingredientsFrom:"قائمة المكونات من",containsLabel:"يحتوي على",mayContainLabel:"قد يحتوي على",offName:"أوبن فود فاكتس",usdaName:"قاعدة بيانات الغذاء الأمريكية",manualCheck:"تحقق أولاً",manualCheckM:"هذا النص غير مرتبط بسجل باركود موثوق. افحص العبوة.",
+contains:"يحتوي عليه",may:"قد يكون مصدره، تأكد",cross:"تحذير من التلامس العرضي",readAs:"قُرئت على أنها",found:"تم العثور عليه عبر الإنترنت: ",match:"تأكد من أنه نفس المنتج.",source:"المصدر",noReply:"لم تستجب",noReplyTip:"حاول مرة أخرى لاحقًا.",credits:"المصادر والتراخيص",creditData:"بيانات الطعام",creditCode:"مكتبات برمجية",dbs:"قواعد البيانات التي تم البحث فيها",foundIn:"سجلات الباركود المطابقة في",conflict:"تختلف قواعد بيانات الباركود حول المنتج أو قائمة مكوناته. افحص العبوة نفسها قبل الأكل."}};
+const $=id=>document.getElementById(id);
+const norm=s=>s.toLowerCase().replace(/’/g,"'").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه");
+const list=s=>(s||"").split(",").filter(Boolean);
+let VOCAB=new Set(norm(A.flatMap(a=>a.slice(3)).join(",")+",may,also,contain,traces,made,produced,processed,packed,manufactured,prepared,shared,equipment,facility,line,same,free,قد,يحتوي,تحتوي,ربما,يحتمل,اثار,خط,انتاج,خالي,بدون").split(/[, ]+/).filter(Boolean));
+const BASE=[...VOCAB],N=A.length;
+const SAFE=new Set("فلفل,paste,brand,butternut,powder,oil,protein,extract,solids,salt,soda,water,sugar,bitter,batter,carb,calm,claim,heat,what,four,daily,penne,slice,stick,spicy,carry,cured,sulphate,sulfate".split(","));
+function dist(a,b){
+ const d=[...Array(a.length+1)].map((_,i)=>[i]);
+ for(let j=1;j<=b.length;j++)d[0][j]=j;
+ for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){
+  d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]!==b[j-1]?1:0));
+  if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);
+ }
+ return d[a.length][b.length];
+}
+const known=w=>[w,w.replace(/s$/,""),w.replace(/es$/,"")].some(v=>VOCAB.has(v)||SAFE.has(v));
+const ALIAS={weat:"wheat",mik:"milk",mlk:"milk",egs:"egg",soia:"soya",nutz:"nuts",fsh:"fish"};
+const heard=new Map();
+function sound(w){
+ if(!heard.has(w))heard.set(w,w.replace(/ph/g,"f").replace(/[cs]h/g,"x").replace(/ck|q/g,"k").replace(/c(?=[eiy])/g,"s").replace(/c/g,"k").replace(/z/g,"s").replace(/y/g,"i").replace(/[صث]/g,"س").replace(/ط/g,"ت").replace(/ض/g,"د").replace(/[ظذ]/g,"ز").replace(/(.)\1+/g,"$1").replace(/(?!^)[aeiouwh]/g,""));
+ return heard.get(w);
+}
+function fix(w){
+ if(ALIAS[w])return ALIAS[w];
+ if(known(w))return w;
+ const p=w.match(/^(?:وال|بال|فال|كال|لل|ال|و)(.{2,})$/);
+ if(p&&known(p[1]))return p[1];
+ const s=w.replace(/^(?:وال|بال|ال)/,"");
+ if(/\d/.test(s)&&/\p{L}/u.test(s))for(const one of ["l","i"]){const o=s.replace(/0/g,"o").replace(/1/g,one).replace(/5/g,"s");if(VOCAB.has(o))return o}
+ if(s.includes("rn")&&VOCAB.has(s.replace("rn","m")))return s.replace("rn","m");
+ if(s.length<4||/\d/.test(s))return w;
+ for(let i=3;i<=s.length-3;i++){const a=s.slice(0,i),b=s.slice(i);if((VOCAB.has(a)&&known(b))||(known(a)&&VOCAB.has(b)))return a+" "+b}
+ let best=w,score=9;
+ for(const t of VOCAB){
+  if(t.length<4||Math.abs(t.length-s.length)>3)continue;
+  for(const c of [s,s.replace(/s$/,"")]){
+   const n=dist(c,t);
+   if(n>=score)continue;
+   const close=n<=(t.length>8?2:1)&&(t.length>4||c.length==5||[...c].sort().join()==[...t].sort().join());
+   const min=/[\u0600-\u06FF]/.test(t)?3:4;
+   const alike=t.length>min&&c.length>min&&n<=(t.length>8?3:2)&&sound(c).length>1&&sound(c)==sound(t);
+   if(close||alike){best=t;score=n}
+  }
+ }
+ return best;
+}
+const re=t=>new RegExp("(?<!\\p{L})"+t.replace(/ /g,"[\\s-]+")+"(?:s|es)?(?![\\p{L}\\p{M}])","gu");
+const cue=/may (?:also )?contain|traces? of|(?:made|produced|processed|packed|manufactured|prepared) (?:in|on)|shared (?:equipment|facility|line)|same (?:equipment|facility|line)|قد [يت]حتوي|ربما|يحتمل|اثار|خط (?:ال)?انتاج|نفس (?:ال)?(?:خط|مصنع|معدات)/;
+const blank=m=>" ".repeat(m.length);
+function scan(text){
+ VOCAB=new Set([...BASE,...A.slice(N).filter(a=>mine.has(a[0])).flatMap(a=>a[3].split(/[, ]/))]);
+ let low="";const map=[];
+ for(const m of text.matchAll(/[\p{L}\p{M}\p{N}\u0640]+|[^\p{L}\p{M}\p{N}\u0640]+/gu)){
+  const n=norm(m[0]),f=/[\p{L}\p{N}]/u.test(n)?fix(n):n;
+  low+=f;map.push({b:low.length,s:m.index,e:m.index+m[0].length,typo:!n.endsWith(f)});
+ }
+ low=low.replace(/(?<!\p{L})(?:gluten|dairy|milk|egg|nut|peanut|soy|soya|wheat|sesame|fish|shellfish|lactose|mustard|celery|corn|sulphite|sulfite)[\s-]free(?!\p{L})/gu,blank)
+  .replace(/(?<!\p{L})(?:(?:خالي|خال|خاليه) من|بدون) (?:جلوتين|غلوتين|لاكتوز|حليب|البان|بيض|مكسرات|فول سوداني|صويا|قمح|سمسم|سمك)(?!\p{L})/gu,blank);
+ const cross=[];let pos=0;
+ for(const s of low.split(/([.;؛])/)){const i=s.search(cue);if(i>=0)cross.push([pos+i,pos+s.length]);pos+=s.length}
+ const hits=[];
+ for(const a of A){
+  if(!mine.has(a[0]))continue;
+  let t=low;for(const x of list(a[5]))t=t.replace(re(norm(x)),blank);
+  for(const [terms,sure] of [[a[3],true],[a[4],false]])
+   for(const term of list(terms))
+    for(const m of t.matchAll(re(norm(term)))){
+     const x=cross.some(([s,e])=>m.index>=s&&m.index<e);
+     const i=map.findIndex(k=>k.b>m.index),j=map.findIndex(k=>k.b>=m.index+m[0].length);
+     const part=map.slice(i,j+1),s=part[0].s,e=part[part.length-1].e;
+     hits.push({s,e,name:a[0],read:part.some(k=>k.typo)?term:"",level:sure&&!x?"risk":"check",note:x?"cross":sure?"contains":"may"});
+    }
+ }
+ return hits;
+}
+let byOcr=false,mine=new Set(),lookup=false,src=null,st=["loading",""],lang=/^ar/i.test(navigator.language)?"ar":"en",fullList="",currentBarcode="";
+try{mine=new Set(JSON.parse(read("allergies")||"[]"));lang=read("lang")||lang}catch(e){}
+function save(k,v){
+ try{document.cookie=k+"="+encodeURIComponent(v)+"; max-age=31536000; SameSite=Lax"+(location.protocol=="https:"?"; Secure":"")}catch(e){}
+ try{localStorage.setItem(k,v)}catch(e){}
+}
+function read(k){
+ try{const m=document.cookie.match(new RegExp("(?:^|; )"+k+"=([^;]*)"));if(m)return decodeURIComponent(m[1])}catch(e){}
+ try{return localStorage.getItem(k)}catch(e){return null}
+}
+const name=id=>lang=="ar"?A.find(a=>a[0]==id)[2]:id;
+const say=(k,x="")=>{st=[k,x];$("status").textContent=(T[lang][k]||"")+x};
+const stale=()=>{$("result").hidden=true};
+const refreshAI=()=>setTimeout(updateAIButton);
+function addChip(a){
+ const b=document.createElement("button");b.dataset.id=a[0];b.dataset.e=a[1];b.textContent=name(a[0]);b.setAttribute("aria-pressed",mine.has(a[0]));
+ b.onclick=()=>{mine.has(a[0])?mine.delete(a[0]):mine.add(a[0]);refreshAI();b.setAttribute("aria-pressed",mine.has(a[0]));(fullList||$("text").value).trim()?check(true):stale();save("allergies",JSON.stringify([...mine]))};
+ $("chips").append(b);
+}
+A.forEach(addChip);
+const ALSO=["sugar,sucrose,glucose,fructose,dextrose,maltose,syrup,molasses,cane juice,سكر,سكريات,سكروز,جلوكوز,غلوكوز,فركتوز,دكستروز,عسل اسود,دبس,شربات",
+"honey,عسل","garlic,ثوم,توم","onion,بصل","tomato,tomatoes,طماطم","chocolate,cocoa,cacao,شوكولاتة,كاكاو","rice,رز,ارز",
+"potato,potatoes,بطاطس,بطاطا","chicken,poultry,دجاج,فراخ","beef,veal,لحم بقري,بتلو","pork,lard,bacon,ham,خنزير","gelatin,gelatine,e441,جيلاتين",
+"apple,تفاح","orange,برتقال","mango,مانجو,منجه,مانجا","dates,تمر,عجوة","pepper,paprika,chili,فلفل,شطة,بابريكا","cinnamon,قرفة",
+"yeast,خميرة","coffee,caffeine,قهوة,كافيين","salt,sodium,ملح,صوديوم","vanilla,vanillin,فانيليا,فانيلين","msg,monosodium glutamate,e621,جلوتامات"];
+function addOwn(w){
+ if(A.some(a=>a[0]==w))return;
+ const v=[w];
+ if(/ies$/.test(w))v.push(w.slice(0,-3)+"y");else if(/oes$/.test(w))v.push(w.slice(0,-2));else if(/[^s]s$/.test(w))v.push(w.slice(0,-1));
+ if(/[^aeiou]y$/.test(w))v.push(w.slice(0,-1)+"ies");
+ const group=ALSO.find(g=>list(g).map(norm).some(x=>x===w||(x.length>4&&dist(x,w)<2)));
+ if(group)v.push(...list(group).map(norm));
+ const a=[w,"",w,v.join(","),""];A.push(a);addChip(a);
+}
+const keep=()=>{save("allergies",JSON.stringify([...mine]));save("own",JSON.stringify(A.slice(N).map(a=>a[0])))};
+function ownList(){
+ $("ownList").textContent="";
+ for(const a of A.slice(N)){
+  const b=document.createElement("button");b.textContent=a[0];b.setAttribute("aria-label",T[lang].remove+" "+a[0]);
+  b.onclick=()=>{A.splice(A.indexOf(a),1);mine.delete(a[0]);refreshAI();[...$("chips").children].find(c=>c.dataset.id==a[0]).remove();keep();ownList();stale()};
+  $("ownList").append(b);
+ }
+}
+function add(){
+ refreshAI();const added=[],picked=[];VOCAB=new Set(BASE);
+ for(const part of $("own").value.split(/[,،;؛]/)){
+  const raw=norm(part).replace(/[^\p{L}\p{N}' ]/gu," ").replace(/\s+/g," ").trim();
+  const w=raw.replace(/(^| )ال(?=\p{L}{3})/gu,"$1");
+  if(w.length<2)continue;
+  const f=w.split(" ").map(fix).join(" ");
+  const found=A.slice(0,N).filter(a=>[a[0],a[2],...list(a[3])].map(norm).some(n=>[raw,w,f,f.replace(/s$/,"")].includes(n)));
+  for(const a of found){mine.add(a[0]);picked.push(name(a[0]))}
+  if(!found.length||f!=w){addOwn(w);mine.add(w);added.push(w)}
+ }
+ for(const b of $("chips").children)b.setAttribute("aria-pressed",mine.has(b.dataset.id));
+ $("ownMsg").textContent=[picked.length?T[lang].already+picked.join(lang==="ar"?"، ":", "):"",added.length?T[lang].added+added.join(lang==="ar"?"، ":", "):""].filter(Boolean).join(". ");
+ $("own").value="";keep();ownList();stale();
+}
+try{JSON.parse(read("own")||"[]").forEach(addOwn)}catch(e){}
+for(const id of mine)if(!A.some(a=>a[0]==id))mine.delete(id);
+$("addBtn").onclick=add;
+$("own").onkeydown=e=>{if(e.key=="Enter")add()};
+$("otherBtn").onclick=()=>{const o=$("otherBox").hidden;$("otherBox").hidden=!o;$("otherBtn").setAttribute("aria-expanded",o);if(o)$("own").focus()};
+function show(cls,title,msg){
+ const v=$("verdict");v.className=cls;v.textContent="";
+ const b=document.createElement("b");b.textContent=title;v.append(b,msg);
+}
+function stripAr(s){
+ return String(s||"").replace(/[ ]{2,}/g," ").replace(/[ \t]*\n[ \t]*/g,"\n").trim();
+}
+function fillAllergyBox(text){
+ const hits=text&&mine.size?scan(text):[];
+ const groups=new Map();
+ for(const h of hits){
+  const key=h.name+"|"+h.note;
+  if(!groups.has(key))groups.set(key,{name:h.name,note:h.note,bits:new Set()});
+  const snippet=String(text.slice(h.s,h.e)).replace(/\s+/g," ").trim();
+  if(snippet)groups.get(key).bits.add(snippet);
+ }
+ const lines=[];
+ for(const g of groups.values()){
+  const note=g.note=="cross"?T[lang].cross:g.note=="may"?T[lang].may:T[lang].contains;
+  const who=A.some(a=>a[0]===g.name)?name(g.name):g.name;
+  for(const bit of (g.bits.size?[...g.bits]:[who])){
+   lines.push(who+": “"+bit+"” ("+note+")");
+  }
+ }
+ $("text").value=lines.join("\n")||(text&&mine.size?T[lang].noneMatches:"");
+}
+function check(quiet){
+ const t=T[lang],baseText=String(fullList||"").trim()||$("text").value.trim(),aiText=String(src?.aiText||"").trim(),text=[baseText,aiText].filter(Boolean).join("\n");
+ $("result").hidden=false;$("why").textContent="";$("label").textContent="";
+ if(!mine.size){$("text").value="";return show("check",t.pick,t.pickM)}
+ if(!/\p{L}{2}/u.test(text))return show("check",t.nothing,t.nothingM);
+ const baseHits=baseText?scan(baseText):[],aiHits=aiText?scan(aiText):[],hits=[...baseHits,...aiHits],unclear=text.includes("[?]");
+ const lacks=(a,inText,inTerm)=>inText.test(text)&&!list(a[3]).some(y=>inTerm.test(y));
+ const blind=A.slice(N).filter(a=>mine.has(a[0])&&!hits.some(h=>h.name==a[0])&&(lacks(a,/[\u0621-\u064A]/,/[\u0621-\u064A]/)||lacks(a,/[a-z]{3}/i,/[a-z]/i))).map(a=>a[0]);
+ if(baseHits.some(h=>h.level=="risk")&&src?.trusted&&src?.barcodeVerified)show("risk",t.risk,t.riskM);
+ else if(baseHits.some(h=>h.level=="risk")&&src?.unverifiedOnline)show("check",t.check,t.onlineCheck);
+ else if(aiHits.some(h=>h.level=="risk"))show("check",t.check,t.onlineCheck);
+ else if(baseHits.some(h=>h.level=="risk"))show("risk",t.risk,t.riskM);
+ else if(hits.length||unclear)show("check",t.check,t.checkM+(unclear?t.unread:""));
+ else if(blind.length)show("check",t.cant,blind.join(lang=="ar"?"، ":", ")+": "+t.addName);
+ else if(lookup&&src?.foreign)show("check",t.check,t.foreign);
+ else if(lookup&&src?.sourceConflict)show("check",t.check,t.conflict);
+ else if(lookup&&src?.complete&&src?.trusted&&src?.barcodeVerified&&src?.sourceCount>=2)show("ok",t.ok,t.okM);
+ else if(lookup&&src?.complete&&src?.trusted&&src?.barcodeVerified&&src?.sourceCount===1)show("possible",t.possibleSafe,t.possibleSafeM);
+ else if(lookup)show("check",t.pack,t.packM);
+ else if(byOcr)show("check",t.check,t.ocrM);
+ else show("check",t.manualCheck,t.manualCheckM);
+ const yes=[...new Set(hits.filter(h=>h.level=="risk").map(h=>A.some(a=>a[0]===h.name)?name(h.name):h.name))];
+ const sep=lang=="ar"?"، ":", ";
+ let answer="";
+ if(yes.length)answer=(lang=="ar"?"نعم — يحتوي على: ":"Yes — it contains: ")+yes.join(sep);
+ else if(String(fullList||"").trim()&&!hits.length&&!unclear&&!blind.length&&!(lookup&&(src?.foreign||src?.sourceConflict)))answer=(lang=="ar"?"لا — لم يتم العثور على حساسيتك في النص المقروء: ":"NO — your selected allergies were not found in the readable ingredient text: ")+[...mine].map(name).join(sep);
+ if(answer){const h=document.createElement("strong");h.style.display="block";h.textContent=answer;$("verdict").prepend(h);}
+ hits.sort((a,b)=>a.s-b.s||(a.level=="risk"?-1:1));
+ const seen=new Set();
+ const useful=new Set(hits.filter(h=>/[\p{L}]/u.test(text.slice(h.s,h.e))).map(h=>h.name+"|"+h.note));
+ for(const h of hits){
+  let bit=String(text.slice(h.s,h.e)).replace(/\s+/g," ").trim();
+  const key=h.name+"|"+h.note;
+  if(!bit){if(useful.has(key))continue;bit=name(h.name)}
+  const read=/[A-Za-z]/.test(h.read||"")&&h.read.toLowerCase()!==bit.toLowerCase()?" ("+t.readAs+" “"+h.read+"”)":"";
+  const allergyName=A.some(a=>a[0]===h.name)?name(h.name):h.name;
+  const k=allergyName+": “"+bit+"”"+read+" – "+t[h.note];
+  if(seen.has(k))continue;seen.add(k);const li=document.createElement("li");li.textContent=k;$("why").append(li);
+ }
+ fillAllergyBox(text);
+ if(quiet!==true){record($("verdict").className);$("verdict").scrollIntoView({block:innerWidth>=900?"nearest":"start"})}
+}
+function showSource(){
+ const p=$("source");p.hidden=!src;if(!src){updateAIButton();return;}
+ const t=T[lang],l=document.createElement("a");l.href=src.url;l.textContent=src.missing?t.web:t.source;l.target="_blank";l.rel="noopener";l.style.color="inherit";
+ const localSource=n=>n==="Open Food Facts"?t.offName:n==="USDA FoodData Central"?t.usdaName:n;
+ p.textContent=src.missing?(src.down?.length&&!src.sourcesChecked?.length?"":t.notFound)+src.name+". ":t.found+src.name+". "+t.match+" ";p.append(l);
+ if(src.sourcesChecked?.length){const row=document.createElement("span");row.textContent="\n"+t.dbs+": "+src.sourcesChecked.map(localSource).join(lang==="ar"?"، ":", ");p.append(row)}
+ if(src.down?.length){const row=document.createElement("strong");row.style.display="block";row.textContent=t.noReply+": "+src.down.map(localSource).join(lang==="ar"?"، ":", ")+". "+t.noReplyTip;p.append(row)}
+ if(src.egyptGS1){const row=document.createElement("div");row.textContent=t.egyptPrefix;p.append(row)}
+ if(src.sources?.length){
+  const row=document.createElement("span");row.textContent="\n"+t.foundIn+": ";
+  src.sources.forEach((item,i)=>{if(i)row.append(document.createTextNode(lang==="ar"?"، ":", "));const a=document.createElement("a");a.href=item.url;a.textContent=localSource(item.name);a.target="_blank";a.rel="noopener";a.style.color="inherit";row.append(a)});
+  p.append(row);
+ }
+ if(src.extraLinks?.length){
+  const row=document.createElement("div");row.style.cssText="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px";
+  for(const item of src.extraLinks){const a=document.createElement("a");a.href=item.url;a.textContent=item.name;a.target="_blank";a.rel="noopener";a.style.cssText="display:inline-block;padding:5px 8px;border:1px solid currentColor;border-radius:4px";row.append(a)}
+  p.append(row);
+ }
+ if(src.img){const i=new Image();i.src=src.img;i.alt="";i.style.cssText="display:block;max-width:110px;border-radius:12px;margin-bottom:8px";p.prepend(i)}
+ updateAIButton();
+}
+function setLang(l){
+ lang=T[l]?l:"en";const h=document.documentElement;h.lang=lang;h.dir=lang=="ar"?"rtl":"ltr";document.title=T[lang].title;
+ for(const e of document.querySelectorAll("[data-i]"))e.textContent=T[lang][e.dataset.i];
+ for(const b of document.querySelectorAll("[data-l]"))b.setAttribute("aria-pressed",b.dataset.l==lang);
+ for(const b of $("chips").children)b.textContent=name(b.dataset.id);
+ $("text").readOnly=true;$("text").dir="auto";$("text").placeholder=T[lang].ph;$("text").setAttribute("aria-label",T[lang].allergyMatches);
+ $("own").placeholder=T[lang].ownPh;$("own").setAttribute("aria-label",T[lang].other);$("ownMsg").textContent="";ownList();
+ say(...st);showSource();showHist();if(!$("result").hidden)check(true);
+}
+let hist=null;
+try{hist=JSON.parse(localStorage.getItem("history"))}catch(e){}
+if(!Array.isArray(hist))try{hist=JSON.parse(read("history")||"[]")}catch(e){hist=[]}
+function saveHist(){
+ try{localStorage.setItem("history",JSON.stringify(hist))}catch(e){}
+ const short=[];
+ for(const h of hist){
+  const c={...h,x:h.x.length>60?h.x.slice(0,60)+" [?]":h.x};
+  if(encodeURIComponent(JSON.stringify([...short,c])).length>2500)break;
+  short.push(c);
+ }
+ try{document.cookie="history="+encodeURIComponent(JSON.stringify(short))+"; max-age="+(short.length?31536000:0)+"; SameSite=Lax"+(location.protocol=="https:"?"; Secure":"")}catch(e){}
+}
+function record(v){
+ const text=(fullList||$("text").value).trim(),x=text.length>1500?text.slice(0,1500)+" [?]":text;
+ hist=[{t:Date.now(),v,x,a:[...mine],f:byOcr?"o":lookup?"l":""},...hist.filter(h=>h.x!==x)].slice(0,20);
+ saveHist();showHist();
+}
+function showHist(){
+ const t=T[lang];
+ $("histBox").hidden=!hist.length;$("hist").textContent="";
+ for(const h of hist){
+  const b=document.createElement("button");b.className="h-"+h.v;
+  const when=new Date(h.t).toLocaleString(lang=="ar"?"ar-EG":"en-GB",{dateStyle:"medium",timeStyle:"short"});
+  b.textContent=t[h.v]+" – "+when+"\n"+String(h.x).replace(/\s+/g," ").slice(0,70)+"\n"+h.a.map(id=>A.some(a=>a[0]==id)?name(id):id).join(lang==="ar"?"، ":", ");
+  b.onclick=()=>{if($("go").disabled)return;fullList=h.x;byOcr=h.f=="o";lookup=h.f=="l";src=null;showSource();check()};
+  $("hist").append(b);
+ }
+}
+$("clearHist").onclick=()=>{if(confirm(T[lang].clearQ)){hist=[];saveHist();showHist()}};
+$("text").onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key=="Enter"&&!$("go").disabled)check()};
+for(const b of document.querySelectorAll("[data-l]"))b.onclick=()=>{setLang(b.dataset.l);save("lang",lang)};
+setLang(lang);
+$("go").onclick=check;
+$("text").oninput=()=>{stale();if(!$("text").value.trim()){fullList="";lookup=false;byOcr=false;src=null;showSource()}};
+const CDN="https://cdn.jsdelivr.net/npm/";
+const load=u=>new Promise((ok,no)=>{const t=document.createElement("script");t.src=CDN+u;t.onload=ok;t.onerror=()=>{t.remove();no()};document.head.append(t)});
+async function sharpen(blob){
+ const img=await createImageBitmap(blob),k=Math.max(1,Math.min(2.5,2200/Math.max(img.width,img.height)));
+ const c=document.createElement("canvas"),W=c.width=Math.round(img.width*k),H=c.height=Math.round(img.height*k),g=c.getContext("2d");
+ g.drawImage(img,0,0,W,H);
+ const d=g.getImageData(0,0,W,H),p=d.data,y=new Uint8Array(W*H),S=new Float64Array((W+1)*(H+1));
+ let sum=0;for(let i=0;i<y.length;i++){y[i]=.299*p[i*4]+.587*p[i*4+1]+.114*p[i*4+2];sum+=y[i]}
+ if(sum/y.length<110)for(let i=0;i<y.length;i++)y[i]=255-y[i];
+ for(let j=0;j<H;j++){let row=0;for(let i=0;i<W;i++){row+=y[j*W+i];S[(j+1)*(W+1)+i+1]=S[j*(W+1)+i+1]+row}}
+ const R=Math.max(10,W/60|0);
+ for(let j=0;j<H;j++)for(let i=0;i<W;i++){
+  const a=Math.max(0,i-R),b=Math.min(W,i+R+1),t=Math.max(0,j-R),u=Math.min(H,j+R+1);
+  const mean=(S[u*(W+1)+b]-S[t*(W+1)+b]-S[u*(W+1)+a]+S[t*(W+1)+a])/((b-a)*(u-t));
+  p.fill(y[j*W+i]<mean*.85?0:255,(j*W+i)*4,(j*W+i)*4+3);
+ }
+ g.putImageData(d,0,0);return c;
+}
+async function readFree(blob){
+ if(!window.Tesseract)await load("tesseract.js@5.1.1/dist/tesseract.min.js");
+ const w=await Tesseract.createWorker("eng",1,{logger:m=>{if(m.status=="recognizing text")say("reading"," "+Math.round(m.progress*100)+"%")}});
+ const sharp=await sharpen(blob),kept=[],raw=[];
+ try{
+  for(const [code,script] of [["eng",/[a-z]/gi],["ara",/[\u0621-\u064A]/g]]){
+   if(code!="eng")await w.reinitialize(code);
+   let best={score:0,text:""};
+   for(const img of [blob,sharp]){
+    if(best.score>40)break;
+    const d=(await w.recognize(img,{tessedit_pageseg_mode:"6"})).data;raw.push(d.text);
+    // Keep lower-confidence ingredient lines too; package text is often small or curved.
+    const text=d.lines.filter(l=>l.confidence>18&&(l.text.match(script)||[]).length>0).map(l=>l.text.trim()).join("\n");
+    const score=(text.match(/\p{L}{2,}/gu)||[]).reduce((n,x)=>n+(known(norm(x))?5:1),0)+Math.min(text.length/80,8);
+    if(score>best.score)best={score,text};
+   }
+   kept.push(best.text);
+  }
+ }finally{await w.terminate()}
+ let text=kept.filter(Boolean).join("\n");
+ const all=raw.join("\n"),seen=new Set(scan(text).map(h=>h.name));
+ const extra=scan(all).filter(h=>!seen.has(h.name)).map(h=>h.read||all.slice(h.s,h.e));
+ if(extra.length)text+="\n[?] "+[...new Set(extra)].join(", ");
+ return text;
+}
+async function readOnPhone(blob){
+ say("reading");
+ const text=await readFree(blob);
+ if(/UNREADABLE/.test(text)||!/\p{L}{3}/u.test(text))return say("unreadable");
+ byOcr=true;fullList=text;say("compare");
+}
+const USDA_KEY="DEMO_KEY";
+let stream=null,reader=null,scanning=false;
+function stopCam(){
+ scanning=false;reader?.reset();reader=null;stream?.getTracks().forEach(t=>t.stop());stream=null;
+ $("video").srcObject=null;$("cam").hidden=true;
+}
+async function openCam(){
+ $("cam").hidden=false;scanning=true;$("code").value="";$("camMsg").textContent="";
+ const v=$("video"),opts={video:{facingMode:"environment",width:{ideal:1280}}};
+ const hit=c=>{if(!scanning)return;navigator.vibrate?.(80);stopCam();findAndAsk(c)};
+ try{
+  if("BarcodeDetector" in window&&(await BarcodeDetector.getSupportedFormats()).includes("ean_13")){
+   const det=new BarcodeDetector({formats:["ean_13","ean_8","upc_a","upc_e"]});
+   const got=await navigator.mediaDevices.getUserMedia(opts);
+   if(!scanning)return got.getTracks().forEach(t=>t.stop());
+   stream=got;v.srcObject=got;await v.play();
+   const tick=async()=>{if(!scanning)return;const f=await det.detect(v).catch(()=>[]);f[0]?hit(f[0].rawValue):setTimeout(tick,120)};
+   tick();
+  }else{
+   if(!window.ZXing)await load("@zxing/library@0.21.3/umd/index.min.js");
+   if(!scanning)return;
+   const rd=reader=new ZXing.BrowserMultiFormatReader(null,150);
+   await rd.decodeFromConstraints(opts,v,x=>{if(x)hit(x.getText())});
+   if(!scanning)rd.reset();
+  }
+ }catch(e){$("camMsg").textContent=T[lang].noCam}
+}
+async function fromOFF(code){
+ const j=await getJSON("https://world.openfoodfacts.org/api/v2/product/"+encodeURIComponent(code)+".json?fields=code,status,product_name,product_name_en,product_name_ar,brands,image_front_small_url,ingredients_text,ingredients_text_en,ingredients_text_ar,lang,ingredients_tags,allergens_tags,traces_tags,nutriments");
+ const p=j?.product;
+ if(j?.status!==1||!p)return null;
+ const tags=(l,a)=>a?.length?". "+l+": "+a.map(t=>String(t).replace(/^\w+:/,"").replace(/-/g," ")).join(", "):"";
+ const own=lang==="ar"?(p.ingredients_text_ar||p.ingredients_text_en):(p.ingredients_text_en||p.ingredients_text_ar),ing=own||p.ingredients_text||"";
+ const title=(lang=="ar"&&p.product_name_ar)||p.product_name_en||p.product_name;
+ const sg=p.nutriments?.sugars_100g;
+ const text=ing+(own?"":tags(T[lang].ingredientsFrom,p.ingredients_tags?.filter(x=>String(x).startsWith(lang==="ar"?"ar:":"en:"))))+tags(T[lang].containsLabel,p.allergens_tags)+tags(T[lang].mayContainLabel,p.traces_tags);
+ return {full:!!ing,text,foreign:!own&&!!ing&&! ["en","ar"].includes(p.lang),
+  name:[p.brands,title].filter(Boolean).join(" ")||code,enName:[p.brands,p.product_name_en||p.product_name||""].filter(Boolean).join(" ").trim()||code,
+  img:p.image_front_small_url,url:"https://world.openfoodfacts.org/product/"+code,
+  complete:!!ing,trusted:!!ing,barcodeVerified:true,sourceType:"Open Food Facts",
+  sources:[{name:"Open Food Facts",url:"https://world.openfoodfacts.org/product/"+code}],
+  productCode:String(p.code||code),ingredientText:ing};
+}
+async function fromUSDA(code){
+ const j=await getJSON("https://api.nal.usda.gov/fdc/v1/foods/search?dataType=Branded&pageSize=10&api_key="+encodeURIComponent(USDA_KEY)+"&query="+encodeURIComponent(code));
+ const bare=c=>String(c||"").replace(/^0+/,"")||"0";
+ const f=(j.foods||[]).find(f=>bare(f.gtinUpc)===bare(code));
+ if(!f?.ingredients)return null;
+ const en=((f.brandOwner||f.brandName||"")+" "+(f.description||"")).trim();
+ const url="https://fdc.nal.usda.gov/food-details/"+f.fdcId+"/nutrients";
+ return {full:true,text:f.ingredients,name:en||code,enName:en||code,url,complete:true,trusted:true,barcodeVerified:true,
+  sourceType:"USDA FoodData Central",sources:[{name:"USDA FoodData Central",url}],productCode:String(f.gtinUpc||code),ingredientText:f.ingredients};
+}
+function looksLikeList(s){
+ const text=String(s||"");
+ const commas=(text.match(/[,،;؛]/g)||[]).length;
+ const words=text.match(/[\p{L}]{3,}/gu)||[];
+ return commas>=2&&words.length>=4;
+}
+function pullIngredients(blob){
+ const m=String(blob||"").match(/ingredients?\s*[:\-–]\s*([\s\S]{12,1500})/i);
+ return m?m[1].split(/\n\n/)[0].replace(/\s+/g," ").trim():"";
+}
+function tagLine(label,a){
+ return a?.length?". "+label+": "+a.map(t=>String(t).replace(/^\w+:/,"").replace(/-/g," ")).join(", "):"";
+}
+async function getJSON(url){
+ const opt={};
+ try{if(AbortSignal.timeout)opt.signal=AbortSignal.timeout(15000)}catch(e){}
+ const res=await fetch(url,opt);
+ if(!res.ok)throw new Error(res.status);
+ return res.json();
+}
+const tokens=s=>new Set((norm(String(s||"")).toLowerCase().match(/[\p{L}\p{N}]{2,}/gu)||[]).filter(w=>!new Set(["and","the","with","from","food","product","من","في","على","او","و","ال","منتج","طعام"]).has(w)));
+function searchScore(query,title){
+ const q=tokens(query),t=tokens(title);if(!q.size||!t.size)return 0;
+ let hits=0;for(const w of q)if(t.has(w))hits++;
+ return hits/q.size;
+}
+async function searchIngredients(name){
+ const q=String(name||"").replace(/\s+/g," ").trim();
+ if(q.length<2)return null;
+ let best=null,bestScore=0;
+ const consider=(item,origin,url)=>{
+  const title=[item.brands,item.product_name_en,item.product_name_ar,item.product_name].filter(Boolean).join(" ");
+  const score=searchScore(q,title);
+  const ing=item.ingredients_text_ar||item.ingredients_text_en||item.ingredients_text||"";
+  if(score<0.5||!looksLikeList(ing))return;
+  if(score>bestScore){
+   bestScore=score;
+   best={text:ing+tagLine("Contains",item.allergens_tags)+tagLine("May contain",item.traces_tags),name:title||q,url,origin,unverifiedOnline:true};
+  }
+ };
+ const fields="code,product_name,product_name_en,product_name_ar,brands,ingredients_text,ingredients_text_en,ingredients_text_ar,allergens_tags,traces_tags,countries_tags";
+ const urls=[
+  "https://world.openfoodfacts.org/cgi/search.pl?search_terms="+encodeURIComponent(q)+"&tagtype_0=countries&tag_contains_0=contains&tag_0=Egypt&json=1&page_size=20&fields="+fields,
+  "https://world.openfoodfacts.org/cgi/search.pl?search_terms="+encodeURIComponent(q)+"&search_simple=1&action=process&json=1&page_size=20&fields="+fields
+ ];
+ await Promise.allSettled(urls.map(async(url,i)=>{
+  const j=await getJSON(url);
+  for(const item of j.products||[])consider(item,i===0?"Open Food Facts Egypt search":"Open Food Facts search",url);
+ }));
+ // USDA name search can add a candidate, but never upgrades it to a barcode-verified record.
+ try{
+  const j=await getJSON("https://api.nal.usda.gov/fdc/v1/foods/search?dataType=Branded&pageSize=10&api_key="+encodeURIComponent(USDA_KEY)+"&query="+encodeURIComponent(q));
+  for(const f of j.foods||[]){
+   const title=((f.brandOwner||f.brandName||"")+" "+(f.description||"")).trim();
+   const score=searchScore(q,title);
+   if(score>=0.5&&looksLikeList(f.ingredients||"")&&score>bestScore){
+    bestScore=score;best={text:f.ingredients,name:title,url:"https://fdc.nal.usda.gov/food-details/"+f.fdcId+"/nutrients",origin:"USDA name search",unverifiedOnline:true};
+   }
+  }
+ }catch(e){}
+ return best;
+}
+function compareIngredientLists(a,b){
+ const words=x=>tokens(x);
+ const A=words(a),B=words(b);if(!A.size||!B.size)return false;
+ let shared=0;for(const w of A)if(B.has(w))shared++;
+ const overlap=shared/Math.min(A.size,B.size);
+ return overlap>=0.45;
+}
+function compareProductNames(a,b){
+ const words=x=>tokens(x);
+ const A=words(a),B=words(b);if(!A.size||!B.size)return true;
+ let shared=0;for(const w of A)if(B.has(w))shared++;
+ return shared>0;
+}
+const digits=s=>String(s||"").replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/\D/g,"");
+const sameGTIN=(a,b)=>{const clean=x=>digits(x).replace(/^0+/,"")||"0";return clean(a)===clean(b)};
+const aiProduct=()=>src?.name&&src.name!==currentBarcode?src.name:currentBarcode;
+// Names go into the question exactly as stored: no spelling correction.
+function aiModeURL(){
+ const allergy=[...mine].map(name).join(lang==="ar"?"، ":", ");
+ const q=lang==="ar"
+  ?'هل يحتوي "'+aiProduct()+'" على "'+allergy+'"؟'
+  :'does "'+aiProduct()+'" contain "'+allergy+'"?';
+ return "https://www.google.com/search?udm=50&q="+encodeURIComponent(q);
+}
+function updateAIButton(){
+ const b=$("aiModeBtn");if(!b)return;
+ b.hidden=!(currentBarcode&&src&&mine.size);
+ if(b.hidden){b.removeAttribute("href");return;}
+ b.href=aiModeURL();
+ b.textContent=T[lang].aiModeQuestion.replace("{product}",()=>aiProduct()).replace("{allergies}",()=>[...mine].map(name).join(lang==="ar"?"، ":", "));
+}
+// The tab has to open during the click, or the popup blocker stops it.
+function openAITab(){
+ const tab=window.open("","_blank");
+ if(tab){tab.opener=null;tab.document.body.textContent=T[lang].aiModeBusy;}
+ return tab;
+}
+function enterAI(tab){
+ updateAIButton();
+ if(!mine.size){tab?.close();say("pickM");return;}
+ const url=aiModeURL();
+ if(tab){if(!tab.closed)tab.location.replace(url);return;}
+ // Camera scans have no click to use, so fall back to this tab.
+ const w=window.open(url,"_blank");
+ if(w)w.opener=null;else if(window===top)location.assign(url);
+}
+function searchLinks(code,name=""){
+ const q=[code,name,"ingredients ingredients list مكونات المنتج"].filter(Boolean).join(" ");
+ const eg=[code,name,"مكونات","المكونات"].filter(Boolean).join(" ");
+ return [
+  {name:T[lang].googleEgypt,url:"https://www.google.com.eg/search?q="+encodeURIComponent(eg)},
+  {name:T[lang].bingSearch,url:"https://www.bing.com/search?q="+encodeURIComponent(q)}
+ ];
+}
+async function searchOFFBarcode(code){
+ const fields="code,product_name,product_name_en,product_name_ar,brands,image_front_small_url,ingredients_text,ingredients_text_en,ingredients_text_ar,lang,ingredients_tags,allergens_tags,traces_tags";
+ const urls=[
+  "https://world.openfoodfacts.org/cgi/search.pl?search_terms="+encodeURIComponent(code)+"&json=1&page_size=20&fields="+fields,
+  "https://world.openfoodfacts.org/cgi/search.pl?search_terms="+encodeURIComponent(code)+"&tagtype_0=countries&tag_contains_0=contains&tag_0=Egypt&json=1&page_size=20&fields="+fields
+ ];
+ for(const url of urls){
+  try{
+   const data=await getJSON(url);
+   const p=(data.products||[]).find(x=>sameGTIN(x.code,code));
+   if(!p)continue;
+   const ing=p.ingredients_text_ar||p.ingredients_text_en||p.ingredients_text||"";
+   if(!ing)continue;
+   const title=(lang==="ar"&&p.product_name_ar)||p.product_name_en||p.product_name||code;
+   const link="https://world.openfoodfacts.org/product/"+encodeURIComponent(p.code||code);
+   return {full:true,text:ing+tagLine(T[lang].containsLabel,p.allergens_tags)+tagLine(T[lang].mayContainLabel,p.traces_tags),
+    name:[p.brands,title].filter(Boolean).join(" ")||code,enName:[p.brands,p.product_name_en||p.product_name||""].filter(Boolean).join(" ").trim()||code,
+    img:p.image_front_small_url,url:link,complete:true,trusted:true,barcodeVerified:true,sourceCount:1,sourceType:"Open Food Facts",
+    sources:[{name:"Open Food Facts",url:link}],productCode:String(p.code||code),ingredientText:ing};
+  }catch(e){}
+ }
+ return null;
+}
+let ask=null; // set at startup when Claude web search is available
+async function claudeSearch(code,known){
+ say("searching",known||code);
+ const r=await ask.json('Search the web for the ingredient list of the food product with barcode '+code+(known?' ("'+known+'")':'')+'. Reply with only JSON: {"found":boolean,"product_name":string,"ingredients":string,"url":string}. found is true only if a source shows the ingredient list for this exact product, not another flavour or size. Copy the ingredients and any contains or may contain statements exactly as published, in Arabic or English; translate to English only if in neither. Never guess or answer from memory. url is the page you read.',{webSearch:true,cache:false});
+ if(r?.found!==true||!String(r.ingredients||"").trim()||!/^https:\/\//.test(r.url))return null;
+ return {text:String(r.ingredients),name:String(r.product_name||known||code),url:r.url,full:true,complete:true,trusted:false,barcodeVerified:false,sourceCount:0,sourceConflict:false,unverifiedOnline:true};
+}
+async function find(raw){
+ const code=digits(raw);
+ if(code.length<8)return say("unknown");
+ currentBarcode=code;
+ const lock=on=>{for(const i of ["photo","itemBtn","go","text"])$(i).disabled=on};
+ stale();fullList="";$("text").value="";src=null;showSource();lookup=false;byOcr=false;lock(true);say("searching",code);
+ const codes=[...new Set([code,code.length===12?"0"+code:code,code.length===13&&code.startsWith("0")?code.slice(1):code])];
+ const names={off:"Open Food Facts",usda:"USDA FoodData Central"};
+ // A 404 means the database answered "no such product". Any other error means it did not answer.
+ const errored=new Set(),noAnswer=id=>e=>{if(e?.message!=="404")errored.add(id);return null};
+ const requests=await Promise.allSettled([
+  Promise.all(codes.map(c=>fromOFF(c).catch(noAnswer("off")))),
+  Promise.all(codes.map(c=>fromUSDA(c).catch(noAnswer("usda"))))
+ ]);
+ const offRows=requests[0].status==="fulfilled"?requests[0].value.filter(Boolean):[];
+ const usdaRows=requests[1].status==="fulfilled"?requests[1].value.filter(Boolean):[];
+ const off=offRows.sort((a,b)=>(b.complete?1:0)-(a.complete?1:0))[0]||null;
+ const usda=usdaRows.sort((a,b)=>(b.complete?1:0)-(a.complete?1:0))[0]||null;
+ const down=[errored.has("off")&&!off&&names.off,errored.has("usda")&&!usda&&names.usda].filter(Boolean);
+ const checked=[names.off,names.usda].filter(n=>!down.includes(n)),failed=!checked.length;
+ const exact=[off,usda].filter(Boolean);
+ let p=null;
+ if(exact.length){
+  const data=[...new Map(exact.filter(x=>x.complete&&x.ingredientText).map(x=>[x.sourceType,x])).values()];
+  const selected=data[0]||exact[0];
+  const sourceConflict=data.length>1&&(
+   !compareProductNames(data[0].enName||data[0].name,data[1].enName||data[1].name)||
+   !compareIngredientLists(data[0].ingredientText,data[1].ingredientText)
+  );
+  const mergedText=data.length>1?data.map((x,i)=>T[lang].ingredientsFrom+" "+(x.sourceType||"database "+(i+1))+": "+x.ingredientText).join("\n"):selected.text;
+  const records=[...new Map(exact.map(x=>[x.sourceType,{name:x.sourceType,url:x.url}])).values()];
+  p={...selected,name:off?.name||usda?.name||selected.name,enName:off?.enName||usda?.enName||selected.enName,
+   img:off?.img||null,text:data.length?mergedText:selected.text,full:data.length>0,complete:data.length>0,
+   trusted:data.length>0,barcodeVerified:true,sourceCount:data.length,sourceConflict,
+   sources:records,sourcesChecked:checked,sourceType:records.map(x=>x.name).join(" + ")};
+ }
+ let known=(p?.enName&&p.enName!==code?p.enName:p?.name)||"";
+ // Search the OFF catalog by barcode too; only accept a returned product whose GTIN matches.
+ if(!p?.text){
+  try{const byCode=await searchOFFBarcode(code);if(byCode){p={...(p||{}),...byCode,sourcesChecked:checked};known=byCode.enName||byCode.name||known;}}catch(e){}
+ }
+ // Egyptian product name search uses both scripts and gives Egyptian Open Food Facts records priority.
+ if(known&&!(p?.full&&p?.text)){
+  say("searching",known);
+  try{
+   const web=await searchIngredients(known);
+   if(web){p={...p,...web,text:[p?.text,web.text].filter(Boolean).join("\n"),full:true,complete:true,trusted:false,barcodeVerified:false,sourceCount:0,sourceConflict:false,sources:p?.sources||[],sourcesChecked:checked,url:web.url||p?.url,unverifiedOnline:true};}
+  }catch(e){}
+ }
+ if(ask&&!(p?.full&&p?.text)){
+  try{const w=await claudeSearch(code,known);if(w){p={...(p||{}),...w,sourcesChecked:checked};known=w.name;}}catch(e){}
+ }
+ lock(false);
+ const extra=searchLinks(code,known);
+ if(!p&&failed){
+  src={missing:true,name:known||code,url:extra[0].url,sourcesChecked:checked,down,extraLinks:extra};
+  showSource();return say("fail");
+ }
+ src=p||{missing:true,name:known||code,url:extra[0].url,sourcesChecked:checked,extraLinks:extra};
+ src.down=down;
+ if(String(code).startsWith("622"))src.egyptGS1=true;
+ if(p){
+  src.extraLinks=[...(p.extraLinks||[]),...extra];
+  if(!p.complete||!p.text){src={...src,missing:true,name:known||p.name||code,url:extra[0].url};}
+ }
+ showSource();$("source").scrollIntoView({block:"center"});
+ if(!p?.complete||!p?.text){
+  const t=T[lang];$("result").hidden=false;$("why").textContent=$("label").textContent="";
+  show("check",t.cant,p?t.noIng:t.noList);
+  const b=document.createElement("button");b.textContent=t.shoot;b.style.cssText="display:block;margin-top:12px;background:#fff;color:#14201c";b.onclick=()=>$("photo").click();
+  $("verdict").append(b);$("verdict").scrollIntoView({block:"center"});
+  return say(p?"noIng":"noList");
+ }
+ lookup=true;fullList=p.text;say(p.trusted&&p.barcodeVerified?"fromBarcode":"fromWeb");check();
+}
+$("itemBtn").onclick=openCam;
+$("closeCam").onclick=stopCam;
+async function findAndAsk(raw,tab){
+ if(digits(raw).length<8)return find(raw);
+ try{await find(raw)}catch(e){say("fail")}
+ enterAI(tab);
+}
+const typed=()=>{const c=$("code").value;stopCam();findAndAsk(c,mine.size&&digits(c).length>=8?openAITab():null)};
+$("findBtn").onclick=typed;
+$("code").onkeydown=e=>{if(e.key=="Enter")typed()};
+document.addEventListener("keydown",e=>{if(e.key=="Escape"&&scanning)stopCam()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&scanning)stopCam()});
+function showWords(){
+ const ar=lang=="ar";
+ $("words").textContent=A.filter(a=>mine.has(a[0])).map(a=>name(a[0])+": "+[...new Set((a[3]+","+a[4]).split(",").filter(x=>x&&/[\u0600-\u06FF]/.test(x)==ar))].join(ar?"، ":", ")).join("\n")||T[lang].pickM;
+}
+$("wordsBox").ontoggle=showWords;
+document.addEventListener("click",()=>setTimeout(showWords));
+(async()=>{
+ let sample=null,limits={};
+ try{sample=await window.claude?.use("sample");if(sample)limits=await sample.limits()}catch(e){}
+ const ai=sample&&limits.images,web=ai&&limits.webSearch;
+ if(sample&&limits.webSearch)ask=sample;
+ $("photoBtn").hidden=false;say(ai?"sent":"local");
+ const shrink=async f=>{
+  const img=await createImageBitmap(f),k=Math.min(1,2000/Math.max(img.width,img.height)),c=document.createElement("canvas");
+  c.width=img.width*k;c.height=img.height*k;c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  return new Promise(r=>c.toBlob(r,"image/jpeg",.9));
+ };
+ const busy=on=>{for(const i of ["photo","itemBtn","go","text"])$(i).disabled=on;for(const b of $("chips").children)b.disabled=on};
+ function onPick(id,work){
+  $(id).onchange=async e=>{
+   const f=e.target.files[0];e.target.value="";if(!f)return;
+   stale();fullList="";$("text").value="";src=null;currentBarcode="";showSource();lookup=false;byOcr=false;busy(true);
+   try{await work(await shrink(f))}catch(err){say("fail")}
+   busy(false);if(fullList)check();
+  };
+ }
+ onPick("photo",async blob=>{
+  say("reading");
+  // Use image understanding when available, then run the app's allergy matcher.
+  if(ai){
+   try{
+    const selected=[...mine].map(name);
+    const out=await sample(
+     "Read this food package photo. Find the complete ingredient list AND every 'contains', 'may contain', allergy, warning, or cross-contact statement. Copy the text exactly in Arabic or English. Do not guess missing words; mark unreadable parts [?]. Then add a final line beginning SELECTED ALLERGY CHECK: and list which of these selected allergies are explicitly present in the printed ingredients or warnings: "+selected.join(", ")+". If none are explicitly present, write NONE FOUND. Do not say the product is safe. If the ingredient list is not visible/readable, output UNREADABLE.",
+     {images:[blob],cache:false}
+    );
+    const visionText=String(out?.text||"").trim();
+    if(visionText&&!/UNREADABLE/i.test(visionText)&&/\p{L}{2}/u.test(visionText)){
+     fullList=visionText+(out.truncated?" [?]":"");say("compare");return;
+    }
+   }catch(e){}
+  }
+  // Offline OCR fallback supports Arabic and English.
+  try{
+   await readOnPhone(blob);
+   if(fullList)return;
+  }catch(e){}
+  say("unreadable");
+ });
+})();
+</script></body></html>
