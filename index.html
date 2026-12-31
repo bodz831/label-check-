@@ -732,6 +732,35 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
   #paste{min-height:132px}
   #for,#for.none{margin-top:0}
 }
+@media (max-width:599.98px),(max-width:999.98px) and (hover:none),(max-width:999.98px) and (pointer:coarse){
+  :root{--t-spring:1.1s;--t-smooth:0.85s}
+  .bar{transition:box-shadow 0.51s}
+  .bar b{transition:opacity 0.42s,transform var(--t-smooth) var(--smooth)}
+  .lang::before{transition:transform var(--t-spring) var(--spring)}
+  .logo{animation:pop 1.36s var(--spring) backwards}
+  .logo .tick{animation:draw 0.85s 0.85s ease-out backwards}
+  .bar .logo{animation:none}
+  .bar .logo .tick{animation:none}
+  .demo span{animation:readword 1.7s calc(0.85s + var(--i)*0.65s) ease-in-out}
+  .demo em{animation:caught var(--t-spring) 2.46s var(--spring) backwards}
+  .demo i{animation:unfold 1.02s 3.23s var(--smooth) backwards}
+  h1,.demo{animation:rise 1.36s var(--smooth) backwards}
+  button,.btn{transition:transform var(--t-spring) var(--spring),background-color 0.42s,color 0.42s,opacity 0.42s,box-shadow 0.42s}
+  .chips button::after{transition:transform var(--t-spring) var(--spring),opacity 0.26s}
+  summary::after{transition:transform var(--t-spring) var(--spring)}
+  details::details-content{transition:height var(--t-smooth) var(--smooth),opacity 0.51s,content-visibility var(--t-smooth) allow-discrete}
+  #otherBtn::after{transition:transform var(--t-spring) var(--spring)}
+  #otherBox{animation:drop var(--t-smooth) var(--smooth)}
+  input:not([type=file]),textarea{transition:box-shadow 0.42s,background-color 0.42s}
+  #ownList button{animation:pop var(--t-spring) var(--spring)}
+  .btn svg .sweep{animation:sweep 5.78s ease-in-out infinite}
+  .btn svg .blink{animation:blink 8.67s ease-in-out infinite}
+  #source{animation:pop 1.02s var(--smooth)}
+  .ai-mode{transition:transform var(--t-spring) var(--spring)}
+  .panel.enter{animation:slide 0.85s var(--smooth)}
+  #tabs::before{transition:transform var(--t-spring) var(--spring)}
+  #tabs button[aria-selected=true] svg{animation:hop 1.02s var(--spring)}
+}
 /* Phone and small tablet: the features of the laptop version, made for a finger. The green band, the cards and the tab bar at the bottom stay as they were. */
 @media (max-width:599.98px),(max-width:999.98px) and (hover:none),(max-width:999.98px) and (pointer:coarse){
   :root{
@@ -741,22 +770,22 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
   }
   /* Light rays from the top left corner, over the green band and behind the page */
   html{background:var(--bg)}body{background:none}
-  body::before,header::before{content:"";position:fixed;z-index:-1;left:-4vmax;top:-5vmax;width:120vmax;height:120vmax;transform-origin:0 0;pointer-events:none;-webkit-mask:radial-gradient(circle 112vmax at 0 0,#000 8%,transparent 90%);mask:radial-gradient(circle 112vmax at 0 0,#000 8%,transparent 90%);animation:sway 18s ease-in-out infinite alternate}
+  body::before,header::before{content:"";position:fixed;z-index:-1;left:-4vmax;top:-5vmax;width:120vmax;height:120vmax;transform-origin:0 0;pointer-events:none;-webkit-mask:radial-gradient(circle 112vmax at 0 0,#000 8%,transparent 90%);mask:radial-gradient(circle 112vmax at 0 0,#000 8%,transparent 90%);animation:sway 30.6s ease-in-out infinite alternate}
   body::before{background:conic-gradient(from 90deg at 0 0,transparent 8deg,var(--ray) 14deg,transparent 21deg 31deg,var(--ray) 38deg,transparent 45deg 53deg,var(--ray) 60deg,transparent 67deg 73deg,var(--ray) 79deg,transparent 86deg)}
   header{position:relative;z-index:-1;isolation:isolate;overflow:hidden;overflow:clip}
   header::before{position:absolute;background:conic-gradient(from 90deg at 0 0,transparent 8deg,var(--band-ray) 14deg,transparent 21deg 31deg,var(--band-ray) 38deg,transparent 45deg 53deg,var(--band-ray) 60deg,transparent 67deg 73deg,var(--band-ray) 79deg,transparent 86deg)}
 
   /* The main buttons glow */
-  .scan #itemBtn:not(:disabled),#go:not(:disabled),#next,#again{box-shadow:0 0 0 1px rgba(215,250,102,.2),0 8px 28px -4px var(--glow-c);animation:breathe-glow 3.2s ease-in-out infinite}
+  .scan #itemBtn:not(:disabled),#go:not(:disabled),#next,#again{box-shadow:0 0 0 1px rgba(215,250,102,.2),0 8px 28px -4px var(--glow-c);animation:breathe-glow 5.44s ease-in-out infinite}
   #next:not([hidden]){display:block}
   #next{width:100%;min-height:56px;margin-top:14px;border-radius:999px;background:var(--act);color:var(--act-ink);font-size:1.0625rem;font-weight:650}
   /* The answer throws a shadow in its own color */
   #result:has(.risk){box-shadow:0 22px 44px -20px var(--red)}#result:has(.ok){box-shadow:0 22px 44px -20px var(--green)}#result:has(.check){box-shadow:0 22px 44px -20px #d99a10}#result:has(.possible){box-shadow:0 22px 44px -20px #c9ae5a}
 
   /* A card leans towards the finger that presses it, with a light under the finger */
-  .scan .btn,#answers li{transition:transform .45s cubic-bezier(.2,.9,.3,1),background-color .25s,box-shadow .25s}
-  .scan .btn.tilt{transform:perspective(520px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(.97);background-image:radial-gradient(circle 120px at var(--tx,50%) var(--ty,50%),rgba(255,255,255,.6),transparent);transition-duration:.14s}
-  #answers li.tilt{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(.985);background-image:radial-gradient(circle 160px at var(--tx,50%) var(--ty,50%),rgba(255,255,255,.14),transparent);transition-duration:.14s}
+  .scan .btn,#answers li{transition:transform 0.77s cubic-bezier(.3,.55,.25,1),background-color 0.42s,box-shadow 0.42s}
+  .scan .btn.tilt{transform:perspective(520px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(.97);background-image:radial-gradient(circle 120px at var(--tx,50%) var(--ty,50%),rgba(255,255,255,.6),transparent);transition-duration:0.24s}
+  #answers li.tilt{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(.985);background-image:radial-gradient(circle 160px at var(--tx,50%) var(--ty,50%),rgba(255,255,255,.14),transparent);transition-duration:0.24s}
 
   /* Typing part of an allergy's name offers the matching ones */
   #pick:not([hidden]){display:grid;gap:6px;margin-top:10px}
@@ -769,7 +798,7 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
   #more h3{margin:0;font-size:clamp(1.625rem,7.4vw,2.25rem);font-weight:750;line-height:1.25;letter-spacing:-.025em;text-wrap:balance}
   html[dir=rtl] #more h3{letter-spacing:0;line-height:1.45}
   :is(#hint,#toHist){display:flex;flex-direction:column;align-items:center;gap:4px;height:68px;margin:0 auto;padding:6px 20px;background:none!important;color:var(--soft);font-size:.9375rem;font-weight:600}
-  :is(#hint,#toHist)::after{content:"";width:10px;height:10px;border:solid var(--tint);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);animation:nod 1.8s ease-in-out infinite}
+  :is(#hint,#toHist)::after{content:"";width:10px;height:10px;border:solid var(--tint);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);animation:nod 3.06s ease-in-out infinite}
   #names,#last{display:grid;align-content:center;justify-items:center;min-height:calc(100svh - var(--bar-h) - var(--dock-h) - 8px)}
   #more .demo.big{display:block!important;width:auto;max-width:100%;margin:0;padding:0;background:none;color:var(--ink);font-size:clamp(2.25rem,11.5vw,4rem);font-weight:750;line-height:1.4;letter-spacing:-.03em;text-wrap:balance}
   html[dir=rtl] #more .demo.big{letter-spacing:0;line-height:1.6}
@@ -802,7 +831,7 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
   #again{min-height:56px;margin-top:8px;padding:0 32px;border-radius:999px;background:var(--act);color:var(--act-ink);font-size:1.0625rem;font-weight:650}
 
   /* Back to top, above the tab bar and out of the way of the check button */
-  #up{position:fixed;z-index:11;bottom:calc(var(--dock-h) + 16px);inset-inline-end:16px;display:grid;place-items:center;width:48px;height:48px;min-height:0;padding:0;border-radius:50%;background:var(--act);color:var(--act-ink);box-shadow:0 8px 28px -4px var(--glow-c);opacity:0;visibility:hidden;translate:0 16px;transition:opacity .25s,translate .25s,visibility 0s .25s,bottom .25s}
+  #up{position:fixed;z-index:11;bottom:calc(var(--dock-h) + 16px);inset-inline-end:16px;display:grid;place-items:center;width:48px;height:48px;min-height:0;padding:0;border-radius:50%;background:var(--act);color:var(--act-ink);box-shadow:0 8px 28px -4px var(--glow-c);opacity:0;visibility:hidden;translate:0 16px;transition:opacity 0.42s,translate 0.42s,visibility 0s 0.42s,bottom 0.42s}
   #up svg{width:24px;height:24px}
   #up span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   html.far #up{opacity:1;visibility:visible;translate:0 0;transition-delay:0s}
@@ -815,7 +844,7 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
   /* Holding a tab opens its menu */
   #tabs button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   #menu:not([hidden]){display:block}
-  #menu{position:fixed;z-index:13;bottom:calc(var(--dock-h) + 8px);left:0;width:min(270px,100vw - 24px);padding:8px;border-radius:24px;background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--hair),0 24px 60px -12px rgba(0,0,0,.5);transform-origin:50% 100%;animation:menu-up .22s cubic-bezier(.2,.9,.3,1)}
+  #menu{position:fixed;z-index:13;bottom:calc(var(--dock-h) + 8px);left:0;width:min(270px,100vw - 24px);padding:8px;border-radius:24px;background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--hair),0 24px 60px -12px rgba(0,0,0,.5);transform-origin:50% 100%;animation:menu-up 0.37s cubic-bezier(.3,.55,.25,1)}
   #menu p{padding:10px 14px;font-size:.9375rem;line-height:1.55;color:var(--soft)}
   #menu button{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:8px 14px;border-radius:16px;background:none;font-weight:600;line-height:1.4;text-align:start}
   #menu button:active{background:var(--fill)}
@@ -1920,14 +1949,19 @@ document.addEventListener("click",()=>setTimeout(showWords));
  // Changing language fades the page into its new direction.
  new MutationObserver(()=>{
   if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-  document.querySelector("main").animate([{opacity:0,transform:"scale(.985)"},{opacity:1,transform:"none"}],{duration:420,easing:"cubic-bezier(.25,.9,.3,1)"});
+  document.querySelector("main").animate([{opacity:0,transform:"scale(.985)"},{opacity:1,transform:"none"}],{duration:wide.matches?420:720,easing:"cubic-bezier(.25,.9,.3,1)"});
  }).observe(root,{attributes:true,attributeFilter:["lang"]});
  // Tabs: Profile, Scanner, History.
  const names=["profile","scanner","history"],left={};
+ // Phones move slower and softer than the laptop version.
+ const wide=matchMedia("(min-width:1000px),(min-width:600px) and (hover:hover) and (pointer:fine)"),
+  speed=(ms,more)=>wide.matches?{duration:ms,easing:"cubic-bezier(.2,.9,.3,1)",...more}:{duration:ms*1.75,easing:"cubic-bezier(.3,.55,.25,1)",...more};
+ // Moves the page to a place. The part about scrolling below replaces this with a slower glide for phones.
+ let travel=y=>scrollTo({top:y,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"instant":"smooth"});
  let now="";
  const chosen=()=>[...$("chips").children].filter(b=>b.getAttribute("aria-pressed")==="true").map(b=>b.textContent);
  function open(to,focus){
-  if(to===now)return scrollTo({top:0,behavior:"smooth"});
+  if(to===now)return travel(0);
   const step=names.indexOf(to)-names.indexOf(now),flip=root.dir==="rtl"?-1:1;
   if(now)left[now]=scrollY;
   for(const n of names){
@@ -1952,7 +1986,7 @@ document.addEventListener("click",()=>setTimeout(showWords));
    seen.unobserve(e.target);
    // On a phone the tab itself slides in, so only rows further down rise.
    if(calm.matches||(first&&!mouse.matches))continue;
-   e.target.animate([{opacity:0,translate:"0 30px"},{opacity:1,translate:"0 0"}],{duration:560,delay:Math.min(n++,12)*28,fill:"backwards",easing:"cubic-bezier(.2,.9,.3,1)"});
+   e.target.animate([{opacity:0,translate:"0 30px"},{opacity:1,translate:"0 0"}],speed(560,{delay:Math.min(n++,12)*(wide.matches?28:50),fill:"backwards"}));
   }
   first=false;
  });
@@ -2073,7 +2107,7 @@ document.addEventListener("click",()=>setTimeout(showWords));
  }
  const ease=()=>({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"instant":"smooth",block:"start"});
  
- $("again").addEventListener("click",()=>{scrollTo({top:0,behavior:ease().behavior});$("itemBtn").focus({preventScroll:true})});
+ $("again").addEventListener("click",()=>{travel(0);$("itemBtn").focus({preventScroll:true})});
  // Laptop extras: menus under the tabs, smooth wheel scrolling, back to top.
  {
   const live=()=>mouse.matches,menu=$("menu"),say=(en,ar)=>root.lang==="ar"?ar:en;
@@ -2135,13 +2169,16 @@ document.addEventListener("click",()=>setTimeout(showWords));
   addEventListener("pointerdown",e=>{if(owner&&!menu.contains(e.target)&&!owner.contains(e.target))shut()});
 
   // One turn of a mouse wheel glides instead of jumping. Trackpads are smooth already, so they are left alone.
-  let goal=null,at=0,then=0,pace=95;
-  const stop=()=>{goal=null};
+  let goal=null,at=0,then=0,pace=95,trip=null;
+  const stop=()=>{goal=trip=null};
   const glide=t=>{
    if(goal===null)return;
    if(Math.abs(scrollY-at)>3)return stop();
-   at+=(goal-at)*(1-Math.exp(-Math.max(0,Math.min(50,t-then))/pace));then=Math.max(then,t);
-   if(Math.abs(goal-at)<.6){at=goal;goal=null}
+   // On a phone a trip to another part starts softly, takes a little over a second and ends softly.
+   if(trip){const k=Math.min(1,Math.max(0,t-trip.t)/trip.ms),e=(1-Math.cos(Math.PI*k))/2;at=k===1?goal:trip.from+(goal-trip.from)*e}
+   else at+=(goal-at)*(1-Math.exp(-Math.max(0,Math.min(50,t-then))/pace));
+   then=Math.max(then,t);
+   if(trip?at===goal:Math.abs(goal-at)<.6){at=goal;goal=trip=null}
    scrollTo({top:at,behavior:"instant"});if(goal!==null)requestAnimationFrame(glide);
   };
   // Under the Scanner every scroll goes on to the next part of the page and stops there.
@@ -2165,7 +2202,7 @@ document.addEventListener("click",()=>setTimeout(showWords));
   let moved=0;addEventListener("scroll",()=>{moved=performance.now()},{passive:true});
   const turn=(to,on)=>{
    shut();left[to]=on?0:1e7;open(to);
-   for(const x of [$("p-"+to),$("more")])if(x.offsetHeight){x.classList.remove("enter");x.animate([{opacity:0,translate:"0 "+(on?90:-90)+"px"},{opacity:1,translate:"0 0"}],{duration:520,easing:"cubic-bezier(.2,.9,.3,1)"})}
+   for(const x of [$("p-"+to),$("more")])if(x.offsetHeight){x.classList.remove("enter");x.animate([{opacity:0,translate:"0 "+(on?90:-90)+"px"},{opacity:1,translate:"0 0"}],speed(520))}
   };
   // Says whether this wheel event was used up here.
   const link=(e,touchpad)=>{
@@ -2181,7 +2218,12 @@ document.addEventListener("click",()=>setTimeout(showWords));
    }else if(!edge||!to)return false;
    swipe.jumped=t;turn(to,on);return true;
   };
-  const jump=to=>{const fresh=goal===null;pace=120;if(fresh){at=scrollY;then=performance.now()}goal=rested=to;if(fresh)requestAnimationFrame(glide)};
+  const jump=to=>{
+   const fresh=goal===null,t=performance.now();pace=120;if(fresh){at=scrollY;then=t}
+   trip=wide.matches?null:{from:at,t,ms:Math.min(1800,1000+Math.abs(to-at)*.4)};
+   goal=rested=to;if(fresh)requestAnimationFrame(glide);
+  };
+  const quick=travel;travel=y=>{if(wide.matches||calm.matches)quick(y);else jump(y)};
   // Touchpad, keyboard and scroll bar move the page themselves. When they stop, the page settles on the closest part.
   // The app scrolls to a new answer by itself. Until the person scrolls, that must never carry on past the answer.
   let hold=false;
@@ -2205,7 +2247,7 @@ document.addEventListener("click",()=>setTimeout(showWords));
   // The finger has to start on a page that is resting at that edge, and pull a good way.
   let finger=false,pull=null,cut=false;
   const main=document.querySelector("main"),far1=88;
-  const still=()=>{if(main.style.translate){const from=main.style.translate;main.style.translate="";main.animate([{translate:from},{translate:"0 0"}],{duration:260,easing:"cubic-bezier(.2,.9,.3,1)"})}};
+  const still=()=>{if(main.style.translate){const from=main.style.translate;main.style.translate="";main.animate([{translate:from},{translate:"0 0"}],speed(260))}};
   addEventListener("touchstart",e=>{
    finger=true;cut=goal!==null;stop();if(pull)still();pull=null;
    if(calm.matches||!$("cam").hidden||e.touches.length>1||e.target.closest?.("#tabs,#menu,.bar,textarea,input,#text"))return;
@@ -2254,7 +2296,7 @@ document.addEventListener("click",()=>setTimeout(showWords));
    }
    if(touchpad)return;
    e.preventDefault();
-   const fresh=goal===null;pace=95;if(fresh){at=scrollY;then=performance.now()}
+   const fresh=goal===null;pace=95;trip=null;if(fresh){at=scrollY;then=performance.now()}
    goal=Math.max(0,Math.min(most,(fresh?at:goal)+e.deltaY*(e.deltaMode===1?34:1)));
    if(fresh)requestAnimationFrame(glide);
   },{passive:false});
@@ -2264,7 +2306,7 @@ document.addEventListener("click",()=>setTimeout(showWords));
 
   const far=()=>root.classList.toggle("far",scrollY>420);
   addEventListener("scroll",far,{passive:true});far();
-  $("up").addEventListener("click",()=>{scrollTo({top:0,behavior:ease().behavior});$("t-"+now).focus({preventScroll:true})});
+  $("up").addEventListener("click",()=>{travel(0);$("t-"+now).focus({preventScroll:true})});
  }
  $("next").addEventListener("click",()=>{open("scanner");$("t-scanner").focus({preventScroll:true})});
  new MutationObserver(showFor).observe($("chips"),{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["aria-pressed"]});
