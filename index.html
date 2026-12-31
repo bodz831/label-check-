@@ -174,20 +174,36 @@ details[open]::details-content{height:auto;opacity:1}
 #otherBtn::after{content:"";flex:none;width:16px;height:16px;background:linear-gradient(currentColor 0 0) center/100% 2.5px no-repeat,linear-gradient(currentColor 0 0) center/2.5px 100% no-repeat;transition:transform var(--t-spring) var(--spring)}
 #otherBtn[aria-expanded=true]::after{transform:rotate(135deg)}
 #undo:not([hidden]),#install:not([hidden]){display:block}
-#undo,#install{width:fit-content;min-height:46px;margin:12px auto 0;background:none;color:var(--tint);font-weight:600}
-#install{margin-top:18px}
+#undo,#install,#repBtn{width:fit-content;min-height:46px;margin:12px auto 0;background:none;color:var(--tint);font-weight:600}
+#repBtn{display:block;margin-top:18px}#install{margin-top:4px}
 #acctBtn{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;margin-top:16px;padding:10px 18px 10px;border-radius:22px;background:var(--card);color:var(--ink);box-shadow:var(--lift);text-align:start}
 #acctBtn i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--act);color:var(--act-ink);font-style:normal}#acctBtn i svg{width:24px;height:24px}
 #acctBtn span{flex:1;min-width:0;display:grid;gap:1px}#acctBtn span b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:1.0625rem;font-weight:650}#acctBtn small{color:var(--soft);font-size:.875rem;font-weight:400}
 #acctBtn::after{content:"";flex:none;width:9px;height:9px;border:solid var(--tint);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}html[dir=rtl] #acctBtn::after{transform:rotate(-135deg)}
 #acctBtn.in i{background:var(--lime);color:#0b2b20}#acctBtn.in svg,#acctBtn:not(.in) #acctFace{display:none}#acctFace{font-size:1.1875rem;text-transform:uppercase}
 @media(max-width:599px),(max-width:999px) and (hover:none){#p-profile:not([hidden]){display:flex;flex-direction:column}#p-profile>#acctBtn{order:-1;margin:0 0 14px}}
-#acct{width:min(430px,calc(100% - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:22px;border:0;border-radius:26px;background:var(--card);color:var(--ink);overflow:auto}
-#acct::backdrop{background:rgba(4,16,11,.6)}
-#acct :is(form,#acctMe){display:grid;gap:10px}#acct [hidden]{display:none!important}
-#acct label{font-weight:600}#acct input{display:block;width:100%;min-height:50px;margin-top:6px;padding:0 14px;border:0;border-radius:14px;background:var(--fill);color:var(--ink);font:inherit;font-size:1rem}
-#acct .main{background:var(--act);color:var(--act-ink)}#acct .plain{background:none;color:var(--tint)}#acct>button{width:100%;margin-top:4px}
-#acctMsg:not(:empty){margin:14px 0 6px;padding:12px 14px;border-radius:14px;background:var(--fill)}#acctWho{overflow-wrap:anywhere;font-weight:600}
+#acct{width:min(440px,calc(100% - 28px));max-height:calc(100dvh - 28px);margin:auto;padding:26px 24px 22px;border:0;border-radius:30px;background:var(--card);color:var(--ink);overflow:auto;box-shadow:0 40px 90px -30px rgba(0,20,12,.6)}
+#acct[open]{animation:acct-in .38s cubic-bezier(.2,.9,.3,1)}@keyframes acct-in{from{opacity:0;transform:translateY(28px) scale(.97)}}
+:is(#acct,#admin)::backdrop{background:rgba(4,16,11,.62)}:is(#acct,#admin) [hidden]{display:none!important}
+#acctClose{position:absolute;top:14px;inset-inline-end:14px;display:grid;place-items:center;width:44px;height:44px;min-height:0;padding:0;border-radius:50%}#acctClose svg{width:20px;height:20px}
+#acctHead{display:grid;justify-items:center;gap:6px;margin-bottom:20px;text-align:center}#acctHead h2{margin:8px 0 0;max-width:100%;overflow-wrap:anywhere;font-size:1.5rem}#acctHead p{margin:0;max-width:34ch}
+#acctPic{display:grid;place-items:center;width:72px;height:72px;border-radius:24px;background:var(--forest);font-style:normal}#acctPic svg{width:44px;height:44px}#acctPic b{display:none;font-size:1.875rem;text-transform:uppercase;color:#0b2b20}
+#acct.me #acctPic{border-radius:50%;background:var(--lime)}#acct.me #acctPic svg{display:none}#acct.me #acctPic b{display:block}
+#acct :is(form,#acctMe){display:grid;gap:14px}#acct :is(form,#acctMe)>button{width:100%;min-height:52px}
+:is(#acct,#admin) label{display:block;font-size:.9375rem;font-weight:600}
+:is(#acct,#admin) :is(input,select,textarea){display:block;width:100%;min-height:52px;margin-top:7px;padding:0 16px;border:0;border-radius:15px;background:var(--fill);color:var(--ink);font:inherit;font-size:1rem;font-weight:400}:is(#acct,#admin) textarea{min-height:96px;padding:13px 16px;resize:vertical}
+:is(#acct,#admin) .main{background:var(--act);color:var(--act-ink)}#acct .plain{background:none;color:var(--tint);min-height:44px}:is(#acct,#admin) .bad{background:none;color:var(--red-ink,var(--red))}
+.eye{position:relative;display:block}.eye input{padding-inline-end:58px!important}.eye button{position:absolute;inset-inline-end:4px;bottom:4px;display:grid;place-items:center;width:44px;height:44px;min-height:0;padding:0;background:none}.eye svg{width:22px;height:22px}.eye [aria-pressed=true] .cut{display:none}
+.seg{display:flex;gap:4px;padding:4px;border-radius:17px;background:var(--fill)}.seg button{flex:1;min-width:0;min-height:44px;padding:6px 10px;border-radius:13px;background:none;color:var(--soft)}.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(4,24,16,.18)}
+:is(#acctMsg,#adminMsg):not(:empty){margin:16px 0 0;padding:13px 16px;border-radius:15px;background:var(--fill);color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.tile{display:block;padding:16px;border-radius:18px;background:var(--fill);color:var(--soft);font-size:.875rem;font-weight:500;text-align:start}.tile b{display:block;color:var(--ink);font-size:1.75rem;line-height:1.2}
+#repMine h3{margin:22px 0 8px}#admin{width:min(860px,100%);max-width:100%;height:min(900px,100dvh);max-height:100dvh;margin:auto;padding:22px max(18px,env(safe-area-inset-left));border:0;border-radius:30px;background:var(--bg);color:var(--ink);overflow:auto}
+@media(max-width:599px){#admin{border-radius:0}}
+#adminTop{display:flex;align-items:center;gap:8px;margin-bottom:16px}#adminTop h2{flex:1;margin:0;font-size:1.25rem}#adminTop button{flex:none;min-height:44px;padding:6px 14px;font-size:.9375rem}@media(max-width:599px){#adminTabs button{padding:6px 4px;font-size:.875rem}}
+#admin .seg{position:sticky;top:-22px;z-index:2;overflow-x:auto}#adminBody{display:grid;gap:12px;margin-top:16px}#admin .tile{background:var(--card)}#admin :is(input,select,textarea){background:var(--card)}#admin .good{display:grid;gap:12px;padding:18px;border-radius:22px;background:var(--card)}#admin .good :is(input,textarea){background:var(--fill)}
+.rep{margin:0 0 10px;padding:4px 18px;border-radius:18px;background:var(--card)}#acct .rep{background:var(--fill)}.rep summary{min-height:62px}.rep summary>span{flex:1;min-width:0;display:grid}.rep :is(b,small,p),.person :is(b,small){overflow-wrap:anywhere}.rep summary b{color:var(--ink)}.rep small,.person small{color:var(--soft);font-size:.8125rem;font-weight:400}.rep>div{display:grid;gap:10px;padding-bottom:16px}.rep p{margin:0}.rep .said{padding:10px 14px;border-radius:13px;background:var(--fill)}#acct .rep .said{background:var(--card)}#admin .rep :is(select,textarea){background:var(--fill)}.rep img{max-width:100%;border-radius:14px}
+.st{flex:none;padding:4px 11px;border-radius:99px;background:var(--fill-2);color:var(--ink);font-size:.8125rem;font-style:normal;font-weight:600}.st-open{background:var(--red);color:#fff}.st-reviewing,.st-waiting{background:var(--amber);color:#2b1d00}.st-resolved{background:var(--green);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row>*{flex:1 1 130px;margin:0!important}.rows{display:grid;gap:8px}.person{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:18px;background:var(--card)}.person span{flex:1;min-width:0;display:grid}.person>i{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--lime);color:#0b2b20;font-style:normal;font-weight:700;text-transform:uppercase}.person button{flex:none;min-height:44px;padding:6px 12px}
 #otherBox{padding:14px 2px 2px;animation:drop var(--t-smooth) var(--smooth)}
 @keyframes drop{from{opacity:0;transform:translateY(-14px) scale(.98)}}
 .add{display:flex;gap:8px;margin-top:10px}
@@ -958,8 +974,9 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
 <div id="otherBox" hidden><p class="small" data-i="otherHint"></p><label id="ownL" for="own"><span data-t="en">Add an allergy</span><span data-t="ar">أضف حساسية</span></label><div class="add"><input id="own" maxlength="60" dir="auto"><button id="addBtn" data-i="add"></button></div><div id="pick" role="listbox" hidden></div><p class="small" id="ownMsg" role="status"></p><div id="ownList"></div></div><button id="undo" hidden><span data-t="en">Undo last change</span><span data-t="ar">تراجع عن آخر تغيير</span></button><button id="next" hidden><span data-t="en">Start scanning</span><span data-t="ar">ابدأ الفحص</span></button></section>
 
 <button id="acctBtn"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.8-4 3.800-6 7.500-6s6.700 2 7.500 6"/></svg><b id="acctFace"></b></i><span><b id="acctName"></b><small id="acctSub"></small></span></button>
+<button id="repBtn"><span data-t="en">Report a problem</span><span data-t="ar">أبلغ عن مشكلة</span></button>
 <button id="install" hidden><span data-t="en">Install Label Check on this device</span><span data-t="ar">ثبّت Label Check على جهازك</span></button>
-<details id="news"><summary><span data-t="en">What’s new</span><span data-t="ar">ما الجديد</span></summary><p class="small"><span data-t="en">Added on 31 December 2026, after we wrote our competition file:</span><span data-t="ar">أضفناه يوم 31 ديسمبر 2026 بعد كتابة ملف المسابقة:</span></p><ul class="small"><li><span data-t="en">Take the photo right from the button, with filters that make it clearer.</span><span data-t="ar">التقاط الصورة من الزر مباشرة، مع فلاتر تجعلها أوضح.</span></li><li><span data-t="en">AI reads photos in Arabic and English. You can still have your own device read them.</span><span data-t="ar">الذكاء الاصطناعي يقرأ الصور بالعربية والإنجليزية، ويمكنك أن تجعل جهازك يقرؤها بدلاً منه.</span></li><li><span data-t="en">AI looks online for the ingredients when a barcode has no list.</span><span data-t="ar">الذكاء الاصطناعي يبحث في الإنترنت عن المكونات إذا لم نجد قائمة للباركود.</span></li><li><span data-t="en">One big answer, Safe or Risky, with the level under it.</span><span data-t="ar">إجابة واحدة كبيرة: آمن أو خطر، وتحتها الدرجة.</span></li><li><span data-t="en">A new design, with tabs for Profile, Scanner and History.</span><span data-t="ar">تصميم جديد فيه ثلاثة أقسام: ملفي، والماسح، والسجل.</span></li><li><span data-t="en">Install Label Check like an app; it opens without internet to check typed ingredients.</span><span data-t="ar">تثبيت الموقع كتطبيق يفتح بدون إنترنت لفحص المكونات المكتوبة.</span></li><li><span data-t="en">Undo your last allergy change.</span><span data-t="ar">التراجع عن آخر تغيير في حساسياتك.</span></li><li><span data-t="en">Optional account: sign in to keep your allergies and history online. Without it, they stay on this device.</span><span data-t="ar">حساب اختياري: سجّل الدخول لحفظ حساسياتك وسجلك على الإنترنت. بدونه تبقى على هذا الجهاز.</span></li></ul></details>
+<details id="news"><summary><span data-t="en">What’s new</span><span data-t="ar">ما الجديد</span></summary><p class="small"><span data-t="en">Added on 31 December 2026, after we wrote our competition file:</span><span data-t="ar">أضفناه يوم 31 ديسمبر 2026 بعد كتابة ملف المسابقة:</span></p><ul class="small"><li><span data-t="en">Take the photo right from the button, with filters that make it clearer.</span><span data-t="ar">التقاط الصورة من الزر مباشرة، مع فلاتر تجعلها أوضح.</span></li><li><span data-t="en">AI reads photos in Arabic and English. You can still have your own device read them.</span><span data-t="ar">الذكاء الاصطناعي يقرأ الصور بالعربية والإنجليزية، ويمكنك أن تجعل جهازك يقرؤها بدلاً منه.</span></li><li><span data-t="en">AI looks online for the ingredients when a barcode has no list.</span><span data-t="ar">الذكاء الاصطناعي يبحث في الإنترنت عن المكونات إذا لم نجد قائمة للباركود.</span></li><li><span data-t="en">One big answer, Safe or Risky, with the level under it.</span><span data-t="ar">إجابة واحدة كبيرة: آمن أو خطر، وتحتها الدرجة.</span></li><li><span data-t="en">A new design, with tabs for Profile, Scanner and History.</span><span data-t="ar">تصميم جديد فيه ثلاثة أقسام: ملفي، والماسح، والسجل.</span></li><li><span data-t="en">Install Label Check like an app; it opens without internet to check typed ingredients.</span><span data-t="ar">تثبيت الموقع كتطبيق يفتح بدون إنترنت لفحص المكونات المكتوبة.</span></li><li><span data-t="en">Undo your last allergy change.</span><span data-t="ar">التراجع عن آخر تغيير في حساسياتك.</span></li><li><span data-t="en">Optional account: sign in to keep your allergies and history online. Without it, they stay on this device.</span><span data-t="ar">حساب اختياري: سجّل الدخول لحفظ حساسياتك وسجلك على الإنترنت. بدونه تبقى على هذا الجهاز.</span></li><li><span data-t="en">Report a problem to the team, and get an answer here. Needs an account.</span><span data-t="ar">أبلغ الفريق عن مشكلة وتلقَّ الرد هنا. يحتاج إلى حساب.</span></li></ul></details>
 <details id="credits"><summary data-i="credits"></summary>
 <p class="small"><b data-i="creditData"></b>: <bdi dir="ltr"><a href="https://world.openfoodfacts.org" target="_blank" rel="noopener" dir="ltr">Open Food Facts</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener" dir="ltr">ODbL</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener" dir="ltr">CC BY-SA</a> images) · <a href="https://fdc.nal.usda.gov" target="_blank" rel="noopener" dir="ltr">USDA FoodData Central</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener" dir="ltr">CC0</a>)</bdi></p>
 <p class="small"><b data-i="creditCode"></b>: <bdi dir="ltr"><a href="https://github.com/zxing-js/library" target="_blank" rel="noopener" dir="ltr">ZXing for JS</a> (MIT) · <a href="https://github.com/naptha/tesseract.js" target="_blank" rel="noopener" dir="ltr">Tesseract.js</a> (Apache-2.0) · <a href="https://github.com/supabase/supabase-js" target="_blank" rel="noopener" dir="ltr">supabase-js</a> (MIT) · <a href="https://github.com/vercel/geist-font" target="_blank" rel="noopener" dir="ltr">Geist</a> (OFL) · <a href="https://github.com/IBM/plex" target="_blank" rel="noopener" dir="ltr">IBM Plex Sans Arabic</a> (OFL) · <a href="https://developers.cloudflare.com/workers-ai/models/qwen3.8-27b/" target="_blank" rel="noopener" dir="ltr">Qwen3.8 27B, Cloudflare Workers AI</a></bdi></p></details>
@@ -999,14 +1016,18 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
 </nav>
 <div id="menu" role="menu" hidden></div>
 <button id="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span data-t="en">Back to top</span><span data-t="ar">العودة إلى الأعلى</span></button>
-<dialog id="acct" aria-labelledby="acctT"><h2 id="acctT"></h2>
-<form id="acctIn" novalidate><p class="small"><span data-t="en">An account keeps your allergies and history on all your devices. They and your email are kept in an online database run by the Label Check team. Without an account, they stay on this device.</span><span data-t="ar">الحساب يحفظ حساسياتك وسجلك على كل أجهزتك. تُحفظ مع بريدك في قاعدة بيانات على الإنترنت يديرها فريق فاحص المكونات. بدون حساب تبقى على هذا الجهاز.</span></p>
-<label><span data-t="en">Email</span><span data-t="ar">البريد الإلكتروني</span><input id="acctMail" type="email" autocomplete="username" maxlength="254" dir="ltr"></label>
-<label><span data-t="en">Password, 8 characters or more</span><span data-t="ar">كلمة المرور، 8 أحرف أو أكثر</span><input id="acctPass" type="password" autocomplete="current-password" dir="ltr"></label>
-<button class="main"><span data-t="en">Sign in</span><span data-t="ar">تسجيل الدخول</span></button><button type="button" id="acctUp"><span data-t="en">Create account</span><span data-t="ar">إنشاء حساب</span></button><button type="button" class="plain" id="acctForgot"><span data-t="en">Forgot password?</span><span data-t="ar">نسيت كلمة المرور؟</span></button></form>
+<dialog id="acct" aria-labelledby="acctT"><button id="acctClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+<div id="acctHead"><i id="acctPic" aria-hidden="true"><svg class="logo" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path fill="#d7fa66" d="M16 4h23l17 17v27a12 12 0 0 1-12 12H16A12 12 0 0 1 4 48V16A12 12 0 0 1 16 4Z"/><path fill="#7fcfa9" d="M39 4l17 17H45a6 6 0 0 1-6-6Z"/><path stroke="#0f4a39" stroke-opacity=".45" stroke-width="5" stroke-linecap="round" d="M15 18h13"/><path class="tick" pathLength="1" stroke="#0f4a39" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="m17 38 10 10 18-19"/></svg><b></b></i><h2 id="acctT"></h2><p id="acctLead" class="small"></p></div>
+<form id="acctIn" novalidate><div class="seg" role="group"><button type="button" id="acctTabIn"><span data-t="en">Sign in</span><span data-t="ar">تسجيل الدخول</span></button><button type="button" id="acctTabUp"><span data-t="en">New account</span><span data-t="ar">حساب جديد</span></button></div>
+<label><span data-t="en">Email</span><span data-t="ar">البريد الإلكتروني</span><input id="acctMail" type="text" inputmode="email" autocapitalize="none" spellcheck="false" autocomplete="username" maxlength="254" dir="ltr"></label>
+<label><span data-t="en">Password</span><span data-t="ar">كلمة المرور</span><span class="eye"><input id="acctPass" type="password" autocomplete="current-password" dir="ltr"><button type="button" id="acctEye" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="cut" d="M4 4l16 16"/></svg></button></span></label>
+<button class="main" id="acctGo"></button><button type="button" class="plain" id="acctForgot"><span data-t="en">Forgot password?</span><span data-t="ar">نسيت كلمة المرور؟</span></button></form>
 <form id="acctNew" novalidate hidden><label><span data-t="en">New password, 8 characters or more</span><span data-t="ar">كلمة مرور جديدة، 8 أحرف أو أكثر</span><input id="acctPass2" type="password" autocomplete="new-password" dir="ltr"></label><button class="main"><span data-t="en">Save password</span><span data-t="ar">حفظ كلمة المرور</span></button></form>
-<div id="acctMe" hidden><bdi id="acctWho"></bdi><button id="acctOut"><span data-t="en">Sign out</span><span data-t="ar">تسجيل الخروج</span></button></div>
-<p id="acctMsg" class="small" role="status"></p><button class="plain" id="acctClose" data-i="close"></button></dialog>
+<div id="acctMe" hidden><div class="tiles"><div class="tile"><b id="acctN1"></b><span data-t="en">Allergies</span><span data-t="ar">حساسيات</span></div><div class="tile"><b id="acctN2"></b><span data-t="en">Checks in History</span><span data-t="ar">فحوص في السجل</span></div></div>
+<button id="acctAdmin" class="main" hidden><span data-t="en">Admin dashboard</span><span data-t="ar">لوحة التحكم</span></button><button id="acctRep"><span data-t="en">Report a problem</span><span data-t="ar">أبلغ عن مشكلة</span></button><button id="acctOut" class="bad"><span data-t="en">Sign out</span><span data-t="ar">تسجيل الخروج</span></button></div>
+<div id="acctReport" hidden><form id="acctRepF" novalidate><label><span data-t="en">What is wrong?</span><span data-t="ar">ما المشكلة؟</span><select id="repKind"></select></label><label><span data-t="en">Product (optional)</span><span data-t="ar">المنتج (اختياري)</span><input id="repName" maxlength="180" dir="auto"></label><label><span data-t="en">Barcode (optional)</span><span data-t="ar">الباركود (اختياري)</span><input id="repCode" inputmode="numeric" maxlength="20" dir="ltr"></label><label><span data-t="en">Tell us what happened</span><span data-t="ar">أخبرنا بما حدث</span><textarea id="repText" maxlength="2000" dir="auto"></textarea></label><button class="main"><span data-t="en">Send report</span><span data-t="ar">أرسل البلاغ</span></button></form><div id="repMine"></div></div>
+<p id="acctMsg" class="small" role="status"></p></dialog>
+<dialog id="admin" aria-labelledby="adminT"><div id="adminTop"><h2 id="adminT"></h2><button id="adminAgain"><span data-t="en">Refresh</span><span data-t="ar">تحديث</span></button><button id="adminClose" data-i="close"></button></div><div class="seg" id="adminTabs" role="group"></div><p id="adminMsg" class="small" role="status"></p><div id="adminBody"></div></dialog>
 <dialog id="photoPick" aria-labelledby="pickT"><h2 id="pickT" data-i="photoL"></h2><p id="pickWhy" data-i="needPhoto" hidden></p>
 <button id="pickCam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a2.500 2.500 0 0 1 2.500-2.500H8L9.500 4h5L16 6.500h2.500A2.500 2.500 0 0 1 21 9v8.500a2.500 2.500 0 0 1-2.500 2.500h-13A2.500 2.500 0 0 1 3 17.500Z"/><circle cx="12" cy="13" r="4"/></svg><span data-i="takeL"></span></button>
 <button id="pickFile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.500" cy="9.500" r="1.500"/><path d="m3.500 17.500 5-4.500 3.500 3 4-4.500 4.500 4.500"/></svg><span data-i="galleryL"></span></button>
@@ -1404,8 +1425,8 @@ function check(quiet){
 function showSource(){
  const p=$("source");p.hidden=!src;if(!src){updateAIButton();return;}
  const t=T[lang],l=document.createElement("a");l.href=src.url;l.textContent=src.missing?t.web:t.source;l.target="_blank";l.rel="noopener";l.style.color="inherit";
- const localSource=n=>n==="Open Food Facts"?t.offName:n==="USDA FoodData Central"?t.usdaName:n==="AI helper"?t.aiName:n;
- p.textContent=src.remembered?t.savedOn.replace("{date}",new Date(src.remembered).toLocaleDateString(lang=="ar"?"ar-EG":"en-GB",{dateStyle:"medium"}))+" "+src.name+". ":src.nameOnly?t.nameOnly+src.name+". ":src.missing?(src.down?.length&&!src.sourcesChecked?.length?"":t.notFound)+src.name+". ":t.found+src.name+". "+t.match+" ";if(!src.remembered)p.append(l);
+ const localSource=n=>n==="Open Food Facts"?t.offName:n==="USDA FoodData Central"?t.usdaName:n==="AI helper"?t.aiName:n==="Label Check team"&&lang==="ar"?"فريق فاحص المكونات":n;
+ p.textContent=src.remembered?t.savedOn.replace("{date}",new Date(src.remembered).toLocaleDateString(lang=="ar"?"ar-EG":"en-GB",{dateStyle:"medium"}))+" "+src.name+". ":src.nameOnly?t.nameOnly+src.name+". ":src.missing?(src.down?.length&&!src.sourcesChecked?.length?"":t.notFound)+src.name+". ":t.found+src.name+". "+t.match+" ";if(!src.remembered&&src.url)p.append(l);
  if(src.remembered&&photoAgain){const b=document.createElement("button");b.textContent=t.shootAgain;b.style.cssText="display:block;margin-top:8px";const item=photoAgain;b.onclick=()=>{openPhoto(item)};p.append(b)}
  if(src.sourcesChecked?.length){const row=document.createElement("span");row.textContent="\n"+t.dbs+": "+src.sourcesChecked.map(localSource).join(lang==="ar"?"، ":", ");p.append(row)}
  if(src.down?.length){const row=document.createElement("strong");row.style.display="block";row.textContent=t.noReply+": "+src.down.map(localSource).join(lang==="ar"?"، ":", ")+". "+t.noReplyTip;p.append(row)}
@@ -1627,6 +1648,15 @@ async function fromOFF(code){
   complete:!!ing,trusted:!!ing,barcodeVerified:true,sourceType:"Open Food Facts",
   sources:[{name:"Open Food Facts",url:"https://world.openfoodfacts.org/product/"+code}],
   productCode:String(p.code||code),ingredientText:ing};
+}
+// Products the Label Check team typed in from real packs. Reading them needs no account.
+async function fromTeam(codes){
+ const r=await fetch("https://epdxwjosrkohnfmhbhyk.supabase.co/rest/v1/products?select=barcode,product_name,ingredients_text,allergen_statement,source_url&limit=1&barcode=in.("+codes.map(encodeURIComponent).join(",")+")",{headers:{apikey:"sb_publishable_y0tIDBmkbiE5P1WvELecvg_qKUI2zg4"},signal:AbortSignal.timeout?.(6000)});
+ if(!r.ok)throw Error(r.status);
+ const f=(await r.json())?.[0];if(!f||!String(f.ingredients_text||"").trim())return null;
+ const url=/^https:\/\//i.test(f.source_url||"")?f.source_url:"";
+ return {full:true,text:f.ingredients_text+(f.allergen_statement?".\n"+f.allergen_statement:""),name:f.product_name||codes[0],enName:f.product_name||codes[0],url,complete:true,trusted:true,barcodeVerified:true,sourceCount:1,sourceConflict:false,
+  sourceType:"Label Check team",sources:[{name:"Label Check team",url}]};
 }
 async function fromUSDA(code){
  const j=await usdaJSON(code);
@@ -1858,9 +1888,10 @@ async function find(raw){
  const names={off:"Open Food Facts",usda:"USDA FoodData Central",ai:"AI helper"};
  // A 404 means the database answered "no such product". Any other error means it did not answer.
  const errored=new Set(),noAnswer=id=>e=>{if(e?.message!=="404")errored.add(id);return null};
- const [off,usda]=await Promise.all([
+ const [off,usda,team]=await Promise.all([
   fromOFF(code).catch(noAnswer("off")),
-  (async()=>{for(const c of codes){const f=await fromUSDA(c).catch(noAnswer("usda"));if(f||errored.has("usda"))return f}return null})()
+  (async()=>{for(const c of codes){const f=await fromUSDA(c).catch(noAnswer("usda"));if(f||errored.has("usda"))return f}return null})(),
+  fromTeam(codes).catch(noAnswer("team"))
  ]);
  const down=[errored.has("off")&&!off&&names.off,errored.has("usda")&&!usda&&names.usda].filter(Boolean);
  const checked=[names.off,names.usda].filter(n=>!down.includes(n)),failed=!checked.length;
@@ -1879,6 +1910,13 @@ async function find(raw){
    img:off?.img||null,text:data.length?mergedText:selected.text,full:data.length>0,complete:data.length>0,
    trusted:data.length>0,barcodeVerified:true,sourceCount:data.length,sourceConflict,
    sources:records,sourcesChecked:checked,sourceType:records.map(x=>x.name).join(" + ")};
+ }
+ // The team's list fills a gap, or adds to what the databases say. It never removes a match that they found.
+ if(errored.has("team"))down.push("Label Check team");
+ if(team){
+  checked.push(team.sourceType);
+  p=p?.full?{...p,text:p.text+".\n"+T[lang].ingredientsFrom+" "+team.sourceType+": "+team.text,sources:[...p.sources,...team.sources],sourceType:p.sourceType+" + "+team.sourceType}
+   :{...p,...team,text:[team.text,p?.text].filter(Boolean).join(".\n"),name:p?.name&&p.name!==code?p.name:team.name,sources:[...(p?.sources||[]),...team.sources],sourcesChecked:checked};
  }
  let known=(p?.enName&&p.enName!==code?p.enName:p?.name)||"";
  // No ingredient list, but the record itself names one of the chosen allergens: say so.
@@ -2433,12 +2471,18 @@ document.addEventListener("click",()=>setTimeout(showWords));
  const $=id=>document.getElementById(id),STORE="label-check-account",HOME="https://bodz831.github.io/label-check-/";
  const URL_="https://epdxwjosrkohnfmhbhyk.supabase.co",KEY="sb_publishable_y0tIDBmkbiE5P1WvELecvg_qKUI2zg4";
  const say=(en,ar)=>lang==="ar"?ar:en;
- let db=null,opening=null,user=null,timer=0,quiet=false,view="in",notice=["",""];
+ let db=null,opening=null,user=null,role="",timer=0,quiet=false,view="in",fresh_=false,notice=["",""];
  const tell=(en="",ar="")=>{notice=[en,ar];$("acctMsg").textContent=say(en,ar)};
  function paint(){
-  $("acctIn").hidden=view!=="in";$("acctNew").hidden=view!=="new";$("acctMe").hidden=view!=="me";
-  $("acctT").textContent=view==="me"?say("Your account","حسابك"):view==="new"?say("Choose a new password","اختر كلمة مرور جديدة"):say("Sign in or create an account","سجّل الدخول أو أنشئ حساباً");
-  $("acctWho").textContent=user?.email||"";
+  $("acctIn").hidden=view!=="in";$("acctNew").hidden=view!=="new";$("acctMe").hidden=view!=="me";$("acctReport").hidden=view!=="report";
+  $("acct").classList.toggle("me",view==="me");$("acctPic").lastElementChild.textContent=(user?.email||"")[0]||"";
+  $("acctT").textContent=view==="me"?user?.email||"":view==="new"?say("Choose a new password","اختر كلمة مرور جديدة"):view==="report"?say("Report a problem","أبلغ عن مشكلة"):fresh_?say("Create your account","أنشئ حسابك"):say("Welcome back","مرحبا بعودتك");
+  $("acctLead").textContent=view==="me"?say("Your allergies and history are saved online.","حساسياتك وسجلك محفوظان على الإنترنت."):view==="report"?say("Your report goes to the Label Check team.","يصل بلاغك إلى فريق فاحص المكونات."):view==="new"?"":say("Your allergies, history and email are kept in an online database run by the Label Check team. Without an account, your list stays on this device.","تُحفظ حساسياتك وسجلك وبريدك في قاعدة بيانات على الإنترنت يديرها فريق فاحص المكونات. بدون حساب تبقى قائمتك على هذا الجهاز.");
+  $("acctTabIn").setAttribute("aria-pressed",!fresh_);$("acctTabUp").setAttribute("aria-pressed",fresh_);
+  $("acctGo").textContent=fresh_?say("Create account","إنشاء الحساب"):say("Sign in","تسجيل الدخول");$("acctForgot").hidden=fresh_;
+  $("acctPass").autocomplete=fresh_?"new-password":"current-password";$("acctPass").placeholder=fresh_?say("8 characters or more","8 أحرف أو أكثر"):"";
+  $("acctEye").setAttribute("aria-label",say("Show password","إظهار كلمة المرور"));$("acctClose").setAttribute("aria-label",T[lang].close);
+  $("acctN1").textContent=mine.size;$("acctN2").textContent=hist.length;$("acctAdmin").hidden=role!=="admin";
   $("acctBtn").classList.toggle("in",!!user);
   $("acctFace").textContent=(user?.email||"")[0]||"";
   $("acctName").textContent=user?user.email:say("Sign in","تسجيل الدخول");
@@ -2481,9 +2525,10 @@ document.addEventListener("click",()=>setTimeout(showWords));
  async function enter(u,fresh){
   user=u;paint();
   let row=null;
-  for(let i=0;i<5&&!row;i++){if(i)await new Promise(r=>setTimeout(r,400));row=need(await db.from("profiles").select("allergy_names").eq("id",u.id).maybeSingle())}
+  for(let i=0;i<5&&!row;i++){if(i)await new Promise(r=>setTimeout(r,400));row=need(await db.from("profiles").select("allergy_names,role").eq("id",u.id).maybeSingle())}
   if(user!==u)return;
   if(!row)throw Error("no profile");
+  role=row.role||"";
   // An allergy is never dropped silently: this device's list and the account's list are joined, unless this device's list belonged to someone else's account.
   const cloud=listed(row.allergy_names),before=read("acctUser"),other=!!before&&before!==u.id,local=[...mine];
   const next=!cloud.length?local:other&&fresh?cloud:fresh||read("acctDirty")==="1"?[...new Set([...cloud,...local])]:cloud;
@@ -2524,31 +2569,163 @@ document.addEventListener("click",()=>setTimeout(showWords));
  const pass=id=>{const v=$(id).value;if(v.length<8)throw Error("password");return v};
  async function arrive(u){
   $("acctPass").value="";
-  try{await enter(u,true);view="me";tell("You’re signed in. Your allergies and history are saved online.","سجّلت الدخول. حساسياتك وسجلك محفوظان على الإنترنت.")}
+  try{await enter(u,true);view="me";tell("You’re signed in.","سجّلت الدخول.")}
   catch(e){console.warn("Account:",e);view="me";tell("You’re signed in, but your saved list couldn’t be loaded. Reload the page to try again.","سجّلت الدخول، لكن تعذر تحميل قائمتك المحفوظة. أعد تحميل الصفحة للمحاولة مجدداً.")}
   paint();
  }
  $("acctIn").onsubmit=e=>{e.preventDefault();work(async()=>{
-  const d=need(await db.auth.signInWithPassword({email:email(),password:$("acctPass").value}));await arrive(d.user);
- })};
- $("acctUp").onclick=()=>work(async()=>{
+  if(!fresh_){
+   // The built-in admin signs in with a name instead of an email.
+   const typed=$("acctMail").value.trim().toLowerCase(),who=/^[\w-]+$/.test(typed)?typed+"@label-check.invalid":email();
+   const d=need(await db.auth.signInWithPassword({email:who,password:$("acctPass").value}));await arrive(d.user);
+   if(who!==typed&&user&&role!=="admin"){if(need(await db.rpc("activate_builtin_admin"))){role="admin";paint()}else{open_("new");tell("Choose a new admin password first, with at least 12 characters.","اختر كلمة مرور جديدة للمشرف أولاً، من 12 حرفاً على الأقل.")}}
+   return;
+  }
   const d=need(await db.auth.signUp({email:email(),password:pass("acctPass"),options:{emailRedirectTo:HOME}}));
   if(d.user?.identities?.length===0)throw Error("already");
   if(d.session)return arrive(d.user);
+  fresh_=false;$("acctPass").value="";paint();
   tell("Almost done. Open the email we sent you and confirm, then come back here and sign in.","بقيت خطوة. افتح الرسالة التي أرسلناها إلى بريدك وأكّد حسابك، ثم ارجع إلى هنا وسجّل الدخول.");
- });
+ })};
+ for(const [id,on] of [["acctTabIn",false],["acctTabUp",true]])$(id).onclick=()=>{fresh_=on;tell();paint()};
+ $("acctEye").onclick=()=>{const on=$("acctPass").type==="password";$("acctPass").type=on?"text":"password";$("acctEye").setAttribute("aria-pressed",on)};
  $("acctForgot").onclick=()=>work(async()=>{
   need(await db.auth.resetPasswordForEmail(email(),{redirectTo:HOME}));
   tell("If this email has an account, a link to change the password is on its way.","إذا كان لهذا البريد حساب، فسيصلك رابط لتغيير كلمة المرور.");
  });
  $("acctNew").onsubmit=e=>{e.preventDefault();work(async()=>{
-  const d=need(await db.auth.updateUser({password:pass("acctPass2")}));$("acctPass2").value="";await arrive(d.user);
+  const d=need(await db.auth.updateUser({password:pass("acctPass2")}));if(/@label-check\.invalid$/.test(d.user.email))need(await db.rpc("activate_builtin_admin"));$("acctPass2").value="";await arrive(d.user);
  })};
  $("acctOut").onclick=()=>work(async()=>{
   clearTimeout(timer);if(read("acctDirty")==="1")await push().catch(()=>{});
-  user=null;await db.auth.signOut({scope:"local"});view="in";
+  user=null;role="";$("repMine").replaceChildren();$("repText").value="";$("adminBody").replaceChildren();await db.auth.signOut({scope:"local"});view="in";
   tell("You’re signed out. Your list and history are still on this device.","سجّلت الخروج. قائمتك وسجلك ما زالا على هذا الجهاز.");paint();
  });
+ // Small builders: every word from the database goes in as plain text, never as page code.
+ const el=(tag,text="",cls="")=>{const x=document.createElement(tag);x.textContent=text;if(cls)x.className=cls;return x};
+ const btn=(text,fn,cls="")=>{const b=el("button",text,cls);b.type="button";b.onclick=async()=>{if(b.disabled)return;b.disabled=true;try{await fn()}catch(e){console.warn("Account:",e);flash(...reason(e))}finally{b.disabled=false}};return b};
+ const when=t=>t?new Date(t).toLocaleString(lang==="ar"?"ar-EG":"en-GB",{dateStyle:"medium",timeStyle:"short"}):"";
+ const flash=(en,ar)=>{const p=$("admin").open?$("adminMsg"):$("acctMsg");p.textContent=say(en,ar);if(p===$("acctMsg"))notice=[en,ar]};
+ const KINDS_={"wrong-product":["Wrong product","منتج خاطئ"],"barcode-problem":["Wrong barcode or product","باركود أو منتج خاطئ"],"missing-allergy-warning":["Wrong or missing allergy warning","تحذير حساسية خاطئ أو ناقص"],"wrong-ingredients":["Wrong ingredients","مكونات خاطئة"],"missing-product":["Missing product","منتج غير موجود"],"scanner-problem":["Camera or scanner problem","مشكلة في الكاميرا أو المسح"],"website-problem":["Website problem","مشكلة في الموقع"],other:["Something else","شيء آخر"]};
+ const STATES={open:["New","جديد"],reviewing:["Reviewing","قيد المراجعة"],waiting:["Waiting for the user","بانتظار المستخدم"],resolved:["Resolved","تم الحل"],closed:["Closed","مغلق"]};
+ const two=(map,k)=>map[k]?say(...map[k]):String(k||"");
+ const ref=r=>"LC-"+String(r.ref_no??"").padStart(6,"0");
+ // One report, for the person who sent it and for an admin.
+ function reportCard(r,boss,who,again){
+  const d=el("details","","rep"),s=el("summary"),top=el("span");
+  top.append(el("b",two(KINDS_,r.category)),el("small",[ref(r),r.product_name,when(r.created_at)].filter(Boolean).join(" · ")));
+  s.append(top,el("i",two(STATES,r.status),"st st-"+(STATES[r.status]?r.status:"open")));d.append(s);
+  const body=el("div");d.append(body);
+  if(boss)body.append(el("small",who?[who.name,who.email].filter(Boolean).join(" · "):say("Sender not available","المرسل غير متاح")));
+  body.append(el("p",r.details||""));if(r.barcode)body.append(el("small",say("Barcode: ","الباركود: ")+r.barcode));
+  if(r.admin_response)body.append(el("p",say("Team: ","الفريق: ")+r.admin_response,"said"));
+  for(const m of [...(r.report_messages||[])].sort((a,b)=>a.id-b.id))body.append(el("p",(m.from_admin?say("Team: ","الفريق: "):boss?say("User: ","المستخدم: "):say("You: ","أنت: "))+m.body,"said"));
+  if(boss&&r.screenshot_path){const b=btn(say("Show the picture","اعرض الصورة"),async()=>{const u=need(await db.storage.from("report-shots").createSignedUrl(r.screenshot_path,300)).signedUrl,i=el("img");i.src=u;i.alt="";b.replaceWith(i)});body.append(b)}
+  if(boss||r.status==="waiting"){
+   const t=el("textarea");t.maxLength=2000;t.placeholder=say("Write a reply","اكتب رداً");t.setAttribute("aria-label",t.placeholder);
+   body.append(t,btn(say("Send reply","أرسل الرد"),async()=>{const v=t.value.trim();if(!v)return;need(await db.from("report_messages").insert({report_id:r.id,body:v}));await again()},"main"));
+  }
+  if(boss){
+   const pick=el("select");pick.setAttribute("aria-label",say("Status","الحالة"));for(const k in STATES)pick.add(new Option(two(STATES,k),k));pick.value=r.status;
+   const set=async v=>{const got=need(await db.from("reports").update({status:v}).eq("id",r.id).select("id"));if(!got?.length)throw Error("not saved");await again()};
+   pick.onchange=()=>set(pick.value).catch(e=>{pick.value=r.status;flash(...reason(e))});
+   const row=el("div","","row");row.append(pick,btn(say("Delete","حذف"),async()=>{
+    if(!confirm(say("Delete this report for good?","هل تريد حذف هذا البلاغ نهائياً؟")))return;
+    need(await db.from("reports").delete().eq("id",r.id));if(r.screenshot_path)await db.storage.from("report-shots").remove([r.screenshot_path]);await again()},"bad"));body.append(row);
+  }
+  if(!boss&&r.user_unread)d.addEventListener("toggle",()=>{db.rpc("mark_report_read",{p_id:r.id}).then(()=>{})},{once:true});
+  return d;
+ }
+ const empty=(en,ar)=>el("p",say(en,ar),"small none");
+
+ // Report a problem, for people who are signed in.
+ async function myReports(){
+  const rows=need(await db.from("reports").select("*,report_messages(*)").eq("user_id",user.id).order("created_at",{ascending:false}).limit(30))||[];
+  $("repMine").replaceChildren(...(rows.length?[el("h3",say("Your reports","بلاغاتك")),...rows.map(r=>reportCard(r,false,null,myReports))]:[]));
+ }
+ function openReport(){
+  if(!user){open_("in");return tell("Sign in first, so the team can answer you.","سجّل الدخول أولاً حتى يتمكن الفريق من الرد عليك.")}
+  open_("report");
+  $("repKind").replaceChildren(...Object.keys(KINDS_).filter(k=>k!=="wrong-product").map(k=>new Option(two(KINDS_,k),k)));
+  if(!$("repText").value){$("repName").value=src?.name&&src.name!==currentBarcode?src.name:"";$("repCode").value=currentBarcode||""}
+  $("repMine").replaceChildren();myReports().catch(e=>tell(...reason(e)));
+ }
+ $("repBtn").onclick=openReport;$("acctRep").onclick=openReport;
+ $("acctRepF").onsubmit=e=>{e.preventDefault();work(async()=>{
+  const details=$("repText").value.trim(),code=digits($("repCode").value).replace(/\D/g,"");
+  if(details.length<8)return tell("Please write a little more about the problem.","من فضلك اكتب المزيد عن المشكلة.");
+  if(code&&(code.length<8||code.length>14))return tell("A barcode has 8 to 14 digits.","الباركود من 8 إلى 14 رقماً.");
+  const r=need(await db.from("reports").insert({user_id:user.id,category:$("repKind").value,product_name:$("repName").value.trim().slice(0,180)||null,barcode:code||null,details}).select("ref_no").single());
+  $("repText").value="";tell("Thank you. Your report was sent: "+ref(r),"شكراً لك. أُرسل بلاغك: "+ref(r));await myReports().catch(()=>{});
+ })};
+
+ // Admin dashboard. The database refuses all of this to anyone who isn't an admin; hiding the button is only for tidiness.
+ let part="home",turnNo=0;
+ const PARTS={home:["Overview","نظرة عامة"],reports:["Reports","البلاغات"],people:["Accounts","الحسابات"],goods:["Products","المنتجات"]};
+ const loadPart={
+  async home(){
+   const [a,b]=await Promise.all([db.rpc("admin_dashboard_stats"),db.from("reports").select("id",{count:"exact",head:true}).in("status",["open","reviewing","waiting"])]);
+   const d=need(a),s=(Array.isArray(d)?d[0]:d)||{},open=b.error?s.open_reports:b.count,grid=el("div","","tiles");
+   for(const [n,en,ar,go] of [[open,"Open reports","بلاغات مفتوحة","reports"],[s.registered_users,"Accounts","حسابات","people"],[s.shared_products,"Products","منتجات","goods"],[s.guest_sessions,"Guest visits, teammate’s site","زيارات بدون حساب، موقع الزميل"],[s.scans_today,"Checks today, signed in","فحوص اليوم بحساب"],[s.total_scans,"All checks, signed in","كل الفحوص بحساب"],[s.total_reports,"All reports","كل البلاغات"],[s.resolved_reports,"Resolved reports","بلاغات تم حلها"]]){
+    const t=el(go?"button":"div","","tile");t.append(el("b",Number(n||0).toLocaleString(lang==="ar"?"ar-EG":"en-GB")),el("span",say(en,ar)));if(go){t.type="button";t.onclick=()=>showPart(go)}grid.append(t);
+   }
+   return [grid];
+  },
+  async reports(){
+   const [a,b]=await Promise.all([db.from("reports").select("*,report_messages(*)").order("created_at",{ascending:false}).limit(100),db.rpc("admin_reporters")]);
+   const rows=need(a)||[],who=new Map((b.data||[]).map(x=>[x.report_id,x])),done=r=>["resolved","closed"].includes(r.status);
+   if(!rows.length)return [empty("No reports yet.","لا توجد بلاغات بعد.")];
+   return [...rows].sort((x,y)=>done(x)-done(y)).map(r=>reportCard(r,true,who.get(r.id),()=>showPart("reports")));
+  },
+  async people(){
+   const rows=need(await db.rpc("admin_dashboard_accounts"))||[],find=el("input"),box=el("div","","rows");
+   find.type="search";find.placeholder=say("Search by name or email","ابحث بالاسم أو البريد");find.setAttribute("aria-label",find.placeholder);
+   const fill=()=>{const q=find.value.trim().toLowerCase(),got=rows.filter(r=>!q||[r.account_name,r.email].join(" ").toLowerCase().includes(q));
+    box.replaceChildren(...(got.length?got.map(r=>{const x=el("div","","person"),t=el("span"),name=r.account_name||r.email||"?";t.append(el("b",name),el("small",[r.account_name?r.email:"",when(r.created_at)].filter(Boolean).join(" · ")));x.append(el("i",name[0]),t);return x}):[empty("No account found.","لم نجد أي حساب.")]))};
+   find.oninput=fill;fill();return [el("p",say("Accounts: ","عدد الحسابات: ")+rows.length,"small"),find,box];
+  },
+  async goods(){
+   const rows=need(await db.from("products").select("barcode,product_name,ingredients_text,allergen_statement,source_url,updated_at").order("updated_at",{ascending:false}).limit(100))||[];
+   const f=el("form","","good"),field=(name,en,ar,tag="input")=>{const l=el("label",say(en,ar)),i=el(tag);i.name=name;i.dir="auto";l.append(i);f.append(l);return i};
+   const code=field("code","Barcode","الباركود"),name=field("name","Product name","اسم المنتج"),list_=field("list","Ingredients, copied from the pack","المكونات كما في العبوة","textarea"),warn=field("warn","Allergy warning on the pack (optional)","تحذير الحساسية على العبوة (اختياري)","textarea"),link=field("link","Source link (optional)","رابط المصدر (اختياري)");
+   code.inputMode="numeric";code.maxLength=20;name.maxLength=180;link.dir="ltr";
+   const put=r=>{code.value=r.barcode||"";name.value=r.product_name||"";list_.value=r.ingredients_text||"";warn.value=r.allergen_statement||"";link.value=r.source_url||"";f.scrollIntoView({block:"start"});code.focus()};
+   const row=el("div","","row"),save_=el("button",say("Save product","احفظ المنتج"),"main");row.append(save_);
+   if(currentBarcode&&fullList.trim())row.append(btn(say("Use my last check","استخدم آخر فحص"),()=>{put({barcode:currentBarcode,product_name:src?.name,ingredients_text:fullList,source_url:/^https:/.test(src?.url||"")?src.url:""});flash("Compare it with the real pack before you save.","قارنه بالعبوة الحقيقية قبل الحفظ.")}));
+   f.append(row);
+   f.onsubmit=async e=>{
+    e.preventDefault();if(save_.disabled)return;
+    const c=digits(code.value).replace(/\D/g,""),n=name.value.trim(),t=list_.value.trim(),u=link.value.trim();
+    if(!/^\d{8,14}$/.test(c))return flash("A barcode has 8 to 14 digits.","الباركود من 8 إلى 14 رقماً.");
+    if(!goodCode(c))return flash("This barcode has a wrong digit. Check it against the pack.","في الباركود رقم خاطئ. قارنه بالعبوة.");
+    if(!n)return flash("Write the product name.","اكتب اسم المنتج.");
+    if(t.length<5)return flash("Copy the ingredients from the pack.","انسخ المكونات من العبوة.");
+    if(u&&!/^https:\/\//i.test(u))return flash("The link must start with https://","يجب أن يبدأ الرابط بـ https://");
+    save_.disabled=true;
+    try{
+     const old=rows.find(r=>r.barcode===c)||need(await db.from("products").select("product_name").eq("barcode",c).maybeSingle());
+     if(old&&!confirm(say("This barcode is already saved as ","هذا الباركود محفوظ باسم ")+"“"+old.product_name+"”. "+say("Replace it?","هل تريد استبداله؟")))return;
+     const got=need(await db.from("products").upsert({barcode:c,product_name:n,ingredients_text:t,allergen_statement:warn.value.trim(),source_url:u||null,updated_by:user.id},{onConflict:"barcode"}).select("barcode"));
+     if(!got?.length)throw Error("not saved");
+     await showPart("goods");flash("Product saved. Scans of this barcode now use it.","حُفظ المنتج، وسيُستخدم عند مسح هذا الباركود.");
+    }catch(x){console.warn("Account:",x);flash(...reason(x))}finally{save_.disabled=false}
+   };
+   const box=el("div","","rows");
+   for(const r of rows){const x=el("div","","person"),t=el("span");t.append(el("b",r.product_name),el("small",r.barcode+" · "+when(r.updated_at)));x.append(t,btn(say("Edit","تعديل"),()=>put(r)),btn(say("Delete","حذف"),async()=>{if(!confirm(say("Delete this product for good? ","هل تريد حذف هذا المنتج نهائياً؟ ")+r.product_name))return;need(await db.from("products").delete().eq("barcode",r.barcode));await showPart("goods")},"bad"));box.append(x)}
+   if(!rows.length)box.append(empty("No products yet. Add the first one above.","لا توجد منتجات بعد. أضف أول منتج من الأعلى."));
+   return [f,box];
+  }
+ };
+ async function showPart(p){
+  part=p;const mine_=++turnNo;$("adminMsg").textContent="";
+  $("adminTabs").replaceChildren(...Object.keys(PARTS).map(k=>{const b=el("button",say(...PARTS[k]));b.type="button";b.setAttribute("aria-pressed",k===p);b.onclick=()=>showPart(k);return b}));
+  $("adminBody").replaceChildren(empty("Loading…","جارٍ التحميل…"));
+  try{const got=await loadPart[p]();if(mine_===turnNo)$("adminBody").replaceChildren(...got)}
+  catch(e){console.warn("Admin:",e);if(mine_===turnNo){$("adminBody").replaceChildren();flash("This couldn’t be loaded. Check your internet, and that this account is an admin.","تعذر التحميل. تحقق من الإنترنت ومن أن هذا الحساب مشرف.")}}
+ }
+ $("acctAdmin").onclick=()=>{$("acct").close();$("adminT").textContent=say("Admin dashboard","لوحة التحكم");$("admin").showModal();showPart("home")};
+ $("adminClose").onclick=()=>$("admin").close();
+ $("adminAgain").onclick=()=>showPart(part);
  $("acctBtn").onclick=()=>open_(user?"me":"in");
  $("acctClose").onclick=()=>$("acct").close();
  new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
@@ -2569,6 +2746,10 @@ if("serviceWorker" in navigator&&location.protocol==="https:"&&self===top)addEve
  const b=document.getElementById("install");let offer=null;
  addEventListener("beforeinstallprompt",e=>{e.preventDefault();offer=e;b.hidden=false});
  addEventListener("appinstalled",()=>{b.hidden=true});
- b.onclick=()=>{offer?.prompt();offer=null;b.hidden=true};
+ // iPhones and iPads have no install window, so the button explains the way in Safari.
+ const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone;if(apple)b.hidden=false;
+ b.onclick=()=>{
+  if(apple){b.textContent=document.documentElement.lang==="ar"?"في Safari: اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية»":"In Safari, tap Share, then “Add to Home Screen”";return}
+  offer?.prompt();offer=null;b.hidden=true};
 }
 </script></body></html>
