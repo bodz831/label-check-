@@ -1121,9 +1121,11 @@ for(const id of mine)if(!A.some(a=>a[0]==id))mine.delete(id);
 $("addBtn").onclick=add;
 $("own").onkeydown=e=>{if(e.key=="Enter")add()};
 $("otherBtn").onclick=()=>{const o=$("otherBox").hidden;$("otherBox").hidden=!o;$("otherBtn").setAttribute("aria-expanded",o);if(o)$("own").focus()};
+let shown=""; // the result on screen, so History can say the same
 function show(cls,title,msg){
  const v=$("verdict");v.className=cls;v.textContent="";
  const b=document.createElement("b");b.textContent=title;v.append(b,msg);
+ shown=["risk","likely","ok","possibleSafe","pack","manualCheck","cant","check"].find(k=>T[lang][k]===title)||"";
 }
 function stripAr(s){
  return String(s||"").replace(/[ ]{2,}/g," ").replace(/[ \t]*\n[ \t]*/g,"\n").trim();
@@ -1242,7 +1244,7 @@ function record(v){
  const text=fullList.trim(),x=text.length>6000?text.slice(0,6000)+" [?]":text;if(!text)return;
  // Keep where the text came from, so opening it later gives the same answer.
  const s=lookup&&src?Object.fromEntries(["name","url","foreign","complete","trusted","barcodeVerified","sourceCount","sourceConflict","unverifiedOnline","noList","item","sources","sourcesChecked"].map(k=>[k,src[k]])):null;
- hist=[{t:Date.now(),v,x,s,a:[...mine],f:byOcr?"o":lookup?"l":""},...hist.filter(h=>h.x!==x)].slice(0,20);
+ hist=[{t:Date.now(),v,k:shown,x,s,a:[...mine],f:byOcr?"o":lookup?"l":""},...hist.filter(h=>h.x!==x)].slice(0,20);
  saveHist();showHist();
 }
 function showHist(){
@@ -1251,7 +1253,7 @@ function showHist(){
  for(const h of hist){
   const b=document.createElement("button");b.className="h-"+h.v;
   const when=new Date(h.t).toLocaleString(lang=="ar"?"ar-EG":"en-GB",{dateStyle:"medium",timeStyle:"short"});
-  b.textContent=t[h.v]+" – "+when+"\n"+String(h.x).replace(/\s+/g," ").slice(0,70)+"\n"+h.a.map(id=>A.some(a=>a[0]==id)?name(id):id).join(lang==="ar"?"، ":", ");
+  b.textContent=(t[h.k]||t[h.v])+" – "+when+"\n"+String(h.x).replace(/\s+/g," ").slice(0,70)+"\n"+h.a.map(id=>A.some(a=>a[0]==id)?name(id):id).join(lang==="ar"?"، ":", ");
   b.onclick=()=>{if($("go").disabled)return;fullList=h.x;byOcr=h.f=="o";lookup=h.f=="l";src=h.s?{...h.s}:null;currentBarcode="";$("paste").value="";showSource();check()};
   $("hist").append(b);
  }
@@ -1357,7 +1359,7 @@ async function fromOFF(code){
  const sg=p.nutriments?.sugars_100g;
  const text=ing+(own?"":tags(T[lang].ingredientsFrom,p.ingredients_tags?.filter(x=>String(x).startsWith(lang==="ar"?"ar:":"en:"))))+tags(T[lang].containsLabel,p.allergens_tags)+tags(T[lang].mayContainLabel,p.traces_tags);
  const names=[...new Set([p.product_name,p.product_name_en,p.product_name_ar].filter(Boolean))];
- return {full:!!ing,text,item:["beauty","petfood"].includes(p.product_type)?null:{name:[...names,p.brands].filter(Boolean).join(" · "),kind:(p.categories_tags||[]).map(c=>String(c).replace(/^\w\w:/,"").replace(/-/g," ")).join(", ")},foreign:!own&&!!ing&&!["en","ar"].includes(p.lang),compareText:p.ingredients_text_en||ing,
+ return {full:!!ing,text,item:["beauty","petfood"].includes(p.product_type)?null:{name:[...names,p.brands].filter(Boolean).join(" · "),names,brand:String(p.brands||""),kind:(p.categories_tags||[]).map(c=>String(c).replace(/^\w\w:/,"").replace(/-/g," ")).join(", ")},foreign:!own&&!!ing&&!["en","ar"].includes(p.lang),compareText:p.ingredients_text_en||ing,
   name:[p.brands,title].filter(Boolean).join(" ")||code,enName:[p.brands,p.product_name_en||p.product_name||""].filter(Boolean).join(" ").trim()||code,
   img:p.image_front_small_url,url:"https://world.openfoodfacts.org/product/"+code,
   complete:!!ing,trusted:!!ing,barcodeVerified:true,sourceType:"Open Food Facts",
@@ -1407,7 +1409,13 @@ function searchScore(query,title){
  let hits=0;for(const w of q)if(t.has(w))hits++;
  return hits/q.size;
 }
-async function searchIngredients(name){
+// A list found by name counts only for the same brand and the same product: "feta cheese" from another company can have other ingredients.
+function sameProduct(item,brand,title){
+ const inBrand=String(item.brand).split(/[,،]/).some(b=>tokens(b).size&&searchScore(b,brand+" "+title)==1);
+ const own=x=>{const b=tokens(item.brand+" "+brand);return [...tokens(x)].filter(w=>!b.has(w)).join(" ")};
+ return inBrand&&item.names.some(n=>{const a=own(n),b=own(title);return a&&b&&searchScore(a,b)>=0.75&&searchScore(b,a)>=0.75});
+}
+async function searchIngredients(name,who){
  const q=String(name||"").replace(/\s+/g," ").trim();
  if(q.length<2)return null;
  let best=null,bestScore=0;
@@ -1416,7 +1424,7 @@ async function searchIngredients(name){
   for(const item of j.hits||[]){
    const title=[...[item.brands||[]].flat().map(b=>String(b).replace(/^\w\w:/,"")),item.product_name].filter(Boolean).join(" ");
    const score=searchScore(q,title),ing=item.ingredients_text||"";
-   if(score<0.5||score<=bestScore||!looksLikeList(ing))continue;
+   if(score<0.5||score<=bestScore||!looksLikeList(ing)||!sameProduct(who,[item.brands||[]].flat().map(b=>String(b).replace(/^\w\w:/,"")).join(" "),item.product_name||""))continue;
    bestScore=score;
    best={text:ing+tagLine("Contains",item.allergens_tags)+tagLine("May contain",item.traces_tags),name:title||q,url:"https://world.openfoodfacts.org/product/"+encodeURIComponent(item.code),origin:"Open Food Facts search",foreign:!["en","ar"].includes(item.lang),unverifiedOnline:true};
   }
@@ -1427,7 +1435,7 @@ async function searchIngredients(name){
   for(const f of j.foods||[]){
    const title=((f.brandOwner||f.brandName||"")+" "+(f.description||"")).trim();
    const score=searchScore(q,title);
-   if(score>=0.5&&looksLikeList(f.ingredients||"")&&score>bestScore){
+   if(score>=0.5&&looksLikeList(f.ingredients||"")&&score>bestScore&&sameProduct(who,(f.brandOwner||"")+" "+(f.brandName||""),f.description||"")){
     bestScore=score;best={text:f.ingredients,name:title,url:"https://fdc.nal.usda.gov/food-details/"+f.fdcId+"/nutrients",origin:"USDA name search",unverifiedOnline:true};
    }
   }
@@ -1619,17 +1627,17 @@ async function find(raw){
   fullList=[saved.text,p?.text].filter(Boolean).join("\n");byOcr=true;showSource();say("fromSaved");
   return check();
  }
- if(known&&!tagHit&&!(p?.full&&p?.text)){
-  say("searching",known);
-  try{
-   const web=await searchIngredients(known);
-   if(web){p={...p,...web,text:[p?.text,web.text].filter(Boolean).join("\n"),full:true,complete:true,trusted:false,barcodeVerified:false,sourceCount:0,sourceConflict:false,sources:p?.sources||[],sourcesChecked:checked,url:web.url||p?.url,unverifiedOnline:true};}
-  }catch(e){}
- }
  const item={name:"",kind:"",...(p?.item||off?.item)};
  if(HELPER&&!tagHit&&!(p?.full&&p?.text)&&!(off&&!off.item)){
   say("askingAI",known||code);
   try{const h=await helperSearch(code,item);item.ai=h.ai;checked.push(names.ai);if(h.list){p={...(p||{}),...h.list,name:known||code,sourcesChecked:checked}}}catch(e){down.push(names.ai)}
+ }
+ if(known&&item.brand&&item.names?.length&&!tagHit&&!(p?.full&&p?.text)){
+  say("searching",known);
+  try{
+   const web=await searchIngredients(known,item);
+   if(web){p={...p,...web,text:[p?.text,web.text].filter(Boolean).join("\n"),full:true,complete:true,trusted:false,barcodeVerified:false,sourceCount:0,sourceConflict:false,sources:p?.sources||[],sourcesChecked:checked,url:web.url||p?.url,unverifiedOnline:true};}
+  }catch(e){}
  }
  if(ask&&!tagHit&&!(p?.full&&p?.text)){
   try{const w=await claudeSearch(code,known);if(w){p={...(p||{}),...w,sourcesChecked:checked};known=w.name;}}catch(e){}
