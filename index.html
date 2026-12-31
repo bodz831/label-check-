@@ -579,7 +579,7 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
 @media(min-width:1000px),(min-width:600px) and (hover:hover) and (pointer:fine){
   body[data-tab=scanner] #more{display:block}
   body[data-tab=scanner] #p-scanner{min-height:calc(100vh - var(--top) - 72px)}
-  #more{padding:0 var(--pad) 8vh;text-align:center}
+  #more{padding:0 var(--pad);text-align:center}
   #more h3{margin:0;font-size:clamp(1.875rem,3.6vw,2.625rem);font-weight:700;line-height:1.3;letter-spacing:-.025em;text-wrap:balance}
   html[dir=rtl] #more h3{letter-spacing:0;line-height:1.45}
   #hint{display:flex;flex-direction:column;align-items:center;gap:4px;height:72px;margin:0 auto;padding:6px 20px;background:none!important;color:var(--soft);font-size:.9375rem;font-weight:500}
@@ -595,19 +595,19 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
   #more .demo em{margin-inline:0 .12em}
   #names>p:last-child{max-width:34em;margin-top:32px;font-size:1.25rem;line-height:1.65;color:var(--soft);text-wrap:pretty}
 
-  /* The answers pile up like labels as the page scrolls */
-  #answers ul{list-style:none;max-width:740px;margin:44px auto 0;padding:0}
-  #answers li{--cut:52px;position:sticky;top:calc(var(--top) + 20px + var(--k)*84px);display:grid;align-content:start;gap:12px;min-height:230px;margin-bottom:34px;padding:12px 28px 24px;padding-inline-end:76px;border-radius:26px;text-align:start;font-size:1.0625rem;line-height:1.6;clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%)}
+  /* Each part fills the window, so a scroll can stop on it */
+  #answers{display:grid;align-content:center;min-height:86vh}
+  #answers ul{list-style:none;max-width:740px;width:100%;margin:28px auto 0;padding:0}
+  #answers li{--cut:52px;position:relative;display:grid;align-content:start;gap:12px;min-height:172px;margin-bottom:20px;padding:12px 28px 24px;padding-inline-end:76px;border-radius:26px;text-align:start;font-size:1.0625rem;line-height:1.6;clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%)}
   html[dir=rtl] #answers li{clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%,0 var(--cut))}
   #answers li::after{content:"";position:absolute;top:0;right:0;width:var(--cut);height:var(--cut);border-bottom-left-radius:15px;background:rgba(255,255,255,.4)}
   html[dir=rtl] #answers li::after{right:auto;left:0;border-radius:0 0 15px 0}
-  #answers ul::after{content:"";display:block;height:70px}
   #answers b{font-size:2.5rem;font-weight:700;line-height:1.5}
-  #answers li:nth-child(1){--k:0}#answers li:nth-child(2){--k:1}
+  #answers li:last-child{margin-bottom:0}
   #answers .risk{background:var(--red);color:#fff}
   #answers .ok{background:var(--green);color:#fff}
 
-  #last{display:grid;align-content:center;justify-items:center;gap:18px;min-height:66vh}
+  #last{display:grid;align-content:center;justify-items:center;gap:18px;min-height:86vh}
   #last h3{max-width:17em}
   #last p{max-width:34em;font-size:1.125rem;line-height:1.65;color:var(--soft);text-wrap:pretty}
   #again{min-height:58px;margin-top:10px;padding:0 34px;border-radius:18px;background:var(--act)!important;color:var(--act-ink);font-size:1.125rem;font-weight:600;box-shadow:0 0 0 1px rgba(215,250,102,.18),0 6px 26px -2px var(--glow-c);animation:breathe-glow 3.2s ease-in-out infinite}
@@ -1795,7 +1795,7 @@ document.addEventListener("click",()=>setTimeout(showWords));
   },true);
  }
  const ease=()=>({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"instant":"smooth",block:"start"});
- $("hint").addEventListener("click",()=>$("names").scrollIntoView(ease()));
+ 
  $("again").addEventListener("click",()=>{scrollTo({top:0,behavior:ease().behavior});$("paste").focus({preventScroll:true})});
  // Laptop extras: menus under the tabs, smooth wheel scrolling, back to top.
  {
@@ -1847,24 +1847,64 @@ document.addEventListener("click",()=>setTimeout(showWords));
   addEventListener("pointerdown",e=>{if(owner&&!menu.contains(e.target)&&!owner.contains(e.target))shut()});
 
   // One turn of a mouse wheel glides instead of jumping. Trackpads are smooth already, so they are left alone.
-  let goal=null,at=0,then=0;
+  let goal=null,at=0,then=0,pace=95;
   const stop=()=>{goal=null};
   const glide=t=>{
    if(goal===null)return;
    if(Math.abs(scrollY-at)>3)return stop();
-   at+=(goal-at)*(1-Math.exp(-Math.max(0,Math.min(50,t-then))/95));then=Math.max(then,t);
+   at+=(goal-at)*(1-Math.exp(-Math.max(0,Math.min(50,t-then))/pace));then=Math.max(then,t);
    if(Math.abs(goal-at)<.6){at=goal;goal=null}
    scrollTo({top:at,behavior:"instant"});if(goal!==null)requestAnimationFrame(glide);
   };
+  // Under the Scanner every scroll goes on to the next part of the page and stops there.
+  // "free" is how far the Scanner itself scrolls, for a long answer. Nothing snaps inside it, or when a part is too tall for the window.
+  const parts=["names","answers","last"].map($);let rested=0;const swipe={last:0,sum:0,used:false,jumped:-1e4};
+  const stops=()=>{
+   if(now!=="scanner"||!live()||calm.matches||!parts[0].offsetHeight)return null;
+   const top=$("t-scanner").offsetHeight,room=innerHeight-top,end=root.scrollHeight-innerHeight,box=parts.map(p=>p.getBoundingClientRect());
+   if(box.some(b=>b.height>room+2))return null;
+   const free=Math.max(0,Math.round(box[0].top+scrollY-innerHeight));
+   return {free,list:[free,...box.map(b=>Math.min(end,Math.round(b.top+scrollY-top-(room-b.height)/2)))]};
+  };
+  const jump=to=>{const fresh=goal===null;pace=120;if(fresh){at=scrollY;then=performance.now()}goal=rested=to;if(fresh)requestAnimationFrame(glide)};
+  // Touchpad, keyboard and scroll bar move the page themselves. When they stop, the page settles on the closest part.
+  addEventListener("scrollend",()=>{
+   if(goal!==null)return;
+   const s=stops(),y=scrollY;if(!s||y<=s.free+3){rested=Math.min(y,s?s.free:y);return}
+   let to=s.list.reduce((a,b)=>Math.abs(b-y)<Math.abs(a-y)?b:a);
+   // A small push is enough to move on, otherwise the arrow keys would never leave a part.
+   if(Math.abs(to-rested)<4&&Math.abs(y-rested)>24)to=(y>rested?s.list.find(x=>x>y):s.list.findLast(x=>x<y))??to;
+   if(Math.abs(to-y)>3)jump(to);else rested=to;
+  });
   addEventListener("wheel",e=>{
-   if(!live()||calm.matches||e.defaultPrevented||e.ctrlKey||e.shiftKey||!e.deltaY||!e.wheelDeltaY||e.wheelDeltaY%120)return;
+   if(!live()||calm.matches||e.defaultPrevented||e.ctrlKey||e.shiftKey||!e.deltaY||!e.wheelDeltaY)return;
+   const touchpad=!!(e.wheelDeltaY%120);
    for(let n=e.target;n&&n!==document.body&&n!==root;n=n.parentElement)if(n.scrollHeight>n.clientHeight+1&&/auto|scroll/.test(getComputedStyle(n).overflowY))return;
+   const s=stops(),from=goal??scrollY,on=e.deltaY>0;let most=root.scrollHeight-innerHeight;
+   if(s){
+    if(on?from>=s.free-3:from>s.free+3){
+     e.preventDefault();
+     // One swipe on a touchpad is many small turns, and it keeps rolling after the fingers lift. All of it counts once.
+     if(touchpad){
+      const t=e.timeStamp,same=t-swipe.last<160;swipe.last=t;
+      if(!same){swipe.sum=0;swipe.used=false}
+      if(swipe.used||goal!==null)return;
+      swipe.sum+=e.deltaY;if(Math.abs(swipe.sum)<20)return;swipe.used=true;
+     }
+     // One turn, one part: more turns while it is still moving are ignored.
+     if(!touchpad&&(goal!==null&&Math.abs(goal-at)>30||e.timeStamp-swipe.jumped<600))return;
+     const to=on?s.list.find(x=>x>from+3):s.list.findLast(x=>x<from-3);if(to!==undefined){swipe.jumped=e.timeStamp;jump(to)}return;
+    }
+    most=s.free;
+   }
+   if(touchpad)return;
    e.preventDefault();
-   const fresh=goal===null;if(fresh){at=scrollY;then=performance.now()}
-   goal=Math.max(0,Math.min(root.scrollHeight-innerHeight,(fresh?at:goal)+e.deltaY*(e.deltaMode===1?34:1)));
+   const fresh=goal===null;pace=95;if(fresh){at=scrollY;then=performance.now()}
+   goal=Math.max(0,Math.min(most,(fresh?at:goal)+e.deltaY*(e.deltaMode===1?34:1)));
    if(fresh)requestAnimationFrame(glide);
   },{passive:false});
   addEventListener("pointerdown",stop);addEventListener("keydown",stop);
+  $("hint").addEventListener("click",()=>{const s=stops();if(s)jump(s.list[1]);else $("names").scrollIntoView(ease())});
 
   const far=()=>root.classList.toggle("far",scrollY>420);
   addEventListener("scroll",far,{passive:true});far();
