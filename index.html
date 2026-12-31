@@ -4,6 +4,25 @@
 <meta name="theme-color" content="#0f4a39">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-10 -10 84 84%22 fill=%22none%22%3E%3Crect x=%22-10%22 y=%22-10%22 width=%2284%22 height=%2284%22 rx=%2220%22 fill=%22%230f4a39%22/%3E%3Cpath fill=%22%23d7fa66%22 d=%22M16 4h23l17 17v27a12 12 0 0 1-12 12H16A12 12 0 0 1 4 48V16A12 12 0 0 1 16 4Z%22/%3E%3Cpath fill=%22%237fcfa9%22 d=%22M39 4l17 17H45a6 6 0 0 1-6-6Z%22/%3E%3Cpath stroke=%22%230f4a39%22 stroke-opacity=%22.45%22 stroke-width=%225%22 stroke-linecap=%22round%22 d=%22M15 18h13%22/%3E%3Cpath class=%22tick%22 pathLength=%221%22 stroke=%22%230f4a39%22 stroke-width=%228%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 d=%22m17 38 10 10 18-19%22/%3E%3C/svg%3E">
 <title>Label Check</title>
+<script>
+// Weak devices get a lighter page: same look, but the background, glows and long scroll effects hold still. Strong devices keep them all.
+{
+ const root=document.documentElement,n=navigator,key="lite";
+ let until=0;try{until=+localStorage.getItem(key)||0}catch(e){}
+ if(until>Date.now()||n.deviceMemory<=2||n.hardwareConcurrency<=2||n.connection?.saveData)root.classList.add("lite");
+ // Otherwise the page watches its own first moments, and switches if this device can't keep up. It tries the full look again after a week.
+ else addEventListener("load",()=>setTimeout(()=>{
+  let frames=0,start=0;
+  const count=t=>{
+   if(document.hidden)return;
+   start||=t;frames++;
+   if(t-start<1600)return requestAnimationFrame(count);
+   if(frames/(t-start)*1000<36){root.classList.add("lite");try{localStorage.setItem(key,Date.now()+6048e5)}catch(e){}}
+  };
+  requestAnimationFrame(count);
+ },1500));
+}
+</script>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
 
@@ -913,6 +932,11 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
   html{scroll-behavior:auto}
   *,*::before,*::after,::details-content{animation:none!important;transition:none!important}
 }
+/* Weak devices (the script at the top decides): nothing moves without a reason, and no blurring */
+.lite body::before,.lite body::after,.lite header::before{animation:none!important;will-change:auto}
+.lite .bar,.lite #tabs{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.lite :is(.scan #itemBtn,#go,#next,#again,.btn svg .sweep,.btn svg .blink),.lite :is(#hint,#toHist)::after{animation:none!important}
+.lite #p-scanner::after{filter:none!important;display:none!important}
 @media(prefers-contrast:more){:root{--soft:var(--ink);--hair:currentColor}}
 </style></head><body>
 <div class="bar"><b aria-hidden="true"><svg class="logo" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path fill="#d7fa66" d="M16 4h23l17 17v27a12 12 0 0 1-12 12H16A12 12 0 0 1 4 48V16A12 12 0 0 1 16 4Z"/><path fill="#7fcfa9" d="M39 4l17 17H45a6 6 0 0 1-6-6Z"/><path stroke="#0f4a39" stroke-opacity=".45" stroke-width="5" stroke-linecap="round" d="M15 18h13"/><path class="tick" pathLength="1" stroke="#0f4a39" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="m17 38 10 10 18-19"/></svg><span data-i="title"></span></b><div class="lang"><button data-l="en" lang="en">English</button><button data-l="ar" lang="ar">عربي</button></div></div>
@@ -2050,7 +2074,7 @@ document.addEventListener("click",()=>setTimeout(showWords));
  }
  // Scroll reveal: each row rises into place as it comes into view, once per visit to a tab.
  // Rows are never hidden while they wait, so nothing can get stuck out of sight. The answer is not part of this.
- const calm=matchMedia("(prefers-reduced-motion:reduce)"),mouse=matchMedia("(hover:hover) and (pointer:fine)");
+ const still=matchMedia("(prefers-reduced-motion:reduce)"),calm={get matches(){return still.matches||root.classList.contains("lite")}},mouse=matchMedia("(hover:hover) and (pointer:fine)");
  const rows=mouse.matches?"#hist button":"#chips button,#otherBtn,#wordsBox,#news,#credits,#for,.scan .btn,#hist button";
  let first=true;
  const seen=new IntersectionObserver(list=>{
