@@ -458,6 +458,42 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
 @keyframes settle{from{opacity:0;transform:translateY(14px)}}
 @keyframes floodside{from{clip-path:circle(0 at var(--ox) 76px)}to{clip-path:circle(170% at var(--ox) 76px)}}
 @media(max-height:480px) and (max-width:999px){#go{position:static}}
+/* Effects that follow a mouse: a soft light, cards that tilt, and a check button that leans towards the pointer */
+@property --glow{syntax:"<number>";inherits:true;initial-value:0}
+@media(hover:hover) and (pointer:fine){
+  :root{--glow:0;transition:--glow .5s;--light:174,235,207;--power:.5}
+  :root.lit{--glow:1}
+  .panel,#p-scanner::before,#p-history h2,#p-profile h2{
+    --spot:radial-gradient(circle 340px at var(--cx,50vw) var(--cy,50vh),rgba(var(--light),calc(var(--power)*var(--glow))),transparent);
+  }
+  header{background:radial-gradient(circle 260px at var(--cx,50vw) var(--cy,50vh),rgba(215,250,102,calc(.2*var(--glow))),transparent) fixed,var(--forest)}
+  .chips button,.scan .btn{--sheen:radial-gradient(circle 120px at var(--tx,50%) var(--ty,50%),rgba(255,255,255,.75),transparent)}
+  .chips .tilt.tilt,.scan .tilt.tilt{
+    z-index:1;position:relative;background-image:var(--sheen);
+    transform:perspective(520px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(16px) scale(var(--press,1));
+    box-shadow:0 14px 24px -12px rgba(8,60,42,.45);
+    transition:transform .14s ease-out,background-color .25s,box-shadow .25s;
+  }
+  .scan .tilt.tilt{box-shadow:inset 0 0 0 1.5px var(--hair),0 14px 24px -12px rgba(8,60,42,.45)}
+  .tilt:active{--press:.95}
+  #go{translate:var(--mx,0) var(--my,0);transition:translate var(--t-spring) var(--spring),transform var(--t-spring) var(--spring),background-color .25s,color .25s,box-shadow .25s,filter .25s}
+  #go.pull{transition-duration:.16s,.16s,.25s,.25s,.25s,.25s;transition-timing-function:ease-out;box-shadow:0 14px 28px -10px rgba(8,60,42,.6)}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-color-scheme:dark){
+  :root{--power:.16;--light:46,224,150}
+  .chips button,.scan .btn{--sheen:radial-gradient(circle 120px at var(--tx,50%) var(--ty,50%),rgba(174,235,207,.22),transparent)}
+  .chips button[aria-pressed=true]{--sheen:radial-gradient(circle 120px at var(--tx,50%) var(--ty,50%),rgba(255,255,255,.6),transparent)}
+}
+@media(min-width:600px) and (hover:hover) and (pointer:fine){
+  .panel{background:var(--spot) fixed}
+  #p-scanner::before{background:var(--spot) fixed,var(--bg)}
+}
+/* The menu never scrolls away; on a laptop the page title stays with it */
+@media(min-width:1000px),(min-width:600px) and (hover:hover) and (pointer:fine){
+  #p-profile h2,#p-history h2{position:sticky;top:0;z-index:2;align-self:start;margin:-14px 0 6px;padding:14px 0;background:var(--spot,none) fixed,var(--card)}
+  #p-history h2{grid-area:1/1/2/-1;margin-bottom:0}
+  #clearHist{grid-area:1/2;position:sticky;top:12px;z-index:3}
+}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after,::details-content{animation:none!important;transition:none!important}
@@ -1438,7 +1474,62 @@ document.addEventListener("click",()=>setTimeout(showWords));
   if(now){$("p-"+to).style.setProperty("--from",Math.sign(step)*flip*70+"px");$("p-"+to).classList.add("enter")}
   // The matches box could not measure itself while its tab was closed.
   if(to==="scanner"){const t=$("text");t.style.height="";if(t.value)t.style.height=t.scrollHeight+4+"px"}
-  now=to;scrollTo({top:left[to]||0,behavior:"instant"});if(focus)$("t-"+to).focus();
+  now=to;scrollTo({top:left[to]||0,behavior:"instant"});reveal($("p-"+to));if(focus)$("t-"+to).focus();
+ }
+ // Scroll reveal: each row rises into place as it comes into view, once per visit to a tab.
+ // Rows are never hidden while they wait, so nothing can get stuck out of sight. The answer is not part of this.
+ const calm=matchMedia("(prefers-reduced-motion:reduce)"),mouse=matchMedia("(hover:hover) and (pointer:fine)");
+ const rows="#chips button,#otherBtn,#wordsBox,#credits,#for,.scan .btn,#pasteBox,#hist button";
+ let first=true;
+ const seen=new IntersectionObserver(list=>{
+  let n=0;
+  for(const e of list){
+   if(!e.isIntersecting)continue;
+   seen.unobserve(e.target);
+   // On a phone the tab itself slides in, so only rows further down rise.
+   if(calm.matches||(first&&!mouse.matches))continue;
+   e.target.animate([{opacity:0,translate:"0 30px"},{opacity:1,translate:"0 0"}],{duration:560,delay:Math.min(n++,12)*28,fill:"backwards",easing:"cubic-bezier(.2,.9,.3,1)"});
+  }
+  first=false;
+ });
+ function reveal(panel){seen.disconnect();first=true;panel.querySelectorAll(rows).forEach(x=>seen.observe(x))}
+ // Effects that follow a mouse. Touch screens never run these.
+ {
+  const go=$("go"),live=()=>mouse.matches&&!calm.matches;
+  let x=0,y=0,px=0,py=0,frame=0,card=null;
+  const drop=()=>{if(card){card.classList.remove("tilt");card=null}};
+  const rest=()=>{go.classList.remove("pull");go.style.removeProperty("--mx");go.style.removeProperty("--my")};
+  const draw=()=>{
+   // The light trails slightly behind the pointer.
+   px+=(x-px)*.2;py+=(y-py)*.2;
+   root.style.setProperty("--cx",px.toFixed(1)+"px");root.style.setProperty("--cy",py.toFixed(1)+"px");
+   frame=Math.abs(x-px)+Math.abs(y-py)>.5?requestAnimationFrame(draw):0;
+  };
+  addEventListener("pointermove",e=>{
+   if(e.pointerType!=="mouse"||!live())return;
+   x=e.clientX;y=e.clientY;
+   if(!root.classList.contains("lit")){px=x;py=y;root.classList.add("lit")}
+   if(!frame)frame=requestAnimationFrame(draw);
+   const over=e.target.closest?.("#chips button,.scan .btn");
+   if(over!==card)drop();
+   if(over&&!over.matches(":disabled,:has(:disabled)")){
+    card=over;
+    const w=over.offsetWidth,h=over.offsetHeight,b=over.getBoundingClientRect(),u=Math.min(1,Math.max(0,(x-b.left)/b.width)),v=Math.min(1,Math.max(0,(y-b.top)/b.height));
+    over.style.setProperty("--ry",((u-.5)*16).toFixed(1)+"deg");over.style.setProperty("--rx",((.5-v)*20).toFixed(1)+"deg");
+    over.style.setProperty("--tx",(u*w).toFixed()+"px");over.style.setProperty("--ty",(v*h).toFixed()+"px");
+    over.classList.add("tilt");
+   }
+   // The check button leans towards a pointer that is on it or close to it.
+   if(go.disabled||!go.offsetWidth)return rest();
+   const b=go.getBoundingClientRect(),mx=parseFloat(go.style.getPropertyValue("--mx"))||0,my=parseFloat(go.style.getPropertyValue("--my"))||0;
+   const dx=x-(b.left-mx+b.width/2),dy=y-(b.top-my+b.height/2),near=46;
+   if(Math.abs(dx)<b.width/2+near&&Math.abs(dy)<b.height/2+near){
+    go.classList.add("pull");
+    go.style.setProperty("--mx",(dx/(b.width/2+near)*16).toFixed(1)+"px");go.style.setProperty("--my",(dy/(b.height/2+near)*12).toFixed(1)+"px");
+   }else rest();
+  },{passive:true});
+  const leave=()=>{root.classList.remove("lit");drop();rest()};
+  root.addEventListener("pointerleave",leave);addEventListener("blur",leave);
  }
  names.forEach((n,i)=>{
   $("t-"+n).addEventListener("click",()=>open(n));
