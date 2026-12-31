@@ -313,7 +313,7 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
 #none b{display:block;margin-bottom:4px;font-size:1.25rem;color:var(--ink)}
 #histBox:not([hidden])+#none{display:none}
 
-#idle{display:none}
+#idle,#mine,#next{display:none}
 @media(min-width:600px) and (max-width:999px){.chips{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* Laptop: a side menu, the work on one side and the answer on the other.
@@ -352,15 +352,34 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
   button{border-radius:12px}
 
   #p-profile,#p-history{max-width:1120px;padding:44px clamp(32px,4vw,64px) 56px}
-  #p-profile>section{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,320px);grid-template-rows:auto auto auto auto 1fr;column-gap:clamp(32px,4vw,64px)}
-  #p-profile h2{grid-column:1/-1}
-  .chips{grid-column:1;grid-row:2/6;align-content:start;grid-template-columns:repeat(auto-fill,minmax(165px,1fr))}
-  .chips button{min-height:50px}
-  #otherBtn{grid-column:2;grid-row:2;margin:0;min-height:50px}
-  #otherBox{grid-column:2;grid-row:3}
-  #wordsBox{grid-column:2;grid-row:4;margin:8px 0 0}
-  #words{max-height:50vh;overflow:auto}
-  #credits{margin-top:40px;padding-top:8px;border-top:1px solid var(--hair)}
+  /* Profile: one sentence that fills in as words are picked */
+  #p-profile{display:flex;flex-direction:column;max-width:1180px}
+  #p-profile>section{display:flex;flex-wrap:wrap;align-items:center;align-content:start;gap:10px;flex:1;padding-top:clamp(0px,6vh,72px)}
+  #p-profile>section::after{content:"";order:2;flex:0 0 100%}
+  #p-profile h2{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%)}
+  /* It keeps room for two lines, so the words below stay still while it fills in. */
+  #mine{--big:clamp(2.25rem,5.2vw,4.25rem);display:block;align-content:end;flex:0 0 100%;min-height:calc(var(--big)*2.75);margin-bottom:clamp(12px,3vh,28px);font-size:var(--big);line-height:1.22;font-weight:700;letter-spacing:-.035em;text-wrap:balance}
+  html[dir=rtl] #mine{letter-spacing:0;line-height:1.4}
+  #mine[data-size=m]{font-size:clamp(1.625rem,3.5vw,2.875rem)}
+  #mine[data-size=s]{font-size:clamp(1.125rem,2.1vw,1.75rem)!important;line-height:1.5!important;letter-spacing:-.02em}
+  #mine mark{display:inline-block;margin-inline-end:.08em;padding:0 .24em;border-radius:.26em;background:var(--lime);color:#0b2b20;line-height:1.2;overflow-wrap:anywhere}
+  html[dir=rtl] #mine mark{line-height:1.4}
+  #mine mark.new{animation:pop var(--t-spring) var(--spring)}
+  .chips{display:contents}
+  .chips button,#otherBtn{flex:none;width:auto;max-width:100%;min-height:46px;margin:0;padding:6px 18px;border-radius:999px;background-color:transparent;color:var(--ink);font-size:1.0625rem;font-weight:550;box-shadow:inset 0 0 0 1.5px var(--hair)}
+  .chips button::after{display:none}
+  .chips button[aria-pressed=true]{background-color:var(--lime);color:#0b2b20;box-shadow:none}
+  #otherBtn{gap:9px;color:var(--tint);box-shadow:none;padding-inline:14px}
+  #otherBtn::after{order:-1;width:14px;height:14px}
+  #otherBox{order:1;flex:0 1 460px;margin-inline-end:max(0px,100% - 460px)}
+  #next:not([hidden]){display:block}
+  #next{order:3;min-height:54px;margin-top:clamp(4px,2vh,18px);padding:0 30px;border-radius:999px;background:var(--act);color:var(--act-ink);font-size:1.0625rem;font-weight:650;animation:pop var(--t-spring) var(--spring)}
+  #next:hover:not(:disabled){background:var(--act);filter:brightness(1.08)}
+  #wordsBox{order:4;flex:0 0 100%;margin:4px 0 0}
+  #wordsBox summary,#credits summary{width:fit-content;min-height:40px;font-size:.9375rem;font-weight:550;color:var(--soft)}
+  #wordsBox summary:hover,#credits summary:hover{color:var(--tint)}
+  #words{max-height:32vh;overflow:auto}
+  #credits{margin-top:12px}
 
   #p-scanner{display:grid;grid-template-columns:clamp(360px,33vw,460px) minmax(0,1fr);grid-template-rows:repeat(5,auto) 1fr;padding:0}
   #p-scanner>*{grid-column:1;margin:0 32px}
@@ -440,8 +459,6 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
   .lang:has([data-l=ar][aria-pressed=true])::before{transform:translateY(100%)}
   .lang button{padding:0 2px;font-size:.8125rem}
   #p-profile,#p-history{padding:32px 28px 40px}
-  #p-profile>section{grid-template-columns:minmax(0,1fr) minmax(190px,240px);column-gap:28px}
-  .chips{grid-template-columns:repeat(auto-fill,minmax(136px,1fr))}
   #p-scanner{grid-template-columns:minmax(276px,44%) minmax(0,1fr)}
   #p-scanner>*,#for.none,#go{margin-inline:20px}
   #p-scanner .scan{grid-template-columns:1fr;margin-bottom:6px}
@@ -451,10 +468,6 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
   #verdict b,html[dir=rtl] #verdict b{font-size:1.75rem}
   #idle .demo{font-size:clamp(1.5rem,3.7vw,2.25rem)}
 }
-@media(min-width:600px) and (max-width:739px) and (hover:hover) and (pointer:fine){
-  #p-profile>section{display:block}
-  .chips{margin-bottom:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
-}
 @keyframes settle{from{opacity:0;transform:translateY(14px)}}
 @keyframes floodside{from{clip-path:circle(0 at var(--ox) 76px)}to{clip-path:circle(170% at var(--ox) 76px)}}
 @media(max-height:480px) and (max-width:999px){#go{position:static}}
@@ -463,7 +476,7 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
 @media(hover:hover) and (pointer:fine){
   :root{--glow:0;transition:--glow .5s;--light:174,235,207;--power:.5}
   :root.lit{--glow:1}
-  .panel,#p-scanner::before,#p-history h2,#p-profile h2{
+  .panel,#p-scanner::before,#p-history h2{
     --spot:radial-gradient(circle 340px at var(--cx,50vw) var(--cy,50vh),rgba(var(--light),calc(var(--power)*var(--glow))),transparent);
   }
   header{background:radial-gradient(circle 260px at var(--cx,50vw) var(--cy,50vh),rgba(215,250,102,calc(.2*var(--glow))),transparent) fixed,var(--forest)}
@@ -490,7 +503,7 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
 }
 /* The menu never scrolls away; on a laptop the page title stays with it */
 @media(min-width:1000px),(min-width:600px) and (hover:hover) and (pointer:fine){
-  #p-profile h2,#p-history h2{position:sticky;top:0;z-index:2;align-self:start;margin:-14px 0 6px;padding:14px 0;background:var(--spot,none) fixed,var(--card)}
+  #p-history h2{position:sticky;top:0;z-index:2;align-self:start;margin:-14px 0 6px;padding:14px 0;background:var(--spot,none) fixed,var(--card)}
   #p-history h2{grid-area:1/1/2/-1;margin-bottom:0}
   #clearHist{grid-area:1/2;position:sticky;top:12px;z-index:3}
 }
@@ -507,10 +520,10 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
 </header>
 <main>
 <div class="panel" id="p-profile" role="tabpanel" aria-labelledby="t-profile" tabindex="-1" hidden>
-<section><h2 data-i="yours"></h2><div class="chips" id="chips"></div>
+<section><h2 data-i="yours"></h2><p id="mine" hidden></p><div class="chips" id="chips"></div>
 <details id="wordsBox"><summary data-i="words"></summary><p id="words" class="small"></p></details>
 <button id="otherBtn" data-i="other" aria-expanded="false"></button>
-<div id="otherBox" hidden><p class="small" data-i="otherHint"></p><div class="add"><input id="own" maxlength="60" dir="auto"><button id="addBtn" data-i="add"></button></div><p class="small" id="ownMsg" role="status"></p><div id="ownList"></div></div></section>
+<div id="otherBox" hidden><p class="small" data-i="otherHint"></p><div class="add"><input id="own" maxlength="60" dir="auto"><button id="addBtn" data-i="add"></button></div><p class="small" id="ownMsg" role="status"></p><div id="ownList"></div></div><button id="next" hidden><span data-t="en">Start scanning</span><span data-t="ar">ابدأ الفحص</span></button></section>
 
 <details id="credits"><summary data-i="credits"></summary>
 <p class="small"><b data-i="creditData"></b>: <bdi dir="ltr"><a href="https://world.openfoodfacts.org" target="_blank" rel="noopener" dir="ltr">Open Food Facts</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener" dir="ltr">ODbL</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener" dir="ltr">CC BY-SA</a> images) · <a href="https://fdc.nal.usda.gov" target="_blank" rel="noopener" dir="ltr">USDA FoodData Central</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener" dir="ltr">CC0</a>)</bdi></p>
@@ -1547,6 +1560,22 @@ document.addEventListener("click",()=>setTimeout(showWords));
   $("for").classList.toggle("none",!list.length);
   $("forList").textContent=list.length?list.join(ar?"، ":", "):ar?"اختر حساسيتك أولاً":"Pick your allergies first";
  };
+ // On a laptop, Profile says the chosen allergies as one sentence.
+ let said=new Set();
+ const say=()=>{
+  const list=chosen(),ar=root.lang==="ar",line=$("mine");
+  line.textContent=list.length?(ar?"لديّ حساسية من ":"I’m allergic to "):ar?"ما الذي يسبب لك الحساسية؟":"What are you allergic to?";
+  list.forEach(name=>{
+   const word=document.createElement("mark");word.textContent=name;word.dir="auto";
+   if(!said.has(name))word.className="new";
+   line.append(word," ");
+  });
+  line.dataset.size=list.length>7?"s":list.length>3?"m":"l";
+  said=new Set(list);line.hidden=false;$("next").hidden=!list.length;
+ };
+ $("next").addEventListener("click",()=>{open("scanner");$("t-scanner").focus({preventScroll:true})});
+ new MutationObserver(say).observe($("chips"),{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["aria-pressed"]});
+ say();
  new MutationObserver(showFor).observe($("chips"),{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["aria-pressed"]});
  // A laptop has room for the typing box, and typing is easier there than using a camera.
  if(matchMedia("(min-width:1000px),(min-width:600px) and (hover:hover) and (pointer:fine)").matches)$("pasteBox").open=true;
