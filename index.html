@@ -524,6 +524,57 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
   :root{--light:rgba(120,235,180,calc(.17*var(--glow)));--shine:rgba(174,235,207,.25)}
 }
 @media(min-width:600px) and (hover:hover) and (pointer:fine){.panel{background:var(--spot) fixed}}
+/* Laptop: light rays, shadows, glowing main buttons, and parts that ease in when a tab opens */
+@media(min-width:1000px),(min-width:600px) and (hover:hover) and (pointer:fine){
+  :root{
+    --ray:rgba(20,150,95,.17);--ray-2:rgba(150,205,60,.2);--glow-c:rgba(20,140,90,.55);
+    --shade:0 2px 4px rgba(16,40,30,.05),0 26px 56px -22px rgba(16,40,30,.4);
+  }
+  /* The light comes from behind the top bar and sways slowly */
+  body::before,body::after{
+    content:"";position:fixed;z-index:-1;left:50%;top:-34vh;width:max(150vw,1500px);height:150vh;margin-left:calc(max(150vw,1500px)/-2);
+    transform-origin:50% 0;pointer-events:none;will-change:transform;
+    -webkit-mask:radial-gradient(ellipse 52% 78% at 50% 0,#000 12%,transparent 100%);mask:radial-gradient(ellipse 52% 78% at 50% 0,#000 12%,transparent 100%);
+  }
+  body::before{background:conic-gradient(from 90deg at 50% 0,transparent 32deg,var(--ray) 40deg,transparent 47deg 58deg,var(--ray) 67deg,transparent 73deg 84deg,var(--ray) 91deg,transparent 101deg 112deg,var(--ray) 118deg,transparent 125deg 134deg,var(--ray) 142deg,transparent 150deg);animation:sway 17s ease-in-out infinite alternate}
+  body::after{background:conic-gradient(from 90deg at 50% 0,transparent 44deg,var(--ray-2) 51deg,transparent 57deg 74deg,var(--ray-2) 79deg,transparent 86deg 98deg,var(--ray-2) 106deg,transparent 111deg 126deg,var(--ray-2) 131deg,transparent 138deg);animation:sway 23s ease-in-out infinite alternate-reverse}
+  html{background:var(--bg)}body{background:none}
+  /* The bar and the History title turn solid once the page scrolls under them */
+  .bar{background-color:transparent;transition:none}
+  .down .bar{background-color:var(--bg)}
+  html:not(.down) #p-history h2{background:none}
+
+  .chips:has([aria-pressed=true]),#p-profile .chips:has([aria-pressed=true])~#otherBox,#hist{box-shadow:var(--shade)}
+  #p-profile .chips:has([aria-pressed=true]){position:relative;z-index:1;box-shadow:none}
+  #p-profile #otherBox{z-index:2;box-shadow:var(--shade)}
+  #next{position:relative;z-index:3}
+  #p-profile #otherBox:has(#pick:not([hidden])){z-index:4}
+  /* The answer throws a shadow in its own color */
+  #p-scanner:has(#result:not([hidden]))::after{content:"";grid-area:6/1/7/-1;z-index:-1;margin:34px 26px -12px;border-radius:28px;background:var(--cast,#000);filter:blur(26px);opacity:.5;animation:arrive .6s .2s ease-in-out backwards}
+  #p-scanner:has(.risk){--cast:var(--red)}#p-scanner:has(.ok){--cast:var(--green)}#p-scanner:has(.check){--cast:#d99a10}#p-scanner:has(.possible){--cast:#c9ae5a}
+
+  #p-scanner #go:not(:disabled),#next,#addBtn{box-shadow:0 0 0 1px rgba(215,250,102,.18),0 6px 26px -2px var(--glow-c)}
+  #p-scanner #go:not(:disabled),#next:not([hidden]){animation:breathe-glow 3.2s ease-in-out infinite}
+  #p-scanner #go:hover:not(:disabled),#next:hover{animation-play-state:paused;box-shadow:0 0 0 1px rgba(215,250,102,.3),0 8px 40px 2px var(--glow-c)}
+  .scan .btn:hover{box-shadow:0 6px 24px -4px var(--glow-c)}
+
+  #ask{animation:ease-in .7s ease-in-out backwards}
+  #p-scanner::before,#pasteBox,#p-scanner .scan{animation:ease-in .7s .12s ease-in-out backwards}
+  #p-scanner #go:not(:disabled){animation:ease-in .7s .12s ease-in-out backwards,breathe-glow 3.2s .9s ease-in-out infinite}
+  #for{animation:ease-in .7s .26s ease-in-out backwards}
+  #fixNote+p{animation:ease-in .7s .34s ease-in-out backwards}
+  #p-profile h2,#p-history h2{animation:ease-in .6s ease-in-out backwards}
+  #p-profile .chips,#p-profile #otherBox,#hist{animation:ease-in .6s .12s ease-in-out backwards}
+  #next:not([hidden]){animation:ease-in .6s .22s ease-in-out backwards,breathe-glow 3.2s .9s ease-in-out infinite}
+  #wordsBox,#credits,#clearHist{animation:ease-in .6s .32s ease-in-out backwards}
+}
+@media(min-width:1000px) and (prefers-color-scheme:dark),(min-width:600px) and (hover:hover) and (pointer:fine) and (prefers-color-scheme:dark){
+  :root{--ray:rgba(150,240,195,.15);--ray-2:rgba(215,250,102,.12);--glow-c:rgba(200,245,90,.42);--shade:0 2px 4px rgba(0,0,0,.25),0 30px 60px -20px rgba(0,0,0,.85)}
+}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes ease-in{from{opacity:0;transform:translateY(22px)}}
+@keyframes arrive{from{opacity:0}}
+@keyframes breathe-glow{50%{box-shadow:0 0 0 1px rgba(215,250,102,.3),0 8px 42px 4px var(--glow-c)}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after,::details-content{animation:none!important;transition:none!important}
@@ -1470,6 +1521,9 @@ document.addEventListener("click",()=>setTimeout(showWords));
  const $=id=>document.getElementById(id),root=document.documentElement,result=$("result"),verdict=$("verdict");
  // The small title appears in the top bar once the big one has scrolled away.
  new IntersectionObserver(([e])=>root.classList.toggle("scrolled",!e.isIntersecting),{rootMargin:"-60px 0px 0px"}).observe(document.querySelector("h1"));
+ // The bar is see-through at the top of the page and solid once something scrolls under it.
+ const down=()=>root.classList.toggle("down",scrollY>4);
+ addEventListener("scroll",down,{passive:true});down();
  // Play the answer's animation for a new answer, but not when only the language changed.
  let shown="";
  const forget=()=>{shown=""};
@@ -1509,7 +1563,7 @@ document.addEventListener("click",()=>setTimeout(showWords));
  // Scroll reveal: each row rises into place as it comes into view, once per visit to a tab.
  // Rows are never hidden while they wait, so nothing can get stuck out of sight. The answer is not part of this.
  const calm=matchMedia("(prefers-reduced-motion:reduce)"),mouse=matchMedia("(hover:hover) and (pointer:fine)");
- const rows="#chips button,#otherBtn,#wordsBox,#credits,#for,.scan .btn,#hist button";
+ const rows=mouse.matches?"#hist button":"#chips button,#otherBtn,#wordsBox,#credits,#for,.scan .btn,#hist button";
  let first=true;
  const seen=new IntersectionObserver(list=>{
   let n=0;
