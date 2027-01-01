@@ -1969,7 +1969,8 @@ function estimate(item){
  if(type)for(const h of scan(type))if(A.findIndex(a=>a[0]==h.name)>=N)add(h.name,true,"kind",type.slice(h.s,h.e));
  for(const id of item?.ai||[])add(id,true,"aiSays","");
  // The person's own words, and hidden names, can be in the usual ingredients too.
- const likely=usual(item);if(likely)for(const h of scan(likely))add(h.name,h.level=="risk","aiSays",likely.slice(h.s,h.e));
+ // Both languages are searched, because a typed allergy may have a name in only one of them.
+ for(const likely of new Set([usual(item),String(item?.usual||""),String(item?.usualAr||"")]))if(likely)for(const h of scan(likely))add(h.name,h.level=="risk","aiSays",likely.slice(h.s,h.e));
  return out;
 }
 // Shows the ingredients themselves under the answer, with the words that matter marked.
@@ -2002,11 +2003,12 @@ function showEstimate(est){
 function showMissing(quiet){
  const t=T[lang],est=estimate(src.item);
  $("result").hidden=false;$("why").textContent=$("label").textContent="";box("");
- // The AI never hears about the person's own typed allergies, so its estimate says nothing about them.
- const own=A.slice(N).filter(a=>mine.has(a[0])).map(a=>name(a[0])),guessed=mine.size&&usual(src.item);
+ // The AI never hears about the person's own typed allergies, so the page looks for them in the estimate itself. That needs a name in a language the estimate has.
+ const has=y=>/[\u0621-\u064A]/.test(y)?src.item?.usualAr:/[a-z]/i.test(y)&&src.item?.usual;
+ const own=A.slice(N).filter(a=>mine.has(a[0])&&!list(a[3]).some(has)).map(a=>name(a[0])),guessed=mine.size&&usual(src.item);
  if(est.length)showEstimate(est);
- else if(guessed&&!own.length)show("possible",t.possibleSafe,t.possibleSafeM);
- else show("check",t.cant,guessed?t.notRuledOut.replace("{list}",()=>own.join(lang=="ar"?"، ":", ")):src.nameOnly?t.noIng:t.noList);
+ else if(guessed&&!own.length&&!src.item.weak)show("possible",t.possibleSafe,t.possibleSafeM);
+ else show("check",t.cant,guessed&&own.length?t.notRuledOut.replace("{list}",()=>own.join(lang=="ar"?"، ":", ")):src.nameOnly?t.noIng:t.noList);
  showUsual(src.item);
  const b=document.createElement("button");b.textContent=t.shoot;b.style.cssText="display:block;margin-top:12px;background:#fff;color:#14201c";
  const item={code:currentBarcode,name:src.name};b.onclick=()=>{openPhoto(item)};
@@ -2021,7 +2023,7 @@ async function helperSearch(code,item){
  const res=await go().catch(e=>{if(Date.now()-start>6000)throw e;return go()});
  if(!res.ok)throw new Error(res.status);
  const j=await res.json(),f=j?.found;
- return {usual:String(j?.usual||""),usualAr:String(j?.usualAr||""),ai:Array.isArray(j?.typical)?j.typical.filter(x=>A.some(a=>a[0]===x)):[],
+ return {weak:j?.weak===true,usual:String(j?.usual||""),usualAr:String(j?.usualAr||""),ai:Array.isArray(j?.typical)?j.typical.filter(x=>A.some(a=>a[0]===x)):[],
   list:f&&String(f.ingredients||"").trim()&&/^https:\/\//.test(f.url)?{text:String(f.ingredients),url:f.url,full:true,complete:true,trusted:false,barcodeVerified:false,sourceCount:0,sourceConflict:false,unverifiedOnline:true,exact:f.exact===true}:null};
 }
 async function claudeSearch(code,known){
@@ -2096,7 +2098,7 @@ async function find(raw){
  const item={name:"",kind:"",...(p?.item||off?.item)};
  if(HELPER&&!tagHit&&!(p?.full&&p?.text)&&!(off&&!off.item)){
   say("askingAI",known||code);
-  try{const h=await helperSearch(code,item);item.ai=h.ai;item.usual=h.usual;item.usualAr=h.usualAr;checked.push(names.ai);if(h.list){p={...(p||{}),...h.list,name:known||code,sourcesChecked:checked}}}catch(e){down.push(names.ai)}
+  try{const h=await helperSearch(code,item);item.ai=h.ai;item.usual=h.usual;item.usualAr=h.usualAr;item.weak=h.weak;checked.push(names.ai);if(h.list){p={...(p||{}),...h.list,name:known||code,sourcesChecked:checked}}}catch(e){down.push(names.ai)}
  }
  if(known&&item.brand&&item.names?.length&&!tagHit&&!(p?.full&&p?.text)){
   say("searching",known);
