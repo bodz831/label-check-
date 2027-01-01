@@ -169,12 +169,15 @@ async function sameProduct(env, code, name, kind, page, list) {
 // What this kind of food is usually made with. The site always shows it as an estimate, never as this product's list.
 async function guess(env, code, name, kind) {
   if (!name) return { usual: "", typical: [] };
-  const json = await askJSON(env, 'You help people with food allergies. Reply with one JSON object only:\n{"usual": string, "usual_ar": string, "typical": [string]}\n' +
+  const ask = use => askJSON(env, 'You help people with food allergies. Reply with one JSON object only:\n{"usual": string, "usual_ar": string, "typical": [string]}\n' +
     '"usual" is what this kind of product is usually made with, in English, separated by commas, at most 15 ingredients, judged from its name and type. Use "" if they do not tell you what the food is.\n' +
     '"usual_ar" is the same list in Arabic.\n' +
     '"typical" names every allergen that this kind of product usually contains, using only these words: ' + ALLERGENS.join(", ") + '. Use [] if you do not know what the food is.',
-    about(code, name, kind), 600, 9000);
-  return { usual: clean(json.usual, 500), usualAr: clean(json.usual_ar, 500), typical: (Array.isArray(json.typical) ? json.typical : []).filter(a => ALLERGENS.includes(a)) };
+    about(code, name, kind), 600, 9000, use);
+  // Z.ai's estimates left out allergens, so one of those is marked weak and the site never says "Possibly safe" from it.
+  let weak = false;
+  const json = await ask("check").catch(() => { weak = true; return ask("text"); });
+  return { usual: clean(json.usual, 500), usualAr: clean(json.usual_ar, 500), typical: (Array.isArray(json.typical) ? json.typical : []).filter(a => ALLERGENS.includes(a)), ...(weak && { weak }) };
 }
 
 // Looks for the list twice at most: first with the barcode, then by name alone, because shop pages rarely show a barcode.
@@ -306,7 +309,7 @@ export default {
       if (!/^\d{8,14}$/.test(code)) return reply({ error: "bad barcode" }, 400);
       const name = clean(body.name, 120).split("·").map(s => s.trim()).filter(s => s && !PRICE.test(s)).join(" · "), kind = clean(body.kind, 200), key = code + "|" + name;
       if (known.has(key)) return reply(known.get(key));
-      const kept = await env.MEMORY?.get("v2|" + key.slice(0, 400), "json").catch(() => null);
+      const kept = await env.MEMORY?.get("v3|" + key.slice(0, 400), "json").catch(() => null);
       if (kept) return reply(kept);
       const [list, likely] = await Promise.allSettled([findList(env, code, name, kind), guess(env, code, name, kind)]);
       const { found, searched, done } = list.value || { found: null, searched: false };
@@ -316,10 +319,10 @@ export default {
       // Only a complete answer is kept, so a slow moment is tried again next time.
       if (known.size > 2000) known.clear();
       // "exact" is null when no AI could do the second check.
-      if (searched && done && found?.exact !== null && likely.status === "fulfilled") {
+      if (searched && done && found?.exact !== null && likely.status === "fulfilled" && !likely.value.weak) {
         known.set(key, answer);
         // A list found online is kept for 30 days. "Nothing found" is tried again after 3.
-        ctx?.waitUntil(env.MEMORY?.put("v2|" + key.slice(0, 400), JSON.stringify(answer), { expirationTtl: 86400 * (found ? 30 : 3) }).catch(() => {}) ?? Promise.resolve());
+        ctx?.waitUntil(env.MEMORY?.put("v3|" + key.slice(0, 400), JSON.stringify(answer), { expirationTtl: 86400 * (found ? 30 : 3) }).catch(() => {}) ?? Promise.resolve());
       }
       return reply(answer);
     }
