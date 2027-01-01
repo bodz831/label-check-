@@ -179,7 +179,8 @@ export default {
       if (known.has(key)) return reply(known.get(key));
       const [list, likely] = await Promise.allSettled([findList(env, code, name, kind), guess(env, code, name, kind)]);
       const { found, searched, done } = list.value || { found: null, searched: false };
-      if (!searched && likely.status !== "fulfilled") return reply({ error: "ai" }, 502);
+      // No AI answer, for example when the free daily allowance is used up, is said plainly: it is not the same as "nothing found".
+      if (!found && (likely.status !== "fulfilled" || (!name && !done))) return reply({ error: "ai" }, 502);
       const answer = { found, usual: "", usualAr: "", typical: [], ...(likely.value || {}), searched };
       // Only a complete answer is kept, so a slow moment is tried again next time.
       if (known.size > 2000) known.clear();
