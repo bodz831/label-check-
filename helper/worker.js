@@ -16,6 +16,8 @@ const SITE = "https://bodz831.github.io";
 const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const READER = "@cf/qwen/qwen3.8-27b"; // the best Arabic and English label reader on Cloudflare's free plan (compared 2026-12-31)
 const ALLERGENS = ["Peanuts","Tree nuts","Milk","Gluten","Shellfish","Soy","Egg","Fish","Sesame","Mustard","Celery","Sulphites","Corn","Coconut","Fava beans","Strawberry","Kiwi","Banana"];
+// Some records have a price where the brand should be.
+const PRICE = /^(?=.*\d).*(?:السعر|سعر|ريال|جنيه|درهم|دينار|\bprice\b|\bsar\b|\begp\b|\baed\b)/i;
 const PER_MINUTE = 12;
 const MAX_PHOTO = 4_000_000; // characters
 
@@ -136,6 +138,8 @@ async function readPages(env, code, name, kind, pages) {
 
 // The site may say Safe from a list only when this is true: a second check finds the very same product, in the same version, with its whole list.
 const VERSION = /stevia|sugar[- ]?free|no (?:added )?sugar|\blight\b|\blite\b|\bdiet\b|\bzero\b|lactose[- ]?free|gluten[- ]?free|\bvegan\b|ستيفيا|بدون سكر|لايت|دايت|زيرو/gi;
+// Words that only say what sort of food it is. A page may add one of them when it has every word of the pack's name.
+const SORT = ["halawa", "halva", "halvah", "halwa", "hallawa", "halaweh", "حلاوه", "حلاوة", "chips", "crisps", "noodles", "pasta", "juice", "drink", "water"];
 const PLAIN = ["the", "and", "of", "with", "by", "ml", "gm", "kg", "gr", "pack", "bar"];
 async function sameProduct(env, code, name, kind, page, list) {
   const versions = s => new Set((String(s).toLowerCase().match(VERSION) || []));
@@ -155,9 +159,11 @@ async function sameProduct(env, code, name, kind, page, list) {
   if ((page.url + " " + page.text).includes(bare(code))) return true;
   // Without it, the AI's word is not enough: "Galaxy" on the pack and "Galaxy Hazelnut" on the page are different foods.
   // So the page's product may have no word that the pack's name lacks, and the pack's name must say more than the brand.
-  const [own, brand] = [name.split("·").slice(0, -1).join(" ") || name, name.split("·").pop()], known = new Set(words(name + " " + kind).concat(PLAIN));
-  const more = words(own).filter(w => !words(brand).includes(w) && !PLAIN.includes(w)), listed = words(json.page_product).filter(w => !/\d/.test(w));
-  return json.same_brand === true && json.same_product === true && more.length > 0 && words(own).length > 1 && listed.length > 1 && listed.every(w => known.has(w));
+  // A missing brand is no reason to refuse when the name itself is long enough to settle it.
+  const cut = name.lastIndexOf("·"), own = words(cut < 0 ? name : name.slice(0, cut)), brand = cut < 0 ? [] : words(name.slice(cut + 1)), known = new Set(words(name + " " + kind).concat(PLAIN));
+  const more = own.filter(w => !brand.includes(w) && !PLAIN.includes(w)), listed = words(json.page_product).filter(w => !/\d/.test(w));
+  const all = more.length > 2 && more.every(w => listed.includes(w));
+  return json.same_brand === true && json.same_product === true && more.length > (cut < 0 ? 2 : 0) && own.length > 1 && listed.length > 1 && listed.every(w => known.has(w) || (all && SORT.includes(w)));
 }
 
 // What this kind of food is usually made with. The site always shows it as an estimate, never as this product's list.
@@ -227,9 +233,9 @@ export default {
       let body; try { body = await req.json(); } catch { return reply({ error: "bad request" }, 400); }
       const code = String(body?.code || "");
       if (!/^\d{8,14}$/.test(code)) return reply({ error: "bad barcode" }, 400);
-      const name = clean(body.name, 120), kind = clean(body.kind, 200), key = code + "|" + name;
+      const name = clean(body.name, 120).split("·").map(s => s.trim()).filter(s => s && !PRICE.test(s)).join(" · "), kind = clean(body.kind, 200), key = code + "|" + name;
       if (known.has(key)) return reply(known.get(key));
-      const kept = await env.MEMORY?.get("v1|" + key.slice(0, 400), "json").catch(() => null);
+      const kept = await env.MEMORY?.get("v2|" + key.slice(0, 400), "json").catch(() => null);
       if (kept) return reply(kept);
       const [list, likely] = await Promise.allSettled([findList(env, code, name, kind), guess(env, code, name, kind)]);
       const { found, searched, done } = list.value || { found: null, searched: false };
@@ -242,7 +248,7 @@ export default {
       if (searched && done && found?.exact !== null && likely.status === "fulfilled") {
         known.set(key, answer);
         // A list found online is kept for 30 days. "Nothing found" is tried again after 3.
-        ctx?.waitUntil(env.MEMORY?.put("v1|" + key.slice(0, 400), JSON.stringify(answer), { expirationTtl: 86400 * (found ? 30 : 3) }).catch(() => {}) ?? Promise.resolve());
+        ctx?.waitUntil(env.MEMORY?.put("v2|" + key.slice(0, 400), JSON.stringify(answer), { expirationTtl: 86400 * (found ? 30 : 3) }).catch(() => {}) ?? Promise.resolve());
       }
       return reply(answer);
     }
