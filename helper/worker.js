@@ -7,6 +7,7 @@
 //   Secret   USDA_KEY    USDA FoodData Central key (optional)
 //   Secret   GROQ_KEY        backup AI from groq.com (optional)
 //   Secret   OPENROUTER_KEY  second backup AI from openrouter.ai (optional)
+//   Secret   ZAI_KEY         last backup AI from z.ai (optional)
 //   KV       MEMORY      remembers the answers for barcodes, so a repeat scan uses no AI (optional)
 //
 // The site sends a barcode and what the databases say about the product, or a photo of a label to read.
@@ -59,22 +60,33 @@ async function search(env, code, query, name) {
 // Every AI here has a daily limit. They are tried in order, and the next one takes over when one is used up or down.
 // Use one account for each service: their rules forbid extra accounts to get around a limit.
 // Only the strong label reader, which Groq also runs, may read photos. Without it the device's own reader takes over.
-const GROQ = "https://api.groq.com/openai/v1/chat/completions", ROUTER = "https://openrouter.ai/api/v1/chat/completions";
+// "check" is the second look that lets the site say Safe.
+// Z.ai's free models are often overloaded, so they are last and get several tries. They may not read photos (theirs left out a word
+// and still said the list was whole) or do the "check", so an answer that needed Z.ai never makes a food Safe.
+const GROQ = "https://api.groq.com/openai/v1/chat/completions", ROUTER = "https://openrouter.ai/api/v1/chat/completions", ZAI = "https://api.z.ai/api/paas/v4/chat/completions";
 const BACKUPS = [
-  { id: "groq-text", key: "GROQ_KEY", url: GROQ, model: "openai/gpt-oss-120b", text: true, extra: 700, more: { reasoning_effort: "low" } },
-  { id: "groq-qwen", key: "GROQ_KEY", url: GROQ, model: "qwen/qwen3.8-27b", text: true, photo: true, extra: 0, more: { reasoning_effort: "none" } },
-  { id: "router", key: "OPENROUTER_KEY", url: ROUTER, model: "google/gemma-4-26b-a4b-it:free", text: true, extra: 0, more: { reasoning: { enabled: false } } },
+  { id: "groq-text", key: "GROQ_KEY", url: GROQ, model: "openai/gpt-oss-120b", text: true, check: true, extra: 700, more: { reasoning_effort: "low" } },
+  { id: "groq-qwen", key: "GROQ_KEY", url: GROQ, model: "qwen/qwen3.8-27b", text: true, check: true, photo: true, extra: 0, more: { reasoning_effort: "none" } },
+  { id: "router", key: "OPENROUTER_KEY", url: ROUTER, model: "google/gemma-4-26b-a4b-it:free", text: true, check: true, extra: 0, more: { reasoning: { enabled: false } } },
+  { id: "zai", key: "ZAI_KEY", url: ZAI, model: "glm-4.7-flash", other: "glm-4.5-flash", tries: 8, text: true, extra: 0, more: { thinking: { type: "disabled" } } },
 ];
 const resting = new Map(); // services that said "limit reached", and until when to leave them alone
 async function runAI(env, kind, messages, max_tokens, ms) {
   const end = Date.now() + ms;
   const jobs = [{ id: "cloudflare", run: () => env.AI.run(kind === "photo" ? READER : MODEL, { messages, max_tokens, temperature: 0, chat_template_kwargs: { enable_thinking: false } }) },
     ...BACKUPS.filter(b => b[kind] && env[b.key]).map(b => ({ id: b.id, run: async () => {
-      const res = await fetch(b.url, { method: "POST", signal: AbortSignal.timeout(Math.max(1, end - Date.now())), headers: { "Content-Type": "application/json", Authorization: "Bearer " + env[b.key] },
-        body: JSON.stringify({ model: b.model, messages, max_tokens: max_tokens + b.extra, temperature: 0, ...b.more }) });
-      if (!res.ok) throw new Error(res.status + " " + (await res.text()).slice(0, 300));
+      let res, n = 0;
+      for (;;) {
+        res = await fetch(b.url, { method: "POST", signal: AbortSignal.timeout(Math.max(1, end - Date.now())), headers: { "Content-Type": "application/json", Authorization: "Bearer " + env[b.key] },
+          body: JSON.stringify({ model: n % 2 ? b.other : b.model, messages, max_tokens: max_tokens + b.extra, temperature: 0, ...b.more }) });
+        if (res.ok) break;
+        const why = res.status + " " + (await res.text()).slice(0, 300);
+        // 1305 is Z.ai's "overloaded, try again": a moment later it often works.
+        if (++n >= (b.tries || 1) || !why.includes("1305") || end - Date.now() < 2000) throw new Error(why);
+        await new Promise(ok => setTimeout(ok, 400));
+      }
       const out = await res.json();
-      if (out.choices?.[0]?.finish_reason === "length" && kind === "text") throw new Error("cut off");
+      if (out.choices?.[0]?.finish_reason === "length" && kind !== "photo") throw new Error("cut off");
       return out;
     } }))].filter(j => !(resting.get(j.id) > Date.now()));
   let last = new Error("no AI left");
@@ -91,15 +103,15 @@ async function runAI(env, kind, messages, max_tokens, ms) {
       last = e;
       const m = String(e?.message || e);
       if (/4006|per day|daily|RPD|TPD/i.test(m)) resting.set(jobs[i].id, Date.now() + 600000);
-      else if (/429|401|403/.test(m)) resting.set(jobs[i].id, Date.now() + 30000);
+      else if (/429|401|403/.test(m) && !m.includes("1305")) resting.set(jobs[i].id, Date.now() + 30000);
     }
   }
   throw last;
 }
 
-async function askJSON(env, rules, ask, max_tokens, ms) {
+async function askJSON(env, rules, ask, max_tokens, ms, kind = "text") {
   // Thinking stays off: it took from 5 to more than 25 seconds, and the page stopped waiting.
-  const out = await runAI(env, "text", [{ role: "system", content: rules }, { role: "user", content: ask }], max_tokens, ms);
+  const out = await runAI(env, kind, [{ role: "system", content: rules }, { role: "user", content: ask }], max_tokens, ms);
   if (typeof out === "object") return out;
   const said = String(out);
   return JSON.parse(said.slice(said.indexOf("{"), said.lastIndexOf("}") + 1));
@@ -119,7 +131,7 @@ async function readPages(env, code, name, kind, pages) {
   // The list must really be on the page, and be a list: an invented one, or a shop line such as "Chocolate Dark 72%", is thrown away.
   const there = new Set(words(page.text)), mine = words(list);
   return mine.length > 2 && list.split(/[,;\u060c\u061b\u2022]/).length > 2 && mine.filter(w => there.has(w)).length / mine.length >= 0.95
-    ? { ingredients: list, url: page.url, exact: await sameProduct(env, code, name, kind, page, list).catch(() => false) } : null;
+    ? { ingredients: list, url: page.url, exact: await sameProduct(env, code, name, kind, page, list).catch(() => null) } : null;
 }
 
 // The site may say Safe from a list only when this is true: a second check finds the very same product, in the same version, with its whole list.
@@ -137,7 +149,7 @@ async function sameProduct(env, code, name, kind, page, list) {
     '"same_brand" is true only if the page names the same brand as PRODUCT.\n' +
     '"same_product" is true only if page_product is the same food in the same flavour and version as PRODUCT. If either one names a flavour, filling or version that the other does not, it is false. If PRODUCT is too general to tell which flavour it is, it is false.\n' +
     '"whole_list" is true only if LIST is the complete ingredient list from the page, with any allergy or "may contain" statement on the page, and not a summary, a few highlights or a description.',
-    about(code, name, kind) + "\n\nLIST: " + list + "\n\nPAGE: " + page.title + "\n" + page.url + "\n" + page.text, 300, 5000);
+    about(code, name, kind) + "\n\nLIST: " + list + "\n\nPAGE: " + page.title + "\n" + page.url + "\n" + page.text, 300, 5000, "check");
   if (json.whole_list !== true) return false;
   // The same barcode on the page settles which product it is.
   if ((page.url + " " + page.text).includes(bare(code))) return true;
@@ -189,7 +201,7 @@ Then write a last line: "STATUS: FULL" if the Arabic or the English list was rea
 Reply with the copied text and the last line only.`;
 async function readLabel(env, image) {
   const said = String(await runAI(env, "photo", [{ role: "user", content: [{ type: "text", text: READ }, { type: "image_url", image_url: { url: image } }] }], 1600, 40000)), status = said.match(/STATUS:\s*(FULL|PARTIAL|OTHER|NONE)/i)?.[1].toUpperCase();
-  const text = said.replace(/^.*STATUS:.*$/gim, "").replace(/(?:\[\?\][\s,،\-–]*){2,}/g, "[?] ").trim().slice(0, 6000);
+  const text = said.replace(/[*\s]*STATUS:.*$/gim, "").replace(/(?:\[\?\][\s,،\-–]*){2,}/g, "[?] ").trim().slice(0, 6000);
   // An answer that stopped before its last line is not a whole list.
   return { text: status === "NONE" ? "" : text, full: status === "FULL", other: status === "OTHER" };
 }
@@ -200,7 +212,7 @@ export default {
     const reply = (body, status = 200) => new Response(JSON.stringify(body), { status, headers });
     if (req.method === "OPTIONS") return new Response(null, { headers: { ...headers, "Access-Control-Allow-Methods": "GET, POST", "Access-Control-Allow-Headers": "Content-Type" } });
     const url = new URL(req.url);
-    if (url.pathname === "/") return reply({ ok: true, ai: !!env.AI, search: !!env.TAVILY_KEY, usda: !!env.USDA_KEY, backups: [env.GROQ_KEY && "groq", env.OPENROUTER_KEY && "openrouter"].filter(Boolean), memory: !!env.MEMORY });
+    if (url.pathname === "/") return reply({ ok: true, ai: !!env.AI, search: !!env.TAVILY_KEY, usda: !!env.USDA_KEY, backups: [env.GROQ_KEY && "groq", env.OPENROUTER_KEY && "openrouter", env.ZAI_KEY && "zai"].filter(Boolean), memory: !!env.MEMORY });
     if (origin !== SITE) return reply({ error: "wrong site" }, 403);
     if (tooMany(req.headers.get("CF-Connecting-IP") || "")) return reply({ error: "too many" }, 429);
 
@@ -226,7 +238,8 @@ export default {
       const answer = { found, usual: "", usualAr: "", typical: [], ...(likely.value || {}), searched };
       // Only a complete answer is kept, so a slow moment is tried again next time.
       if (known.size > 2000) known.clear();
-      if (searched && done && likely.status === "fulfilled") {
+      // "exact" is null when no AI could do the second check.
+      if (searched && done && found?.exact !== null && likely.status === "fulfilled") {
         known.set(key, answer);
         // A list found online is kept for 30 days. "Nothing found" is tried again after 3.
         ctx?.waitUntil(env.MEMORY?.put("v1|" + key.slice(0, 400), JSON.stringify(answer), { expirationTtl: 86400 * (found ? 30 : 3) }).catch(() => {}) ?? Promise.resolve());
