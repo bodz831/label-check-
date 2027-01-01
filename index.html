@@ -3047,7 +3047,7 @@ document.addEventListener("click",()=>setTimeout(showWords));
   row.replaceChildren(add_,...chats.map(c=>{
    const s=document.createElement("span"),b=document.createElement("button"),on=c===now_;b.type="button";b.dir="auto";b.textContent=c.name||say("New chat","محادثة جديدة");if(on){s.className="on";b.setAttribute("aria-current","true")}
    b.onclick=()=>{if(busy||on)return;now_=c;c.at=Date.now();chats=chats.filter(x=>x===c||x.m.length);store();draw()};s.append(b);
-   if(on&&c.m.length){const x=document.createElement("button");x.type="button";x.className="x";x.innerHTML=X;x.setAttribute("aria-label",say("Delete this chat","احذف هذه المحادثة"));x.onclick=()=>{if(busy||!confirm(say("Delete this chat?","هل تريد حذف هذه المحادثة؟")))return;chats=chats.filter(y=>y!==c);now_=chats[0]||null;if(!now_)fresh();store();draw()};s.append(x)}
+   if(on&&c.m.length){const x=document.createElement("button");x.type="button";x.className="x";x.innerHTML=X;x.setAttribute("aria-label",say("Delete this chat","احذف هذه المحادثة"));x.onclick=()=>{if(busy||!confirm(say("Delete this chat?","هل تريد حذف هذه المحادثة؟")))return;memo={};save("chatMemo","{}");chats=chats.filter(y=>y!==c);now_=chats[0]||null;if(!now_)fresh();store();draw()};s.append(x)}
    return s;
   }));
  };
@@ -3217,6 +3217,75 @@ document.addEventListener("click",()=>setTimeout(showWords));
    if(word("review","rate","قيم","تقييم")&&n<6){answer(say("Opening the review form.","أفتح نموذج التقييم."),"happy");leaveFor(()=>$("revBtn").click());return true}
    if(has(q,/^(?:sign|log) ?(?:in|out|up)|^(?:login|logout)|تسجيل (?:ال)?(?:دخول|خروج)/)){answer(say("Opening your account.","أفتح حسابك."),"happy");leaveFor(()=>$("acctBtn").click());return true}
   }
+  return facts(q);
+ };
+
+ /* ---- Food facts from the checker's own word lists, so these questions need no AI ---- */
+ const OFFER=()=>acts([[say("Scan the barcode","امسح الباركود"),scanNow,true],[say("Photograph the ingredients","صوّر المكونات"),photoNow]]);
+ const SETS=A.slice(0,N).map(a=>({id:a[0],own:[a[0],a[2]].map(norm),yes:new Set([...list(a[3]),...list(a[6])].map(norm)),may:new Set(list(a[4]).map(norm)),not:new Set(list(a[5]).map(norm))}));
+ // What the checker knows about a word. Only exact words and its usual spelling fixes count: a guess here could mislead.
+ const know=raw=>{
+  const w=raw.trim();if(!w||w.split(" ").length>3)return null;
+  for(const f of new Set([w,noAl(w),one(w),noAl(w).split(" ").map(x=>fix(ALIAS[x]||x)).join(" ")])){
+   // The checker itself reads the word, for all 18 allergies, so "peanut butter" is Peanuts and not Milk. A word it has never seen goes to the AI.
+   if(!f.split(" ").every(x=>known(x)||SETS.some(a=>a.yes.has(x)||a.may.has(x)||a.not.has(x))))continue;
+   const was=mine;let hits;try{mine=new Set(SETS.map(a=>a.id));hits=scan(f)}finally{mine=was}
+   const yes=[...new Set(hits.filter(h=>h.level==="risk").map(h=>h.name))],may=[...new Set(hits.map(h=>h.name))].filter(x=>!yes.includes(x));
+   const k={word:f,self:SETS.find(a=>a.own.some(n=>n===f||noAl(n)===f||one(n)===f))?.id,yes,may,not:SETS.filter(a=>a.not.has(f)&&!yes.includes(a.id)&&!may.includes(a.id)).map(a=>a.id)};
+   if(k.self||yes.length||may.length||k.not.length)return k;
+  }
+  return null;
+ };
+ const otherNames=id=>{const a=A.find(a=>a[0]===id),ar=lang==="ar";return [...new Set((a[3]+","+(a[4]||"")).split(",").filter(x=>x&&/[\u0600-\u06FF]/.test(x)===ar))].slice(0,14).join(comma())};
+ const fact=(k,w)=>[
+  k.self&&say(`On labels, ${name(k.self)} can also be written as: `,`قد يُكتب ${name(k.self)} على العبوات هكذا: `)+otherNames(k.self)+".",
+  !k.self&&k.yes.length&&say(`“${w}” counts as: ${names_(k.yes)}.`,`«${w}» من مصادر: ${names_(k.yes)}.`),
+  k.may.length&&say(`“${w}” can come from, or contain: ${names_(k.may)}. The pack or the maker can tell you.`,`«${w}» قد تأتي من أو تحتوي على: ${names_(k.may)}. تأكد من العبوة أو الشركة.`),
+  k.not.length&&say(`By itself, “${w}” isn’t counted as: ${names_(k.not)}. A product can have other ingredients, so check its list.`,`«${w}» وحدها لا تُحسب ضمن: ${names_(k.not)}. قد يحتوي المنتج على مكونات أخرى، فافحص قائمته.`),
+  [k.self,...k.yes,...k.may].some(x=>x&&mine.has(x))&&say("That’s about one of your allergies, so take care.","هذا يخص إحدى حساسياتك، فانتبه.")].filter(Boolean).join("\n");
+ const WHAT=/^(?:(?:hey|so|and|طب|هو|هي) )?(?:wh?at(?: i|')?s|wh?ats|what are|what does|what|tell me about|define|explain|ما هو|ما هي|ما معني|ما|ايه هو|ايه هي|ايه|يعني ايه|اشرح) (?:(?:a|an|the|is) )?(.+?)(?: mean| made of| made from)?$/,WHAT2=/^(?:(?:هو|هي) )?(.+?) (?:(?:ده|دي|دا|ديه) )?(?:ايه|يعني ايه|فيها ايه|فيه ايه|ايه ده|معناه ايه|معناها ايه)$/;
+ const EAT=/^(?:is|are) (?:the )?(.+?) (?:safe|ok|okay|fine|good)(?: for me| for us| to eat)*$|^(?:can|could|should|may) i (?:eat|have|drink|try) (?:some |a |an |the )?(.+)$|^(?:هل )?(?:ينفع|ممكن|اقدر|يمكنني|استطيع) (?:اني |ان )?(?:اكل|اشرب|اتناول) (.+)$|^(?:هل )?(.+?) (?:امن|امنه|امان)(?: لي| ليا| عليا)?$/;
+ const NAMES=/(?:names?|words?) (?:for|of) (.+)$|^(?:ايه |ما |ما هي )?(?:الاسماء|اسماء|اسامي|الاسامي)(?: (?:التانيه|الاخري|اخري|تانيه|المخفيه))* (?:ل|بتاعه |بتاع )?(.+?)(?: في المكونات)?$/;
+ const PAIR=/^(?:is there (?:any )?|(?:does|do|is|are) )(?:the )?(.+?) (?:in|have|has|contain|contains|from|made from|made of|a|an)(?: any| a)? (.+)$|^(?:هل )?(?:ال)?(.+?) (?:فيه|فيها|يحتوي علي|تحتوي علي|يحتوي|تحتوي|من) (.+)$/;
+ const HERE=/^(?:it|this|that|the list|this list|the ingredients|these ingredients|this food|this product|ده|دي|هذا|هذه|المنتج|المنتج ده|القائمه|المكونات)$/;
+ const idOf=t=>{const k=know(t);return k&&(k.self||k.yes.length===1&&k.yes[0]&&SETS.find(a=>a.id===k.yes[0]).own.some(n=>n===k.word)&&k.yes[0])||""};
+ // "Does this have milk?" is answered by the checker itself, for the ingredients on screen.
+ const inList=id=>{
+  const text=fullList.trim(),was=mine;let hits;if(!text)return false;
+  try{mine=new Set([id]);hits=scan(text)}finally{mine=was}
+  const bits=[...new Set(hits.map(h=>text.slice(h.s,h.e).replace(/\s+/g," ").trim()).filter(Boolean))];
+  if(bits.length)answer(say(`In the ingredients on screen I found ${name(id)}, or something that may be it: `,`وجدت في المكونات الظاهرة ما يدل على ${name(id)} أو قد يكون منه: `)+bits.map(b=>"“"+b+"”").join(comma())+".","worry");
+  else answer(say(`I didn’t find a word for ${name(id)} in the ingredients on screen. That isn’t a full check: read the pack too.`,`لم أجد كلمة تدل على ${name(id)} في المكونات الظاهرة. هذا ليس فحصاً كاملاً، فاقرأ العبوة أيضاً.`),"idle");
+  if(!mine.has(id))acts([[say("Add to my allergies: ","أضف إلى حساسياتي: ")+name(id),()=>change([id],[])]]);
+  return true;
+ };
+ // "A little", "if it's baked", "for my baby", doses: always the same answer, never left to the AI.
+ const SOME=/(?:^| )(?:how much|little|small|tiny|bit|bite|trace|traces|amount|baked|cooked|fried|boiled|baby|infant|toddler|dose|outgrow|outgrown|شويه|شويا|حته|قليل|قليله|كميه|صغيره|مطبوخ|مطبوخه|مخبوز|مخبوزه|مسلوق|مقلي|رضيع|الرضيع|طفلي|ابني|بنتي|جرعه|اثار)(?: |$)/,TAKE=/(?:^| )(?:eat|have|drink|try|give|take|taste|safe|ok|okay|allowed|hurt|outgrow|outgrown|dose|اكل|اكله|ياكل|تاكل|اشرب|يشرب|اجرب|ادي|اعطي|اعطيه|امن|امنه|ينفع|جرعه|يضر)(?: |$)/,CAN=/(?:^| )(?:can|could|may|should|is|are|will|would|how much|yes or no|what dose|هل|ينفع|ممكن|اقدر|كام|كم|يضر)(?: |$)/;
+ const facts=q=>{
+  const all=tidyText(q);
+  if(SOME.test(all)&&TAKE.test(all)&&CAN.test(all)){answer(say("Please ask a doctor first. With a food allergy, even a small amount can cause a reaction, and cooking or baking it doesn’t make it safe. I can’t say yes to this, so leave it out until the doctor answers.","اسأل الطبيب أولاً. مع حساسية الطعام قد تسبب كمية صغيرة جداً رد فعل، والطبخ أو الخبز لا يجعل الطعام آمناً. لا أستطيع أن أقول نعم، فابتعد عنه حتى يجيبك الطبيب."),"worry");return true}
+  const t=q.replace(/[,،:;؛]/g," ").replace(/\s+/g," ").trim(),pick=m=>m?.slice(1).find(Boolean)?.trim();
+  if(t.split(" ").length>10)return false;
+  const names=t.match(NAMES);if(names){const id=idOf(pick(names))||idOf(pick(names).replace(/^ل/,""));if(id){answer(fact({self:id,yes:[],may:[],not:[]},""),"happy");return true}}
+  const here=t.match(/^(?:is there|does (?:it|this|that)|any|هل|فيه|فيها|في|ده|دي)(?: .*)?$/)&&fullList.trim();
+  if(here){const rest=t.split(" ").filter(w=>!/^(?:is|there|does|it|this|that|any|have|has|contain|contains|in|from|the|list|هل|فيه|فيها|في|ده|دي|يحتوي|تحتوي|علي|من|هذا|هذه|المنتج)$/.test(w)).join(" "),id=rest&&idOf(rest);if(id&&/(?:^| )(?:it|this|that|there|any|list|ده|دي|فيه|فيها|هذا|هذه|المنتج)(?: |$)/.test(t))return inList(id)}
+  const pair=t.match(PAIR);
+  if(pair){
+   const [x,y]=pair.slice(1).filter(Boolean),flip=/^is there/.test(t),food=flip?y:x,part=idOf(flip?x:y),k=part&&!HERE.test(food)&&know(food);
+   if(k){
+    const w=food;
+    if(k.self===part||k.yes.includes(part)){answer(say("Yes. ","نعم. ")+fact({...k,self:"",yes:[part]},w),"worry");return true}
+    if(k.may.includes(part)){answer(say("It can. ","ممكن. ")+fact({...k,self:"",yes:[],may:[part],not:[]},w),"worry");return true}
+    if(k.not.includes(part)&&!k.yes.length&&!k.may.length){answer(fact(k,w),"idle");return true}
+   }
+  }
+  const eat=t.match(EAT);
+  if(eat){
+   const w=pick(eat),n=w.split(" ").length;if(n>3||HERE.test(w)||/(?:^| )(?:if|when|with|without|cooked|baked|little|bit|some|لو|مع|من غير|شويه)(?: |$)/.test(w))return false;
+   const k=know(w);answer((k?fact(k,w)+"\n":"")+say("I can’t tell you from its name whether it suits you. Scan it, and I’ll show you what the checker finds.","لا أستطيع أن أعرف من الاسم هل يناسبك. امسحه، وسأريك ما يجده الفاحص."),k&&(k.self||k.yes.length)?"worry":"idle");OFFER();return true;
+  }
+  const what=pick(t.match(WHAT))||pick(t.match(WHAT2)),k=what&&know(what);
+  if(k){answer(fact(k,what),[k.self,...k.yes].some(x=>x&&mine.has(x))?"worry":"happy");return true}
   return false;
  };
 
@@ -3244,22 +3313,29 @@ document.addEventListener("click",()=>setTimeout(showWords));
   if(DANGER.test(q)){danger();if(!ASKING.test(q))return}
   else if(ATE.test(q))danger();
   else if(local(q))return;
+  // An earlier question is added only when this one leans on it, and the ingredients only when it is about them.
+  const plain=tidyText(q),follows=plain.split(" ").length<4||/(?:^| )(?:it|its|that|this|they|them|those|these|one|ones|more|ده|دي|دا|هو|هي|هم|منهم|منه|منها|فيه|فيها|طب|كمان|بتاعه)(?: |$)/.test(plain),about=/(?:^| )(?:it|this|that|these|here|list|ingredients?|label|product|pack|food|screen|any|risky|ده|دي|دا|هذا|هذه|القائمه|المكونات|مكونات|المنتج|العبوه|فيه|فيها|منهم|الاكل|النتيجه)(?: |$)/.test(plain),key=lang+plain;
+  const kept=!follows&&!about&&memo[key];
+  if(kept&&Date.now()-kept.at<KEEP){fromAI.add(kept.t.slice(0,500));toAI.add(q.slice(0,500));answer(kept.t,MOODS[kept.m]||"happy");if(kept.d)suggest(kept.d);return}
   busy=true;lock_();if(mood!=="worry")feel("think",1e9);const w=waiting();let got={};
   try{
    const body={messages:now_.m.filter(m=>m.r!=="help").slice(-5).map(m=>({role:m.r==="me"?"user":"assistant",text:m.t.slice(0,500)}))};
-   if(!$("chatUse").hidden&&$("chatList").checked){body.list=fullList.trim().slice(0,1500);if(src?.name)body.name=String(src.name).slice(0,120)}
+   if(about&&!$("chatUse").hidden&&$("chatList").checked){body.list=fullList.trim().slice(0,1500);if(src?.name)body.name=String(src.name).slice(0,120)}
    // Only what was said to the AI goes back to it. Answers made on this page may name the saved allergies.
-   body.messages=body.messages.filter((m,i,all)=>m.role==="user"?i===all.length-1||toAI.has(m.text):fromAI.has(m.text));toAI.add(q.slice(0,500));
+   body.messages=body.messages.filter((m,i,all)=>m.role==="user"?i===all.length-1||toAI.has(m.text):fromAI.has(m.text));
+   body.messages=(follows?body.messages.slice(-3):body.messages.slice(-1)).map((m,i,all)=>i<all.length-1?{...m,text:m.text.slice(0,220)}:m);toAI.add(q.slice(0,500));
    const res=await fetch(HELPER+"/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:AbortSignal.timeout(20000)});got=await res.json();got.status=res.status;
   }catch(e){}
   w.remove();busy=false;lock_();
-  if(got.text){fromAI.add(got.text.slice(0,500));answer(got.text,MOODS[got.mood]||"happy");if(got.do)suggest(got.do)}
+  if(got.text){if(!follows&&!about){const old=Object.keys(memo).sort((a,b)=>memo[a].at-memo[b].at);for(const k of old.slice(0,Math.max(0,old.length-39)))delete memo[k];memo[key]={t:got.text,m:got.mood,d:got.do,at:Date.now()};save("chatMemo",JSON.stringify(memo))}fromAI.add(got.text.slice(0,500));answer(got.text,MOODS[got.mood]||"happy");if(got.do)suggest(got.do)}
   else if(got.refused){answer(say("I can’t say whether a food is safe to eat. Let’s check it in the Scanner, and read the pack too.","لا أستطيع أن أقول إن الطعام مناسب للأكل. لنفحصه في الماسح، واقرأ العبوة أيضاً."),"worry");suggest({act:"scan"})}
   else if(got.day)answer(say("I’ve answered all the questions I can for today. Scanning still works, and I can still use the site for you.","أجبت عن كل ما أستطيع من أسئلة اليوم. الفحص ما زال يعمل، وما زلت أستخدم الموقع بدلاً منك."),"sleep");
   else if(got.status===429)answer(say("Many people are asking right now. Try again in a minute.","كثيرون يسألون الآن. حاول مرة أخرى بعد دقيقة."),"sad");
   else answer(navigator.onLine?say("I couldn’t get an answer. Try again in a moment.","لم أحصل على إجابة. حاول مرة أخرى بعد قليل."):say("You’re offline. I can still change your allergies and open tabs, but questions need internet.","أنت غير متصل بالإنترنت. ما زلت أغيّر حساسياتك وأفتح الأقسام، لكن الأسئلة تحتاج إلى الإنترنت."),"sad");
  }
  const toAI=new Set(),fromAI=new Set();
+ // The same question asked again is answered from this device. Deleting a chat forgets these answers too.
+ let memo={};try{const v=JSON.parse(read("chatMemo")||"{}");if(v&&typeof v==="object"&&!Array.isArray(v))for(const k in v)if(typeof v[k]?.t==="string"&&Date.now()-v[k].at<KEEP)memo[k]=v[k]}catch(e){}
 
  /* ---- Opening and closing ---- */
  const dress=()=>{
