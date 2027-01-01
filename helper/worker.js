@@ -5,6 +5,10 @@
 //   Binding  AI          Workers AI
 //   Secret   TAVILY_KEY  web search key from tavily.com (optional: without it there is only the AI estimate)
 //   Secret   USDA_KEY    USDA FoodData Central key (optional)
+//   Secret   GROQ_KEY        backup AI from groq.com (optional)
+//   Secret   OPENROUTER_KEY  second backup AI from openrouter.ai (optional)
+//   Secret   ZAI_KEY         last backup AI from z.ai (optional)
+//   KV       MEMORY      remembers the answers for barcodes, so a repeat scan uses no AI (optional)
 //
 // The site sends a barcode and what the databases say about the product, or a photo of a label to read.
 // It never sends anyone's allergies. Photos are read and forgotten: this file never stores or logs them.
@@ -12,6 +16,8 @@ const SITE = "https://bodz831.github.io";
 const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const READER = "@cf/qwen/qwen3.8-27b"; // the best Arabic and English label reader on Cloudflare's free plan (compared 2026-12-31)
 const ALLERGENS = ["Peanuts","Tree nuts","Milk","Gluten","Shellfish","Soy","Egg","Fish","Sesame","Mustard","Celery","Sulphites","Corn","Coconut","Fava beans","Strawberry","Kiwi","Banana"];
+// Some records have a price where the brand should be.
+const PRICE = /^(?=.*\d).*(?:السعر|سعر|ريال|جنيه|درهم|دينار|\bprice\b|\bsar\b|\begp\b|\baed\b)/i;
 const PER_MINUTE = 12;
 const MAX_PHOTO = 4_000_000; // characters
 
@@ -53,11 +59,63 @@ async function search(env, code, query, name) {
   return pages.slice(0, 5);
 }
 
-async function askJSON(env, rules, ask, max_tokens, ms) {
+// Every AI here has a daily limit. They are tried in order, and the next one takes over when one is used up or down.
+// Use one account for each service: their rules forbid extra accounts to get around a limit.
+// Only the strong label reader, which Groq also runs, may read photos. Without it the device's own reader takes over.
+// "check" is the second look that lets the site say Safe.
+// Z.ai's free models are often overloaded, so they are last and get several tries. They may not read photos (theirs left out a word
+// and still said the list was whole) or do the "check", so an answer that needed Z.ai never makes a food Safe.
+const GROQ = "https://api.groq.com/openai/v1/chat/completions", ROUTER = "https://openrouter.ai/api/v1/chat/completions", ZAI = "https://api.z.ai/api/paas/v4/chat/completions";
+const BACKUPS = [
+  { id: "groq-text", key: "GROQ_KEY", url: GROQ, model: "openai/gpt-oss-120b", text: true, check: true, extra: 700, more: { reasoning_effort: "low" } },
+  { id: "groq-qwen", key: "GROQ_KEY", url: GROQ, model: "qwen/qwen3.8-27b", text: true, check: true, photo: true, extra: 0, more: { reasoning_effort: "none" } },
+  { id: "router", key: "OPENROUTER_KEY", url: ROUTER, model: "google/gemma-4-26b-a4b-it:free", text: true, check: true, extra: 0, more: { reasoning: { enabled: false } } },
+  { id: "zai", key: "ZAI_KEY", url: ZAI, model: "glm-4.7-flash", other: "glm-4.5-flash", tries: 8, text: true, extra: 0, more: { thinking: { type: "disabled" } } },
+];
+const resting = new Map(); // services that said "limit reached", and until when to leave them alone
+async function runAI(env, kind, messages, max_tokens, ms) {
+  const end = Date.now() + ms;
+  const jobs = [{ id: "cloudflare", run: () => env.AI.run(kind === "photo" ? READER : MODEL, { messages, max_tokens, temperature: 0, chat_template_kwargs: { enable_thinking: false } }) },
+    ...BACKUPS.filter(b => b[kind] && env[b.key]).map(b => ({ id: b.id, run: async () => {
+      let res, n = 0;
+      for (;;) {
+        res = await fetch(b.url, { method: "POST", signal: AbortSignal.timeout(Math.max(1, end - Date.now())), headers: { "Content-Type": "application/json", Authorization: "Bearer " + env[b.key] },
+          body: JSON.stringify({ model: n % 2 ? b.other : b.model, messages, max_tokens: max_tokens + b.extra, temperature: 0, ...b.more }) });
+        if (res.ok) break;
+        const why = res.status + " " + (await res.text()).slice(0, 300);
+        // 1305 is Z.ai's "overloaded, try again": a moment later it often works.
+        if (++n >= (b.tries || 1) || !why.includes("1305") || end - Date.now() < 2000) throw new Error(why);
+        await new Promise(ok => setTimeout(ok, 400));
+      }
+      const out = await res.json();
+      if (out.choices?.[0]?.finish_reason === "length" && kind !== "photo") throw new Error("cut off");
+      return out;
+    } }))].filter(j => !(resting.get(j.id) > Date.now()));
+  let last = new Error("no AI left");
+  for (let i = 0; i < jobs.length; i++) {
+    const left = end - Date.now();
+    if (left < 500) break;
+    try {
+      // The first ones may not use up all the time, so that a slow service leaves room for a backup.
+      const out = await within(i < jobs.length - 1 ? left * 0.6 : left, jobs[i].run());
+      const said = out?.response ?? out?.choices?.[0]?.message?.content;
+      if (said) return said;
+      last = new Error("empty");
+    } catch (e) {
+      last = e;
+      const m = String(e?.message || e);
+      if (/4006|per day|daily|RPD|TPD/i.test(m)) resting.set(jobs[i].id, Date.now() + 600000);
+      else if (/429|401|403/.test(m) && !m.includes("1305")) resting.set(jobs[i].id, Date.now() + 30000);
+    }
+  }
+  throw last;
+}
+
+async function askJSON(env, rules, ask, max_tokens, ms, kind = "text") {
   // Thinking stays off: it took from 5 to more than 25 seconds, and the page stopped waiting.
-  const out = await within(ms, env.AI.run(MODEL, { messages: [{ role: "system", content: rules }, { role: "user", content: ask }], max_tokens, temperature: 0, chat_template_kwargs: { enable_thinking: false } }));
-  if (typeof out?.response === "object" && out.response) return out.response;
-  const said = String(out?.response ?? out?.choices?.[0]?.message?.content ?? "");
+  const out = await runAI(env, kind, [{ role: "system", content: rules }, { role: "user", content: ask }], max_tokens, ms);
+  if (typeof out === "object") return out;
+  const said = String(out);
   return JSON.parse(said.slice(said.indexOf("{"), said.lastIndexOf("}") + 1));
 }
 const about = (code, name, kind) => "PRODUCT: " + (name || "unknown") + "\nBARCODE: " + code + "\nTYPE: " + (kind || "unknown");
@@ -75,11 +133,13 @@ async function readPages(env, code, name, kind, pages) {
   // The list must really be on the page, and be a list: an invented one, or a shop line such as "Chocolate Dark 72%", is thrown away.
   const there = new Set(words(page.text)), mine = words(list);
   return mine.length > 2 && list.split(/[,;\u060c\u061b\u2022]/).length > 2 && mine.filter(w => there.has(w)).length / mine.length >= 0.95
-    ? { ingredients: list, url: page.url, exact: await sameProduct(env, code, name, kind, page, list).catch(() => false) } : null;
+    ? { ingredients: list, url: page.url, exact: await sameProduct(env, code, name, kind, page, list).catch(() => null) } : null;
 }
 
 // The site may say Safe from a list only when this is true: a second check finds the very same product, in the same version, with its whole list.
 const VERSION = /stevia|sugar[- ]?free|no (?:added )?sugar|\blight\b|\blite\b|\bdiet\b|\bzero\b|lactose[- ]?free|gluten[- ]?free|\bvegan\b|ستيفيا|بدون سكر|لايت|دايت|زيرو/gi;
+// Words that only say what sort of food it is. A page may add one of them when it has every word of the pack's name.
+const SORT = ["halawa", "halva", "halvah", "halwa", "hallawa", "halaweh", "حلاوه", "حلاوة", "chips", "crisps", "noodles", "pasta", "juice", "drink", "water"];
 const PLAIN = ["the", "and", "of", "with", "by", "ml", "gm", "kg", "gr", "pack", "bar"];
 async function sameProduct(env, code, name, kind, page, list) {
   const versions = s => new Set((String(s).toLowerCase().match(VERSION) || []));
@@ -93,15 +153,17 @@ async function sameProduct(env, code, name, kind, page, list) {
     '"same_brand" is true only if the page names the same brand as PRODUCT.\n' +
     '"same_product" is true only if page_product is the same food in the same flavour and version as PRODUCT. If either one names a flavour, filling or version that the other does not, it is false. If PRODUCT is too general to tell which flavour it is, it is false.\n' +
     '"whole_list" is true only if LIST is the complete ingredient list from the page, with any allergy or "may contain" statement on the page, and not a summary, a few highlights or a description.',
-    about(code, name, kind) + "\n\nLIST: " + list + "\n\nPAGE: " + page.title + "\n" + page.url + "\n" + page.text, 300, 5000);
+    about(code, name, kind) + "\n\nLIST: " + list + "\n\nPAGE: " + page.title + "\n" + page.url + "\n" + page.text, 300, 5000, "check");
   if (json.whole_list !== true) return false;
   // The same barcode on the page settles which product it is.
   if ((page.url + " " + page.text).includes(bare(code))) return true;
   // Without it, the AI's word is not enough: "Galaxy" on the pack and "Galaxy Hazelnut" on the page are different foods.
   // So the page's product may have no word that the pack's name lacks, and the pack's name must say more than the brand.
-  const [own, brand] = [name.split("·").slice(0, -1).join(" ") || name, name.split("·").pop()], known = new Set(words(name + " " + kind).concat(PLAIN));
-  const more = words(own).filter(w => !words(brand).includes(w) && !PLAIN.includes(w)), listed = words(json.page_product).filter(w => !/\d/.test(w));
-  return json.same_brand === true && json.same_product === true && more.length > 0 && words(own).length > 1 && listed.length > 1 && listed.every(w => known.has(w));
+  // A missing brand is no reason to refuse when the name itself is long enough to settle it.
+  const cut = name.lastIndexOf("·"), own = words(cut < 0 ? name : name.slice(0, cut)), brand = cut < 0 ? [] : words(name.slice(cut + 1)), known = new Set(words(name + " " + kind).concat(PLAIN));
+  const more = own.filter(w => !brand.includes(w) && !PLAIN.includes(w)), listed = words(json.page_product).filter(w => !/\d/.test(w));
+  const all = more.length > 2 && more.every(w => listed.includes(w));
+  return json.same_brand === true && json.same_product === true && more.length > (cut < 0 ? 2 : 0) && own.length > 1 && listed.length > 1 && listed.every(w => known.has(w) || (all && SORT.includes(w)));
 }
 
 // What this kind of food is usually made with. The site always shows it as an estimate, never as this product's list.
@@ -144,23 +206,19 @@ Copy from this photo, exactly as printed: the whole ingredient list, and every "
 Then write a last line: "STATUS: FULL" if the Arabic or the English list was readable from its first word to its last, "STATUS: PARTIAL" if both have missing or unsure words, "STATUS: OTHER" if the list is only in another language, or "STATUS: NONE" if the photo shows no ingredient list.
 Reply with the copied text and the last line only.`;
 async function readLabel(env, image) {
-  const out = await env.AI.run(READER, {
-    messages: [{ role: "user", content: [{ type: "text", text: READ }, { type: "image_url", image_url: { url: image } }] }],
-    max_tokens: 1600, temperature: 0, chat_template_kwargs: { enable_thinking: false },
-  });
-  const said = String(out?.response ?? out?.choices?.[0]?.message?.content ?? ""), status = said.match(/STATUS:\s*(FULL|PARTIAL|OTHER|NONE)/i)?.[1].toUpperCase();
-  const text = said.replace(/^.*STATUS:.*$/gim, "").replace(/(?:\[\?\][\s,،\-–]*){2,}/g, "[?] ").trim().slice(0, 6000);
+  const said = String(await runAI(env, "photo", [{ role: "user", content: [{ type: "text", text: READ }, { type: "image_url", image_url: { url: image } }] }], 1600, 40000)), status = said.match(/STATUS:\s*(FULL|PARTIAL|OTHER|NONE)/i)?.[1].toUpperCase();
+  const text = said.replace(/[*\s]*STATUS:.*$/gim, "").replace(/(?:\[\?\][\s,،\-–]*){2,}/g, "[?] ").trim().slice(0, 6000);
   // An answer that stopped before its last line is not a whole list.
   return { text: status === "NONE" ? "" : text, full: status === "FULL", other: status === "OTHER" };
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const origin = req.headers.get("Origin"), headers = { "Access-Control-Allow-Origin": SITE, "Vary": "Origin", "Content-Type": "application/json" };
     const reply = (body, status = 200) => new Response(JSON.stringify(body), { status, headers });
     if (req.method === "OPTIONS") return new Response(null, { headers: { ...headers, "Access-Control-Allow-Methods": "GET, POST", "Access-Control-Allow-Headers": "Content-Type" } });
     const url = new URL(req.url);
-    if (url.pathname === "/") return reply({ ok: true, ai: !!env.AI, search: !!env.TAVILY_KEY, usda: !!env.USDA_KEY });
+    if (url.pathname === "/") return reply({ ok: true, ai: !!env.AI, search: !!env.TAVILY_KEY, usda: !!env.USDA_KEY, backups: [env.GROQ_KEY && "groq", env.OPENROUTER_KEY && "openrouter", env.ZAI_KEY && "zai"].filter(Boolean), memory: !!env.MEMORY });
     if (origin !== SITE) return reply({ error: "wrong site" }, 403);
     if (tooMany(req.headers.get("CF-Connecting-IP") || "")) return reply({ error: "too many" }, 429);
 
@@ -175,15 +233,23 @@ export default {
       let body; try { body = await req.json(); } catch { return reply({ error: "bad request" }, 400); }
       const code = String(body?.code || "");
       if (!/^\d{8,14}$/.test(code)) return reply({ error: "bad barcode" }, 400);
-      const name = clean(body.name, 120), kind = clean(body.kind, 200), key = code + "|" + name;
+      const name = clean(body.name, 120).split("·").map(s => s.trim()).filter(s => s && !PRICE.test(s)).join(" · "), kind = clean(body.kind, 200), key = code + "|" + name;
       if (known.has(key)) return reply(known.get(key));
+      const kept = await env.MEMORY?.get("v2|" + key.slice(0, 400), "json").catch(() => null);
+      if (kept) return reply(kept);
       const [list, likely] = await Promise.allSettled([findList(env, code, name, kind), guess(env, code, name, kind)]);
       const { found, searched, done } = list.value || { found: null, searched: false };
-      if (!searched && likely.status !== "fulfilled") return reply({ error: "ai" }, 502);
+      // No AI answer, for example when the free daily allowance is used up, is said plainly: it is not the same as "nothing found".
+      if (!found && (likely.status !== "fulfilled" || (!name && !done))) return reply({ error: "ai" }, 502);
       const answer = { found, usual: "", usualAr: "", typical: [], ...(likely.value || {}), searched };
       // Only a complete answer is kept, so a slow moment is tried again next time.
       if (known.size > 2000) known.clear();
-      if (searched && done && likely.status === "fulfilled") known.set(key, answer);
+      // "exact" is null when no AI could do the second check.
+      if (searched && done && found?.exact !== null && likely.status === "fulfilled") {
+        known.set(key, answer);
+        // A list found online is kept for 30 days. "Nothing found" is tried again after 3.
+        ctx?.waitUntil(env.MEMORY?.put("v2|" + key.slice(0, 400), JSON.stringify(answer), { expirationTtl: 86400 * (found ? 30 : 3) }).catch(() => {}) ?? Promise.resolve());
+      }
       return reply(answer);
     }
 
