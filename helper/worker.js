@@ -5,6 +5,9 @@
 //   Binding  AI          Workers AI
 //   Secret   TAVILY_KEY  web search key from tavily.com (optional: without it there is only the AI estimate)
 //   Secret   USDA_KEY    USDA FoodData Central key (optional)
+//   Secret   GROQ_KEY        backup AI from groq.com (optional)
+//   Secret   OPENROUTER_KEY  second backup AI from openrouter.ai (optional)
+//   KV       MEMORY      remembers the answers for barcodes, so a repeat scan uses no AI (optional)
 //
 // The site sends a barcode and what the databases say about the product, or a photo of a label to read.
 // It never sends anyone's allergies. Photos are read and forgotten: this file never stores or logs them.
@@ -53,11 +56,52 @@ async function search(env, code, query, name) {
   return pages.slice(0, 5);
 }
 
+// Every AI here has a daily limit. They are tried in order, and the next one takes over when one is used up or down.
+// Use one account for each service: their rules forbid extra accounts to get around a limit.
+// Only the strong label reader, which Groq also runs, may read photos. Without it the device's own reader takes over.
+const GROQ = "https://api.groq.com/openai/v1/chat/completions", ROUTER = "https://openrouter.ai/api/v1/chat/completions";
+const BACKUPS = [
+  { id: "groq-text", key: "GROQ_KEY", url: GROQ, model: "openai/gpt-oss-120b", text: true, extra: 700, more: { reasoning_effort: "low" } },
+  { id: "groq-qwen", key: "GROQ_KEY", url: GROQ, model: "qwen/qwen3.8-27b", text: true, photo: true, extra: 0, more: { reasoning_effort: "none" } },
+  { id: "router", key: "OPENROUTER_KEY", url: ROUTER, model: "google/gemma-4-26b-a4b-it:free", text: true, extra: 0, more: { reasoning: { enabled: false } } },
+];
+const resting = new Map(); // services that said "limit reached", and until when to leave them alone
+async function runAI(env, kind, messages, max_tokens, ms) {
+  const end = Date.now() + ms;
+  const jobs = [{ id: "cloudflare", run: () => env.AI.run(kind === "photo" ? READER : MODEL, { messages, max_tokens, temperature: 0, chat_template_kwargs: { enable_thinking: false } }) },
+    ...BACKUPS.filter(b => b[kind] && env[b.key]).map(b => ({ id: b.id, run: async () => {
+      const res = await fetch(b.url, { method: "POST", signal: AbortSignal.timeout(Math.max(1, end - Date.now())), headers: { "Content-Type": "application/json", Authorization: "Bearer " + env[b.key] },
+        body: JSON.stringify({ model: b.model, messages, max_tokens: max_tokens + b.extra, temperature: 0, ...b.more }) });
+      if (!res.ok) throw new Error(res.status + " " + (await res.text()).slice(0, 300));
+      const out = await res.json();
+      if (out.choices?.[0]?.finish_reason === "length" && kind === "text") throw new Error("cut off");
+      return out;
+    } }))].filter(j => !(resting.get(j.id) > Date.now()));
+  let last = new Error("no AI left");
+  for (let i = 0; i < jobs.length; i++) {
+    const left = end - Date.now();
+    if (left < 500) break;
+    try {
+      // The first ones may not use up all the time, so that a slow service leaves room for a backup.
+      const out = await within(i < jobs.length - 1 ? left * 0.6 : left, jobs[i].run());
+      const said = out?.response ?? out?.choices?.[0]?.message?.content;
+      if (said) return said;
+      last = new Error("empty");
+    } catch (e) {
+      last = e;
+      const m = String(e?.message || e);
+      if (/4006|per day|daily|RPD|TPD/i.test(m)) resting.set(jobs[i].id, Date.now() + 600000);
+      else if (/429|401|403/.test(m)) resting.set(jobs[i].id, Date.now() + 30000);
+    }
+  }
+  throw last;
+}
+
 async function askJSON(env, rules, ask, max_tokens, ms) {
   // Thinking stays off: it took from 5 to more than 25 seconds, and the page stopped waiting.
-  const out = await within(ms, env.AI.run(MODEL, { messages: [{ role: "system", content: rules }, { role: "user", content: ask }], max_tokens, temperature: 0, chat_template_kwargs: { enable_thinking: false } }));
-  if (typeof out?.response === "object" && out.response) return out.response;
-  const said = String(out?.response ?? out?.choices?.[0]?.message?.content ?? "");
+  const out = await runAI(env, "text", [{ role: "system", content: rules }, { role: "user", content: ask }], max_tokens, ms);
+  if (typeof out === "object") return out;
+  const said = String(out);
   return JSON.parse(said.slice(said.indexOf("{"), said.lastIndexOf("}") + 1));
 }
 const about = (code, name, kind) => "PRODUCT: " + (name || "unknown") + "\nBARCODE: " + code + "\nTYPE: " + (kind || "unknown");
@@ -144,23 +188,19 @@ Copy from this photo, exactly as printed: the whole ingredient list, and every "
 Then write a last line: "STATUS: FULL" if the Arabic or the English list was readable from its first word to its last, "STATUS: PARTIAL" if both have missing or unsure words, "STATUS: OTHER" if the list is only in another language, or "STATUS: NONE" if the photo shows no ingredient list.
 Reply with the copied text and the last line only.`;
 async function readLabel(env, image) {
-  const out = await env.AI.run(READER, {
-    messages: [{ role: "user", content: [{ type: "text", text: READ }, { type: "image_url", image_url: { url: image } }] }],
-    max_tokens: 1600, temperature: 0, chat_template_kwargs: { enable_thinking: false },
-  });
-  const said = String(out?.response ?? out?.choices?.[0]?.message?.content ?? ""), status = said.match(/STATUS:\s*(FULL|PARTIAL|OTHER|NONE)/i)?.[1].toUpperCase();
+  const said = String(await runAI(env, "photo", [{ role: "user", content: [{ type: "text", text: READ }, { type: "image_url", image_url: { url: image } }] }], 1600, 40000)), status = said.match(/STATUS:\s*(FULL|PARTIAL|OTHER|NONE)/i)?.[1].toUpperCase();
   const text = said.replace(/^.*STATUS:.*$/gim, "").replace(/(?:\[\?\][\s,،\-–]*){2,}/g, "[?] ").trim().slice(0, 6000);
   // An answer that stopped before its last line is not a whole list.
   return { text: status === "NONE" ? "" : text, full: status === "FULL", other: status === "OTHER" };
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const origin = req.headers.get("Origin"), headers = { "Access-Control-Allow-Origin": SITE, "Vary": "Origin", "Content-Type": "application/json" };
     const reply = (body, status = 200) => new Response(JSON.stringify(body), { status, headers });
     if (req.method === "OPTIONS") return new Response(null, { headers: { ...headers, "Access-Control-Allow-Methods": "GET, POST", "Access-Control-Allow-Headers": "Content-Type" } });
     const url = new URL(req.url);
-    if (url.pathname === "/") return reply({ ok: true, ai: !!env.AI, search: !!env.TAVILY_KEY, usda: !!env.USDA_KEY });
+    if (url.pathname === "/") return reply({ ok: true, ai: !!env.AI, search: !!env.TAVILY_KEY, usda: !!env.USDA_KEY, backups: [env.GROQ_KEY && "groq", env.OPENROUTER_KEY && "openrouter"].filter(Boolean), memory: !!env.MEMORY });
     if (origin !== SITE) return reply({ error: "wrong site" }, 403);
     if (tooMany(req.headers.get("CF-Connecting-IP") || "")) return reply({ error: "too many" }, 429);
 
@@ -177,6 +217,8 @@ export default {
       if (!/^\d{8,14}$/.test(code)) return reply({ error: "bad barcode" }, 400);
       const name = clean(body.name, 120), kind = clean(body.kind, 200), key = code + "|" + name;
       if (known.has(key)) return reply(known.get(key));
+      const kept = await env.MEMORY?.get("v1|" + key.slice(0, 400), "json").catch(() => null);
+      if (kept) return reply(kept);
       const [list, likely] = await Promise.allSettled([findList(env, code, name, kind), guess(env, code, name, kind)]);
       const { found, searched, done } = list.value || { found: null, searched: false };
       // No AI answer, for example when the free daily allowance is used up, is said plainly: it is not the same as "nothing found".
@@ -184,7 +226,11 @@ export default {
       const answer = { found, usual: "", usualAr: "", typical: [], ...(likely.value || {}), searched };
       // Only a complete answer is kept, so a slow moment is tried again next time.
       if (known.size > 2000) known.clear();
-      if (searched && done && likely.status === "fulfilled") known.set(key, answer);
+      if (searched && done && likely.status === "fulfilled") {
+        known.set(key, answer);
+        // A list found online is kept for 30 days. "Nothing found" is tried again after 3.
+        ctx?.waitUntil(env.MEMORY?.put("v1|" + key.slice(0, 400), JSON.stringify(answer), { expirationTtl: 86400 * (found ? 30 : 3) }).catch(() => {}) ?? Promise.resolve());
+      }
       return reply(answer);
     }
 
