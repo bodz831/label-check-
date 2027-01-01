@@ -4,25 +4,6 @@
 <meta name="theme-color" content="#0f4a39">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-10 -10 84 84%22 fill=%22none%22%3E%3Crect x=%22-10%22 y=%22-10%22 width=%2284%22 height=%2284%22 rx=%2220%22 fill=%22%230f4a39%22/%3E%3Cpath fill=%22%23d7fa66%22 d=%22M16 4h23l17 17v27a12 12 0 0 1-12 12H16A12 12 0 0 1 4 48V16A12 12 0 0 1 16 4Z%22/%3E%3Cpath fill=%22%237fcfa9%22 d=%22M39 4l17 17H45a6 6 0 0 1-6-6Z%22/%3E%3Cpath stroke=%22%230f4a39%22 stroke-opacity=%22.45%22 stroke-width=%225%22 stroke-linecap=%22round%22 d=%22M15 18h13%22/%3E%3Cpath class=%22tick%22 pathLength=%221%22 stroke=%22%230f4a39%22 stroke-width=%228%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 d=%22m17 38 10 10 18-19%22/%3E%3C/svg%3E">
 <title>Label Check</title>
-<script>
-// Weak devices get a lighter page: same look, but the background, glows and long scroll effects hold still. Strong devices keep them all.
-{
- const root=document.documentElement,n=navigator,key="lite";
- let until=0;try{until=+localStorage.getItem(key)||0}catch(e){}
- if(until>Date.now()||n.deviceMemory<=2||n.hardwareConcurrency<=2||n.connection?.saveData)root.classList.add("lite");
- // Otherwise the page watches its own first moments, and switches if this device can't keep up. It tries the full look again after a week.
- else addEventListener("load",()=>setTimeout(()=>{
-  let frames=0,start=0;
-  const count=t=>{
-   if(document.hidden)return;
-   start||=t;frames++;
-   if(t-start<1600)return requestAnimationFrame(count);
-   if(frames/(t-start)*1000<36){root.classList.add("lite");try{localStorage.setItem(key,Date.now()+6048e5)}catch(e){}}
-  };
-  requestAnimationFrame(count);
- },1500));
-}
-</script>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
 <link rel="preload" href="./fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
@@ -700,7 +681,7 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
   /* Each part fills the window, so a scroll can stop on it */
   #answers{padding:44px 0 6vh}
   #answers ul{list-style:none;max-width:740px;width:100%;margin:36px auto 0;padding:0}
-  #answers ul::after{content:"";display:block;height:120px}
+  #answers ul::after{content:"";display:block;height:190px}
   #answers li{--cut:52px;position:sticky;top:calc(var(--top) + 20px + var(--k)*50px);display:grid;align-content:start;gap:12px;min-height:190px;margin-bottom:34px;padding:12px 28px 24px;padding-inline-end:76px;border-radius:26px;text-align:start;font-size:1.0625rem;line-height:1.6;clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%)}
   html[dir=rtl] #answers li{clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%,0 var(--cut))}
   #answers li::after{content:"";position:absolute;top:0;right:0;width:var(--cut);height:var(--cut);border-bottom-left-radius:15px;background:rgba(255,255,255,.4)}
@@ -764,8 +745,9 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
   #hist button:hover:not(:disabled){background:var(--fill);box-shadow:-22px 0 0 var(--fill),22px 0 0 var(--fill)}
   #hist button:hover::before{scale:1.3}
   #for svg{transition:translate .18s}#for:hover svg{translate:4px 0}html[dir=rtl] #for:hover svg{translate:-4px 0}
-  #answers li{transition:transform .45s cubic-bezier(.2,.9,.3,1)}
-  #answers li.tilt{background-image:radial-gradient(circle 260px at var(--tx,50%) var(--ty,50%),rgba(255,255,255,.1),transparent);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.03);transition:transform .14s ease-out}
+  #answers li{transition:transform .45s cubic-bezier(.2,.9,.3,1),translate .42s cubic-bezier(.2,.9,.3,1),scale .42s cubic-bezier(.2,.9,.3,1),filter .3s}
+  #answers ul.fan li{translate:0 var(--go,0);scale:.96;filter:brightness(.78)}#answers ul.fan li.up{scale:1.05;filter:none}
+  #answers li.tilt{background-image:radial-gradient(circle 260px at var(--tx,50%) var(--ty,50%),rgba(255,255,255,.1),transparent);transform:perspective(900px) rotateX(calc(var(--rx,0deg)*.5)) rotateY(calc(var(--ry,0deg)*.5)) scale(1.02);transition:transform .14s ease-out,translate .42s cubic-bezier(.2,.9,.3,1),scale .42s cubic-bezier(.2,.9,.3,1),filter .3s}
 
   /* Menus under the tabs */
   #menu{display:block;position:fixed;z-index:40;top:calc(var(--top) - 6px);left:0;width:270px;padding:8px;border-radius:20px;background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line,rgba(127,140,133,.18)),0 24px 60px -12px rgba(0,0,0,.45);transform-origin:50% 0;animation:menu-in .08s cubic-bezier(.2,.9,.3,1)}
@@ -964,11 +946,20 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
   html{scroll-behavior:auto}
   *,*::before,*::after,::details-content{animation:none!important;transition:none!important}
 }
-/* Weak devices (the script at the top decides): nothing moves without a reason, and no blurring */
-.lite body::before,.lite body::after,.lite header::before{animation:none!important;will-change:auto}
-.lite .bar,.lite #tabs{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-.lite :is(.scan #itemBtn,#go,#next,#again,.btn svg .sweep,.btn svg .blink),.lite :is(#hint,#toHist)::after{animation:none!important}
-.lite #p-scanner::after{filter:none!important;display:none!important}
+/* The ordinary animations, back on every device: moving light, breathing glow, moving icons and nodding arrows */
+.btn svg .sweep{animation:sweep 3.4s ease-in-out infinite}.btn svg .blink{animation:blink 5.1s ease-in-out infinite}
+@media(min-width:1000px),(min-width:600px) and (hover:hover) and (pointer:fine){
+  body::before{animation:sway 17s ease-in-out infinite alternate}body::after{animation:sway 23s ease-in-out infinite alternate-reverse}
+  #p-scanner .scan #itemBtn:not(:disabled),#p-scanner #go:not(:disabled),#next:not([hidden]),#again{animation:breathe-glow 3.2s ease-in-out infinite}
+  :is(#hint,#toHist)::after{animation:nod 1.8s ease-in-out infinite}
+}
+@media(min-width:600px) and (max-width:800px) and (hover:hover) and (pointer:fine){#tabs{inset-inline:58px 178px!important;margin-inline:auto!important}#tabs button{padding:0 5px!important;font-size:.875rem!important}}
+@media (max-width:599.98px),(max-width:999.98px) and (hover:none),(max-width:999.98px) and (pointer:coarse){
+  .btn svg .sweep{animation-duration:5.78s}.btn svg .blink{animation-duration:8.67s}
+  body::before,header::before{animation:sway 30.6s ease-in-out infinite alternate}
+  .scan #itemBtn:not(:disabled),#go:not(:disabled),#next:not([hidden]),#again{animation:breathe-glow 5.44s ease-in-out infinite}
+  :is(#hint,#toHist)::after{animation:nod 3.06s ease-in-out infinite}
+}
 @media(prefers-contrast:more){:root{--soft:var(--ink);--hair:currentColor}}
 </style></head><body>
 <div class="bar"><b aria-hidden="true"><svg class="logo" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path fill="#d7fa66" d="M16 4h23l17 17v27a12 12 0 0 1-12 12H16A12 12 0 0 1 4 48V16A12 12 0 0 1 16 4Z"/><path fill="#7fcfa9" d="M39 4l17 17H45a6 6 0 0 1-6-6Z"/><path stroke="#0f4a39" stroke-opacity=".45" stroke-width="5" stroke-linecap="round" d="M15 18h13"/><path class="tick" pathLength="1" stroke="#0f4a39" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="m17 38 10 10 18-19"/></svg><span data-i="title"></span></b><div class="lang"><button data-l="en" lang="en">English</button><button data-l="ar" lang="ar">عربي</button></div></div>
@@ -2205,7 +2196,8 @@ document.addEventListener("click",()=>setTimeout(showWords));
    x=e.clientX;y=e.clientY;
    if(!root.classList.contains("lit")){px=x;py=y;root.classList.add("lit")}
    if(!frame)frame=requestAnimationFrame(draw);
-   const over=e.target.closest?.(".scan .btn,#answers li");
+   if(now==="scanner")fan();
+   const over=open_||e.target.closest?.(".scan .btn");
    if(over!==card)drop();
    if(over&&!over.matches(":disabled,:has(:disabled)"))lean(over,x,y);
    // The check button leans towards a pointer that is on it or close to it.
@@ -2217,7 +2209,21 @@ document.addEventListener("click",()=>setTimeout(showWords));
     go.style.setProperty("--mx",(dx/(b.width/2+near)*10).toFixed(1)+"px");go.style.setProperty("--my",(dy/(b.height/2+near)*8).toFixed(1)+"px");
    }else rest();
   },{passive:true});
-  const leave=()=>{root.classList.remove("lit");drop();rest()};
+  // The card is chosen by where the cards rest, not by where they have moved to, so nothing flickers while they make room.
+  const pile=document.querySelector("#answers ul"),cards=[...pile.children];
+  let open_=null;
+  const shut=()=>{open_=null;pile.classList.remove("fan");for(const c of cards){c.classList.remove("up");c.style.removeProperty("--go")}};
+  const fan=()=>{
+   if(!pile.offsetHeight)return;
+   const b=pile.getBoundingClientRect(),top=c=>b.top+c.offsetTop-pile.offsetTop,bar=document.querySelector(".bar").getBoundingClientRect().bottom;
+   const on=x<b.left||x>b.right||y<bar?null:cards.findLast(c=>y>=top(c)&&y<=top(c)+c.offsetHeight);
+   if(!on)return open_&&shut();
+   const i=cards.indexOf(on),next=cards[i+1],room=next?Math.max(16,top(on)+on.offsetHeight*1.04+16-top(next)):0;
+   open_=on;pile.classList.add("fan");
+   cards.forEach((c,j)=>{c.classList.toggle("up",c===on);c.style.setProperty("--go",(j<i?-12:j>i?room:0).toFixed()+"px")});
+  };
+  addEventListener("scroll",()=>{if(open_||root.classList.contains("lit"))fan()},{passive:true});
+  const leave=()=>{root.classList.remove("lit");drop();rest();shut()};
   root.addEventListener("pointerleave",leave);addEventListener("blur",leave);
  }
  names.forEach((n,i)=>{
