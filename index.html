@@ -960,6 +960,50 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
   .scan #itemBtn:not(:disabled),#go:not(:disabled),#next:not([hidden]),#again{animation:breathe-glow 5.44s ease-in-out infinite}
   :is(#hint,#toHist)::after{animation:nod 3.06s ease-in-out infinite}
 }
+/* The assistant: one button on every tab, and a chat window. It explains, but only the checker says Safe or Risky. */
+#askBtn{position:fixed;z-index:11;inset-inline-end:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:9px;min-height:52px;padding:0 18px;border-radius:999px;background:var(--act);color:var(--act-ink);font-weight:650;box-shadow:0 10px 28px -8px rgba(2,25,17,.55),0 0 0 1px var(--hair);transition:bottom .42s,opacity .2s,scale .15s}
+#askBtn svg,#chat svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#askBtn:active{scale:.95}
+@media(hover:hover){#askBtn:hover:not(:disabled){background:var(--act);filter:brightness(1.08)}}
+#chat{width:min(440px,calc(100% - 28px));height:min(660px,100dvh - 28px);max-width:none;max-height:none;margin:auto 24px 24px auto;padding:0;border:0;border-radius:28px;background:var(--card);color:var(--ink);overflow:hidden;box-shadow:0 0 0 1px var(--hair),0 40px 90px -30px rgba(0,20,12,.7)}
+html[dir=rtl] #chat{margin:auto auto 24px 24px}
+#chat[open]{display:flex;flex-direction:column;animation:acct-in .18s cubic-bezier(.2,.9,.3,1)}
+#chat::backdrop{background:rgba(4,16,11,.5)}
+#chatTop{display:flex;align-items:center;gap:12px;padding:16px 20px 12px}#chatTop h2{flex:1;margin:0;font-size:1.25rem}
+#chatTop button{display:grid;place-items:center;width:44px;height:44px;min-height:0;padding:0;border-radius:50%}
+#chatLog{flex:1;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;padding:4px 20px 16px}
+#chatLog:focus-visible{outline-offset:-3px}
+#chatLog .me,#chatLog .ai,#chatLog .help{max-width:88%;padding:11px 16px;border-radius:20px;white-space:pre-line;overflow-wrap:anywhere;line-height:1.55;unicode-bidi:plaintext}
+#chatLog .me{align-self:flex-end;background:var(--forest);color:#fff;border-end-end-radius:6px}
+#chatLog .ai{align-self:flex-start;background:var(--fill);border-end-start-radius:6px}
+#chatLog .help{align-self:stretch;max-width:none;background:var(--red-soft);color:#6d0715;font-weight:550}
+#chatLog .help a{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:12px;border-radius:16px;background:#b31226;color:#fff;font-weight:700;text-decoration:none}
+#chatLog .do{align-self:flex-start;min-height:44px;padding:8px 18px;border-radius:999px;background:var(--act);color:var(--act-ink);font-size:.9375rem;font-weight:650}
+#chatLog .wait{color:var(--soft)}#chatLog .wait::after{content:"";display:inline-block;width:1.2em;text-align:start;animation:dots 1.2s steps(1) infinite}
+@keyframes dots{0%{content:"."}33%{content:".."}66%{content:"..."}}
+#chatIdeas{display:grid;gap:8px;margin-top:auto}#chatIdeas button{min-height:48px;padding:10px 16px;border-radius:16px;font-size:1rem;font-weight:550;text-align:start}
+#chatHi{margin:4px 0 8px;font-size:1.0625rem;line-height:1.55}
+#chatForm{display:grid;gap:10px;padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--hair)}
+#chatForm>div{display:flex;align-items:flex-end;gap:8px}
+#chatIn{flex:1;width:auto;min-height:50px;max-height:130px;margin:0;padding:13px 16px;border:0;border-radius:18px;background:var(--fill);color:var(--ink);font:inherit;font-size:1rem;line-height:1.5;resize:none;field-sizing:content}
+#chatGo{display:grid;place-items:center;width:50px;height:50px;min-height:0;padding:0;border-radius:50%;background:var(--act);color:var(--act-ink)}html[dir=rtl] #chatGo svg{scale:-1 1}
+#chatGo:disabled{background:var(--fill-2);color:var(--soft)}
+#chatUse{display:flex;align-items:center;gap:10px;min-height:44px;font-size:.9375rem;color:var(--ink)}#chatUse input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--green)}#chatUse span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#chatForm p{font-size:.8125rem;line-height:1.45}
+@media(min-width:1000px),(min-width:600px) and (hover:hover) and (pointer:fine){
+  #askBtn{z-index:30;inset-inline-end:24px;bottom:24px}
+  #up{bottom:90px!important}
+}
+@media (max-width:599.98px),(max-width:999.98px) and (hover:none),(max-width:999.98px) and (pointer:coarse){
+  #askBtn{bottom:calc(var(--dock-h) + 14px)}
+  html.tocheck body[data-tab=scanner] #askBtn{bottom:calc(var(--dock-h) + 82px)}
+  #up{bottom:calc(var(--dock-h) + 78px)!important}
+  html.tocheck body[data-tab=scanner] #up{bottom:calc(var(--dock-h) + 146px)!important}
+  html:has(main input:focus,main textarea:focus) #askBtn{opacity:0;visibility:hidden}
+  #chat,html[dir=rtl] #chat{width:100%;height:calc(100dvh - 44px);margin:auto 0 0;border-radius:28px 28px 0 0}
+  #chat[open]{animation:sheet .44s cubic-bezier(.3,.55,.25,1)}
+}
+@media(prefers-reduced-motion:reduce){#chat[open]{animation:none}#chatLog .wait::after{content:"..."}}
 @media(prefers-contrast:more){:root{--soft:var(--ink);--hair:currentColor}}
 </style></head><body>
 <div class="bar"><b aria-hidden="true"><svg class="logo" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path fill="#d7fa66" d="M16 4h23l17 17v27a12 12 0 0 1-12 12H16A12 12 0 0 1 4 48V16A12 12 0 0 1 16 4Z"/><path fill="#7fcfa9" d="M39 4l17 17H45a6 6 0 0 1-6-6Z"/><path stroke="#0f4a39" stroke-opacity=".45" stroke-width="5" stroke-linecap="round" d="M15 18h13"/><path class="tick" pathLength="1" stroke="#0f4a39" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="m17 38 10 10 18-19"/></svg><span data-i="title"></span></b><div class="lang"><button data-l="en" lang="en">English</button><button data-l="ar" lang="ar">عربي</button></div></div>
@@ -1005,7 +1049,7 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
 <button class="line" id="install"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11M7.500 10 12 14.500 16.500 10M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></i><span><b><span data-t="en">Install the app</span><span data-t="ar">ثبّت التطبيق</span></b><small id="installHow"><span data-t="en">Open Label Check from your home screen</span><span data-t="ar">افتح فاحص المكونات من شاشتك الرئيسية</span></small></span></button>
 <details id="credits"><summary data-i="credits"></summary>
 <p class="small"><b data-i="creditData"></b>: <bdi dir="ltr"><a href="https://world.openfoodfacts.org" target="_blank" rel="noopener" dir="ltr">Open Food Facts</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener" dir="ltr">ODbL</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener" dir="ltr">CC BY-SA</a> images) · <a href="https://fdc.nal.usda.gov" target="_blank" rel="noopener" dir="ltr">USDA FoodData Central</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener" dir="ltr">CC0</a>)</bdi></p>
-<p class="small"><b data-i="creditCode"></b>: <bdi dir="ltr"><a href="https://github.com/zxing-js/library" target="_blank" rel="noopener" dir="ltr">ZXing for JS</a> (MIT) · <a href="https://github.com/naptha/tesseract.js" target="_blank" rel="noopener" dir="ltr">Tesseract.js</a> (Apache-2.0) · <a href="https://github.com/supabase/supabase-js" target="_blank" rel="noopener" dir="ltr">supabase-js</a> (MIT) · <a href="https://github.com/vercel/geist-font" target="_blank" rel="noopener" dir="ltr">Geist</a> (OFL) · <a href="https://github.com/IBM/plex" target="_blank" rel="noopener" dir="ltr">IBM Plex Sans Arabic</a> (OFL) · <a href="https://developers.cloudflare.com/workers-ai/models/qwen3.8-27b/" target="_blank" rel="noopener" dir="ltr">Qwen3.8 27B, Cloudflare Workers AI</a></bdi></p></details>
+<p class="small"><b data-i="creditCode"></b>: <bdi dir="ltr"><a href="https://github.com/zxing-js/library" target="_blank" rel="noopener" dir="ltr">ZXing for JS</a> (MIT) · <a href="https://github.com/naptha/tesseract.js" target="_blank" rel="noopener" dir="ltr">Tesseract.js</a> (Apache-2.0) · <a href="https://github.com/supabase/supabase-js" target="_blank" rel="noopener" dir="ltr">supabase-js</a> (MIT) · <a href="https://github.com/vercel/geist-font" target="_blank" rel="noopener" dir="ltr">Geist</a> (OFL) · <a href="https://github.com/IBM/plex" target="_blank" rel="noopener" dir="ltr">IBM Plex Sans Arabic</a> (OFL) · <a href="https://developers.cloudflare.com/workers-ai/models/qwen3.8-27b/" target="_blank" rel="noopener" dir="ltr">Qwen3.8 27B, Cloudflare Workers AI</a> · <a href="https://huggingface.co/openai/gpt-oss-20b" target="_blank" rel="noopener" dir="ltr">gpt-oss-20b</a> (Apache-2.0), Groq</bdi></p></details>
 </div>
 <div id="more">
 <button id="hint"><span data-t="en">See how it works</span><span data-t="ar">شاهد كيف يعمل</span></button>
@@ -1024,6 +1068,10 @@ html[dir=rtl] #for::after{transform:rotate(-135deg)}
 </nav>
 <div id="menu" role="menu" hidden></div>
 <button id="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span data-t="en">Back to top</span><span data-t="ar">العودة إلى الأعلى</span></button>
+<button id="askBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 11.500a8 8 0 0 1-8.500 7.800 9.500 9.500 0 0 1-3.300-.6L4 20.200l1.300-3.900a7.300 7.300 0 0 1-1.800-4.800A8 8 0 0 1 12 3.700a8 8 0 0 1 8.500 7.800ZM12 7.800l1 2.700 2.700 1-2.700 1-1 2.700-1-2.700-2.700-1 2.700-1Z"/></svg><span><span data-t="en">Ask AI</span><span data-t="ar">اسأل الذكاء الاصطناعي</span></span></button>
+<dialog id="chat" aria-labelledby="chatT"><div id="chatTop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 11.500a8 8 0 0 1-8.500 7.800 9.500 9.500 0 0 1-3.300-.6L4 20.200l1.300-3.900a7.300 7.300 0 0 1-1.800-4.800A8 8 0 0 1 12 3.700a8 8 0 0 1 8.500 7.800ZM12 7.800l1 2.700 2.700 1-2.700 1-1 2.700-1-2.700-2.700-1 2.700-1Z"/></svg><h2 id="chatT"><span data-t="en">Ask AI</span><span data-t="ar">اسأل الذكاء الاصطناعي</span></h2><button id="chatClose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div id="chatLog" role="log" tabindex="0"><p id="chatHi"><span data-t="en">Ask about an ingredient, an allergy or how this site works. To know if a food is right for you, check it in the Scanner.</span><span data-t="ar">اسأل عن مكوّن أو حساسية أو طريقة استخدام الموقع. ولتعرف هل يناسبك طعام معين، افحصه في الماسح.</span></p><div id="chatIdeas"></div></div>
+<form id="chatForm"><label id="chatUse" hidden><input type="checkbox" id="chatList" checked><span></span></label><div><textarea id="chatIn" rows="1" maxlength="500" dir="auto"></textarea><button id="chatGo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div><p class="small"><span data-t="en">Your question goes to an AI, which can be wrong. Your saved allergies are never sent.</span><span data-t="ar">يُرسل سؤالك إلى ذكاء اصطناعي قد يخطئ. ولا نرسل حساسياتك المحفوظة أبداً.</span></p></form></dialog>
 <dialog id="acct" aria-labelledby="acctT"><button id="acctClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 <div id="acctHead"><i id="acctPic" aria-hidden="true"><svg class="logo" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path fill="#d7fa66" d="M16 4h23l17 17v27a12 12 0 0 1-12 12H16A12 12 0 0 1 4 48V16A12 12 0 0 1 16 4Z"/><path fill="#7fcfa9" d="M39 4l17 17H45a6 6 0 0 1-6-6Z"/><path stroke="#0f4a39" stroke-opacity=".45" stroke-width="5" stroke-linecap="round" d="M15 18h13"/><path class="tick" pathLength="1" stroke="#0f4a39" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="m17 38 10 10 18-19"/></svg><b></b></i><h2 id="acctT"></h2><p id="acctLead" class="small"></p></div>
 <form id="acctIn" novalidate><div class="seg" role="group"><button type="button" id="acctTabIn"><span data-t="en">Sign in</span><span data-t="ar">تسجيل الدخول</span></button><button type="button" id="acctTabUp"><span data-t="en">New account</span><span data-t="ar">حساب جديد</span></button></div>
@@ -2860,6 +2908,77 @@ document.addEventListener("click",()=>setTimeout(showWords));
    user=u;await enter(u,back);
   }catch(e){console.warn("Account:",e);paint()}
  })();
+}
+</script>
+<script>
+// The assistant. Common questions are answered here, without AI. Other questions go to our helper with the last few messages
+// and, if the box is ticked, the ingredient list on screen. The saved allergies are never sent, and the chat is gone when the page closes.
+{
+ const $=id=>document.getElementById(id),box=$("chat"),log=$("chatLog"),ask=$("chatIn"),say=(en,ar)=>lang==="ar"?ar:en;
+ let talk=[],busy=false;
+ const put=(cls,text)=>{const p=document.createElement("div");p.className=cls;p.dir="auto";p.textContent=text;log.append(p);log.scrollTop=log.scrollHeight;return p};
+ const act=(text,run)=>{const b=document.createElement("button");b.className="do";b.textContent=text;b.onclick=run;log.append(b);log.scrollTop=log.scrollHeight};
+ const toScanner=()=>{box.close();$("t-scanner").click()};
+ // A possible reaction gets this at once, from the page itself. It never waits for an AI.
+ const DANGER=/can.?t breathe|cannot breathe|(?:trouble|hard|difficult\w*) (?:to )?breath|throat.{0,15}(?:clos|swell|swollen|tight)|(?:face|lips?|tongue|eyes?).{0,15}(?:swell|swollen)|(?:swelling|swollen).{0,15}(?:face|lips?|tongue|throat)|anaphyla|allergic reaction|passed out|faint(?:ed|ing)|epi.?pen|مش (?:قادر|عارف)[ةه]? (?:ا|أ)?تنفس|(?:ضيق|صعوبة|صعوبه).{0,8}تنفس|لا (?:أ|ا)ستطيع التنفس|خنق|مخنوق|اختناق|(?:تورم|ورم|منتفخ|انتفاخ|وارم)|صدمة|أغمي|اغمي/iu;
+ const ATE=/(?<!\p{L})i (?:just |accidentally )?(?:ate|drank|swallowed)|(?<!\p{L})(?:اكلت|أكلت|كلت|شربت|بلعت)(?!\p{L})/iu;
+ const ASKING=/^\s*(?:what|how do|how does|why|which)(?!\p{L})|^\s*(?:ما|ماذا|ايه|إيه|يعني|لماذا|ليه)(?!\p{L})/iu;
+ const danger=()=>{
+  const p=put("help",say("If you might be having an allergic reaction now:\n• Use your adrenaline injector if you have one.\n• Call an ambulance: 123 in Egypt, or your local emergency number.\n• Tell someone near you. Don’t wait for a chat answer.","إذا كنت تشعر بأعراض حساسية الآن:\n• استخدم حقنة الأدرينالين إن كانت معك.\n• اتصل بالإسعاف: 123 في مصر، أو رقم الطوارئ في بلدك.\n• أخبر شخصاً قريباً منك. لا تنتظر رداً من المحادثة.")),a=document.createElement("a");
+  a.href="tel:123";a.textContent=say("Call 123 (Egypt)","اتصل بالإسعاف 123 (مصر)");p.append(a);log.scrollTop=log.scrollHeight;
+ };
+ // Answers that need no AI. The ones about this person's own allergies and result stay on the device.
+ const ideas=()=>{
+  const out=[];
+  if(!$("result").hidden&&$("verdict").textContent.trim())out.push([say("Why did I get this answer?","لماذا ظهرت هذه النتيجة؟"),()=>{
+   const v=$("verdict").cloneNode(true);v.querySelectorAll("button").forEach(b=>b.remove());
+   const parts=[...v.childNodes].map(n=>n.textContent.trim()).filter(Boolean),why=[...$("why").children].map(l=>"• "+l.textContent);
+   return parts.join("\n")+(why.length?"\n\n"+say("Words found in the list:","الكلمات الموجودة في القائمة:")+"\n"+why.join("\n"):"");
+  }]);
+  if(mine.size)out.push([say("What other names do my allergies have?","ما الأسماء الأخرى لحساسياتي؟"),()=>{
+   const ar=lang==="ar";
+   return A.filter(a=>mine.has(a[0])).map(a=>"• "+name(a[0])+": "+[...new Set((a[3]+","+(a[4]||"")).split(",").filter(x=>x&&/[\u0600-\u06FF]/.test(x)===ar))].slice(0,14).join(ar?"، ":", ")).join("\n")+"\n\n"+say("The checker knows more names than these.","والفاحص يعرف أسماء أكثر من هذه.");
+  }]);
+  out.push([say("How do I check a food?","كيف أفحص طعاماً؟"),()=>say("1. Choose what you’re allergic to in the Allergies tab.\n2. In the Scanner tab, scan the barcode or photograph the ingredients. You can also type them.\n3. You see Safe or Risky, with the reason.\nThen take a quick look at the pack too.","1. اختر ما يسبب لك الحساسية من قسم «حساسياتي».\n2. في قسم «الماسح» امسح الباركود أو صوّر المكونات، ويمكنك كتابتها أيضاً.\n3. تظهر لك النتيجة: آمن أو خطر، مع السبب.\nثم ألقِ نظرة سريعة على العبوة أيضاً.")]);
+  out.push([say("What do Safe and Risky mean?","ما معنى آمن وخطر؟"),()=>say("Safe: we found an ingredient list and none of your allergies were in it. It isn’t a guarantee, because recipes change.\nRisky: one of your allergies was found, or we couldn’t confirm the list. Don’t eat it unless you can confirm it is free of your allergies.","آمن: وجدنا قائمة المكونات ولم نجد فيها أياً من حساسياتك. هذا ليس ضماناً، لأن المكونات قد تتغير.\nخطر: وجدنا شيئاً يسبب لك الحساسية، أو لم نستطع تأكيد القائمة. لا تأكله إلا إذا تأكدت أنه خالٍ مما يسبب لك الحساسية.")]);
+  return out;
+ };
+ const openChat=()=>{
+  $("chatClose").setAttribute("aria-label",say("Close","إغلاق"));$("chatGo").setAttribute("aria-label",say("Send","إرسال"));
+  ask.placeholder=say("Type your question","اكتب سؤالك");ask.setAttribute("aria-label",ask.placeholder);
+  const list=fullList.trim(),label=src?.name&&src.name!==currentBarcode?String(src.name):"";
+  $("chatUse").hidden=!list;$("chatUse").lastElementChild.textContent=say("Send the ingredients on screen too","أرسل المكونات الظاهرة أيضاً")+(label?": "+label:"");
+  $("chatIdeas").replaceChildren(...ideas().map(([q,answer])=>{const b=document.createElement("button");b.type="button";b.textContent=q;b.onclick=()=>{put("me",q);put("ai",answer())};return b}));
+  box.showModal();(matchMedia("(pointer:coarse)").matches?log:ask).focus();
+ };
+ const BUSY=()=>say("The assistant has answered all it can for today. Scanning still works, and so do the ready questions above.","أجاب المساعد عن كل ما يستطيع اليوم. الفحص ما زال يعمل، وكذلك الأسئلة الجاهزة في الأعلى.");
+ async function send(){
+  const q=ask.value.trim();if(!q||busy)return;
+  ask.value="";put("me",q);
+  if(DANGER.test(q)){danger();if(!ASKING.test(q))return}else if(ATE.test(q))danger();
+  busy=true;$("chatGo").disabled=true;const wait=put("ai wait",say("Thinking","لحظة"));
+  talk.push({role:"user",text:q});
+  let text="",check=/safe|can i (?:eat|have|drink)|okay? to|allerg|contain|آمن|امن|أمان|امان|ينفع|(?:ا|أ|آ)كل|(?:أ|ا)شرب|فيه?ا? |يحتوي|حساسي/iu.test(q),ok=false;
+  try{
+   const body={messages:talk.slice(-5)};
+   if(!$("chatUse").hidden&&$("chatList").checked){body.list=fullList.trim().slice(0,1500);if(src?.name)body.name=String(src.name).slice(0,120)}
+   const res=await fetch(HELPER+"/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:AbortSignal.timeout(20000)}),got=await res.json();
+   if(got.text){text=got.text;ok=true}
+   else if(got.refused){check=true;text=say("I can’t tell you whether a food is safe to eat. Check it in the Scanner, and read the pack too.","لا أستطيع أن أخبرك هل الطعام مناسب للأكل. افحصه في الماسح، واقرأ العبوة أيضاً.")}
+   else if(got.day)text=BUSY();
+   else if(res.status===429)text=say("Many people are asking right now. Try again in a minute.","كثيرون يسألون الآن. حاول مرة أخرى بعد دقيقة.");
+  }catch(e){}
+  if(!text){check=false;text=navigator.onLine?say("The assistant didn’t answer. Try again in a moment.","لم يرد المساعد. حاول مرة أخرى بعد قليل."):say("You’re offline. The assistant needs internet.","أنت غير متصل بالإنترنت، والمساعد يحتاج إليه.")}
+  if(ok)talk.push({role:"assistant",text:text.slice(0,500)});else talk.pop();
+  wait.remove();put("ai",text);if(check)act(say("Open the Scanner","افتح الماسح"),toScanner);
+  busy=false;$("chatGo").disabled=false;
+ }
+ $("askBtn").onclick=openChat;$("chatClose").onclick=()=>box.close();
+ $("chatForm").onsubmit=e=>{e.preventDefault();send()};
+ ask.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}};
+ box.addEventListener("click",e=>{if(e.target===box)box.close()});
+ // Scrolling in the chat must not turn the page behind it.
+ for(const n of ["wheel","touchstart","touchmove","touchend"])box.addEventListener(n,e=>e.stopPropagation(),{passive:true});
 }
 </script>
 <script>
