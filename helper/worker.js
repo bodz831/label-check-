@@ -253,7 +253,7 @@ async function assistant(env, body) {
   if (last?.role !== "user") return null;
   const list = clean(body.list, 1500), name = clean(body.name, 120);
   const arabic = /[\u0621-\u064A]/.test(last.content);
-  last.content = (list ? (name ? "PRODUCT ON SCREEN: " + name + "\n" : "") + "LIST: " + list + "\n\nQUESTION: " : "") + last.content + (arabic ? "\n\n(Answer in simple, correct Arabic. Write حقنة الأدرينالين for an adrenaline injector, ليسيثين for lecithin and قسم الماسح for the Scanner tab.)" : "\n\n(Answer in English.)");
+  last.content = (list ? (name ? "PRODUCT ON SCREEN: " + name + "\n" : "") + "LIST: " + list + "\n\nQUESTION: " : "") + last.content + (arabic ? "\n\n(Answer in simple, correct Arabic. Use the masculine form, the usual neutral one, as in اختر and افحص. Write حقنة الأدرينالين for an adrenaline injector, ليسيثين for lecithin and قسم الماسح for the Scanner tab.)" : "\n\n(Answer in English.)");
   // The second try is for an answer that isn't proper JSON, which happens now and then.
   let text = "", said = {}, busy = null;
   for (const ai of arabic && Date.now() > arabicRests ? [CHAT_AR, CHAT] : [CHAT, CHAT]) {
